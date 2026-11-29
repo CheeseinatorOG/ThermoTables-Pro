@@ -2,7 +2,7 @@
 
 A zero-dependency, 100% offline Progressive Web App (PWA) built in pure HTML, CSS, and JavaScript that replaces manual textbook interpolation across **all 27 standard SI thermodynamic reference tables (Tables A-1 through A-27)** with an interactive two-property state solver, live SVG phase diagrams, and a generalized compressibility ($Z$-chart) engine.
 
-**Live Demo:** (In Progress)
+**Live Demo:** [https://cheeseinatorog.github.io/ThermoTables-Pro/](https://cheeseinatorog.github.io/ThermoTables-Pro/)
 
 <!-- Uncomment after uploading screenshots to docs/
 ![ThermoTables Pro State Fixer and T-s Diagram](docs/state_fixer_preview.png)
@@ -52,7 +52,7 @@ Solving Rankine, Brayton, and vapor-compression refrigeration problems by hand r
 
 No build step, server, or external libraries are required:
 
-1. **Web:** Open the (In Progress).
+1. **Web:** Open the [GitHub Pages Live App](https://cheeseinatorog.github.io/ThermoTables-Pro/).
 2. **Local Desktop:** Clone or download `index.html` and open it directly in Chrome, Edge, or Firefox (supports install-as-app mode).
 3. **iOS Offline App:** Open the link in Safari $\rightarrow$ **Share** $\rightarrow$ **Add to Home Screen** (or use the built-in **App Install** guide in the top bar).
 
