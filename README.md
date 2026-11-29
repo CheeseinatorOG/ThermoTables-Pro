@@ -2,7 +2,7 @@
 
 A zero-dependency, 100% offline Progressive Web App (PWA) built in pure HTML, CSS, and JavaScript that replaces manual textbook interpolation across **all 27 standard SI thermodynamic reference tables (Tables A-1 through A-27)** with an interactive two-property state solver, live SVG phase diagrams, and a generalized compressibility ($Z$-chart) engine.
 
-**Live Demo:** [https://cheeseinatorog.github.io/ThermoTables-Pro/](https://cheeseinatorog.github.io/ThermoTables-Pro/)
+**Live Demo:** (In Progress)
 
 <!-- Uncomment after uploading screenshots to docs/
 ![ThermoTables Pro State Fixer and T-s Diagram](docs/state_fixer_preview.png)
