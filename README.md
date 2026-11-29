@@ -52,7 +52,7 @@ Solving Rankine, Brayton, and vapor-compression refrigeration problems by hand r
 
 No build step, server, or external libraries are required:
 
-1. **Web:** Open the [GitHub Pages Live App](https://cheeseinatorog.github.io/ThermoTables-Pro/).
+1. **Web:** Open the (In Progress).
 2. **Local Desktop:** Clone or download `index.html` and open it directly in Chrome, Edge, or Firefox (supports install-as-app mode).
 3. **iOS Offline App:** Open the link in Safari $\rightarrow$ **Share** $\rightarrow$ **Add to Home Screen** (or use the built-in **App Install** guide in the top bar).
 
