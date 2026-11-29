@@ -1,0 +1,4324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ThermoTables">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cpath d='M52 54h76v16H98v64H82V70H52z' fill='%23fff'/%3E%3Ccircle cx='128' cy='124' r='12' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <link rel="manifest" id="pwa-manifest-link">
+  <title>ThermoTables Pro — Offline SI Property Tables &amp; State Fixer</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & ADAPTIVE THEME (LIGHT / DARK)
+       ========================================================================= */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-input: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --accent-text: #0369a1;
+      --liq-bg: #dbeafe;
+      --liq-text: #1e40af;
+      --liq-border: #93c5fd;
+      --mix-bg: #fef3c7;
+      --mix-text: #92400e;
+      --mix-border: #fcd34d;
+      --vap-bg: #dcfce7;
+      --vap-text: #166534;
+      --vap-border: #86efac;
+      --sup-bg: #f3e8ff;
+      --sup-text: #6b21a8;
+      --sup-border: #d8b4fe;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+      --err-border: #fca5a5;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    html.dark {
+      --bg-app: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-input: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-text: #38bdf8;
+      --liq-bg: rgba(30, 64, 175, 0.25);
+      --liq-text: #93c5fd;
+      --liq-border: rgba(59, 130, 246, 0.4);
+      --mix-bg: rgba(146, 64, 14, 0.28);
+      --mix-text: #fcd34d;
+      --mix-border: rgba(245, 158, 11, 0.4);
+      --vap-bg: rgba(22, 101, 52, 0.28);
+      --vap-text: #86efac;
+      --vap-border: rgba(34, 197, 94, 0.4);
+      --sup-bg: rgba(107, 33, 168, 0.28);
+      --sup-text: #d8b4fe;
+      --sup-border: rgba(168, 85, 247, 0.4);
+      --err-bg: rgba(153, 27, 27, 0.3);
+      --err-text: #fca5a5;
+      --err-border: rgba(239, 68, 68, 0.4);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: clip;
+      overscroll-behavior-y: none;
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
+      -webkit-font-smoothing: antialiased;
+      -webkit-user-select: none;
+      user-select: none;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    input, select, textarea, code, .prop-val, .thermo-table td {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    button, input, select {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    /* =========================================================================
+       HEADER & NAVIGATION BAR (DESKTOP MICA / IOS TRANSLUCENT BAR)
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.86);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    html.dark .topbar {
+      background: rgba(17, 24, 39, 0.86);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 10px max(16px, env(safe-area-inset-left, 16px)) 10px max(16px, env(safe-area-inset-right, 16px));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .offline-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--vap-bg);
+      color: var(--vap-text);
+      border: 1px solid var(--vap-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .offline-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #16a34a;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-main);
+    }
+
+    .nav-tab.active {
+      background: var(--bg-surface);
+      color: var(--accent-text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       IOS BOTTOM TAB BAR (VISIBLE ON MOBILE VIEWPORTS)
+       ========================================================================= */
+    .ios-tabbar {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .nav-tabs {
+        display: none;
+      }
+      body {
+        padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+      }
+      .topbar-inner {
+        padding: 8px 12px;
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+      .brand {
+        min-width: 0;
+        flex: 1 1 auto;
+        gap: 8px;
+      }
+      .brand-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      .brand-title {
+        font-size: 14px;
+        gap: 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .offline-pill {
+        font-size: 10px;
+        padding: 1px 6px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .topbar-actions {
+        width: auto;
+        flex-shrink: 0;
+        gap: 5px;
+      }
+      .topbar-actions .btn-sm {
+        padding: 6px 9px;
+        font-size: 11.5px;
+        border-radius: 8px;
+      }
+      .hide-mobile {
+        display: none;
+      }
+      .container {
+        padding: 10px 10px 18px;
+      }
+      .card {
+        padding: 13px;
+        border-radius: 16px;
+      }
+      .ios-tabbar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 45;
+        background: rgba(255, 255, 255, 0.88);
+        border-top: 1px solid var(--border);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+        justify-content: space-around;
+        align-items: center;
+      }
+      html.dark .ios-tabbar {
+        background: rgba(17, 24, 39, 0.88);
+      }
+      .ios-tab-item {
+        flex: 1;
+        border: none;
+        background: transparent;
+        color: var(--text-soft);
+        font-family: inherit;
+        font-size: 10px;
+        font-weight: 600;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 4px 2px;
+        cursor: pointer;
+        transition: color 0.15s ease, transform 0.1s ease;
+      }
+      .ios-tab-item:active {
+        transform: scale(0.94);
+      }
+      .ios-tab-item.active {
+        color: var(--accent-text);
+      }
+      .ios-tab-icon {
+        width: 22px;
+        height: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    /* =========================================================================
+       INSTALL MODAL / SHEET (IOS + WINDOWS)
+       ========================================================================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      max-width: 540px;
+      width: 100%;
+      padding: 20px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .sheet-grabber {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-card {
+        border-radius: 22px 22px 0 0;
+        max-width: 100%;
+        max-height: 88dvh;
+        padding: 10px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+        animation: sheetSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .sheet-grabber {
+        display: block;
+        width: 38px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--border-strong);
+        margin: 0 auto 12px;
+      }
+    }
+
+    @keyframes sheetSlideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-step {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    /* =========================================================================
+       LAYOUT CONTAINERS & CARDS
+       ========================================================================= */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px max(16px, env(safe-area-inset-left, 16px)) 24px max(16px, env(safe-area-inset-right, 16px));
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: viewFadeIn 0.16s ease-out;
+    }
+
+    .grid-fixer {
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      width: 100%;
+    }
+
+    .grid-fixer > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-fixer {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-fixer {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* =========================================================================
+       CONTROLS: FLUID PILLS, PAIR CHIPS, INPUTS
+       ========================================================================= */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 768px) {
+      #fluid-selector {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        margin-left: -2px;
+        margin-right: -2px;
+        padding-left: 2px;
+        padding-right: 2px;
+      }
+      #fluid-selector::-webkit-scrollbar {
+        display: none;
+      }
+      #fluid-selector .pill-btn {
+        flex: 0 0 auto;
+        padding: 7px 12px;
+        border-radius: 999px;
+      }
+    }
+
+    .pill-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .pill-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .pair-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .pair-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .pair-grid .pill-btn {
+        padding: 7px 3px;
+        font-size: 11.5px;
+        text-align: center;
+      }
+    }
+
+    .input-row {
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+
+    .input-combo {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .form-input, .form-select {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input {
+      width: 100%;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .form-select {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      min-width: 0;
+      max-width: 45%;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .grid-cols-2-fit {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-cols-3-fit {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 440px) {
+      .grid-cols-3-fit {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    @media (max-width: 768px) {
+      .form-input, .form-select {
+        font-size: 16px;
+        padding: 10px 11px;
+        border-radius: 10px;
+      }
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    /* =========================================================================
+       PHASE STATUS BANNER & PROPERTY CARDS
+       ========================================================================= */
+    .phase-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .phase-liquid    { background: var(--liq-bg); color: var(--liq-text); border-color: var(--liq-border); }
+    .phase-mixture   { background: var(--mix-bg); color: var(--mix-text); border-color: var(--mix-border); }
+    .phase-vapor     { background: var(--vap-bg); color: var(--vap-text); border-color: var(--vap-border); }
+    .phase-supercrit { background: var(--sup-bg); color: var(--sup-text); border-color: var(--sup-border); }
+    .phase-error     { background: var(--err-bg); color: var(--err-text); border-color: var(--err-border); }
+
+    .phase-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .phase-sub {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .prop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 155px), 1fr));
+      gap: 10px;
+    }
+
+    .prop-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .prop-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prop-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 3px;
+    }
+
+    .prop-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .prop-unit {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .sat-strip {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .sat-item strong {
+      color: var(--text-main);
+      font-family: var(--font-mono);
+    }
+
+    .diagram-box {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       DATA TABLES & CATALOG BROWSER
+       ========================================================================= */
+    .table-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      max-height: 540px;
+      overflow-y: auto;
+    }
+
+    .thermo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .thermo-table thead {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--bg-subtle);
+    }
+
+    .thermo-table th {
+      text-align: left;
+      padding: 9px 11px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .thermo-table td {
+      padding: 7px 11px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .thermo-table tbody tr {
+      cursor: pointer;
+      transition: background-color 0.1s ease;
+    }
+
+    .thermo-table tbody tr:hover {
+      background: var(--accent-soft);
+    }
+
+    /* =========================================================================
+       TOAST NOTIFICATION & AUDIT BOX
+       ========================================================================= */
+    .toast {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      right: 20px;
+      z-index: 80;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    @media (max-width: 768px) {
+      .toast {
+        bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+        right: 16px;
+        left: 16px;
+        text-align: center;
+      }
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .audit-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP APPLICATION HEADER
+       ========================================================================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">T·s</div>
+        <div>
+          <div class="brand-title">
+            ThermoTables Pro
+            <span class="offline-pill"><span class="offline-dot"></span> 100% Offline Ready</span>
+          </div>
+          <div class="brand-sub">SI Property Tables A-1 to A-27 &amp; Multi-Property State Fixer</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Main Navigation">
+        <button class="nav-tab active" data-view="view-fixer" role="tab" aria-selected="true" title="Shortcut: Alt+1">
+          State Fixer &amp; Diagrams
+        </button>
+        <button class="nav-tab" data-view="view-tables" role="tab" aria-selected="false" title="Shortcut: Alt+2">
+          All 27 Tables (A-1–A-27)
+        </button>
+        <button class="nav-tab" data-view="view-tools" role="tab" aria-selected="false" title="Shortcut: Alt+3">
+          Interpolator, Z-Chart &amp; Units
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-sm" id="btn-install-guide" title="Install on iPhone or Windows">App<span class="hide-mobile"> Install</span></button>
+        <button class="btn btn-sm" id="btn-theme" title="Toggle Dark/Light Theme">Dark<span class="hide-mobile"> Mode</span></button>
+        <button class="btn btn-sm btn-primary" id="btn-download-offline" title="Save complete standalone offline HTML file">
+          Save<span class="hide-mobile"> HTML</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN APPLICATION WORKSPACE
+       ========================================================================= -->
+  <main class="container">
+
+    <!-- =======================================================================
+         VIEW 1: THERMODYNAMIC STATE FIXER + LIVE PHASE DIAGRAMS + CYCLE PINNER
+         ======================================================================= -->
+    <section id="view-fixer" class="view-section active">
+      <div class="grid-fixer">
+
+        <!-- LEFT COLUMN: INPUTS & CONTROLS -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">1. Substance &amp; State Inputs</span>
+            <button class="btn btn-sm" id="btn-reset-state">Reset</button>
+          </div>
+
+          <span class="section-label">Working Fluid / Substance</span>
+          <div class="pill-group" id="fluid-selector">
+            <button class="pill-btn active" data-fluid="H2O">Water / Steam</button>
+            <button class="pill-btn" data-fluid="R22">R-22</button>
+            <button class="pill-btn" data-fluid="R134a">R-134a</button>
+            <button class="pill-btn" data-fluid="NH3">Ammonia (NH₃)</button>
+            <button class="pill-btn" data-fluid="Propane">Propane</button>
+            <button class="pill-btn" data-fluid="Air">Air (IG)</button>
+            <button class="pill-btn" data-fluid="CO2">CO₂ (IG)</button>
+            <button class="pill-btn" data-fluid="CO">CO (IG)</button>
+            <button class="pill-btn" data-fluid="H2O_IG">H₂O Gas (IG)</button>
+            <button class="pill-btn" data-fluid="O2">O₂ (IG)</button>
+            <button class="pill-btn" data-fluid="N2">N₂ (IG)</button>
+          </div>
+
+          <span class="section-label">Independent Property Pair</span>
+          <div class="pair-grid" id="pair-selector"></div>
+
+          <!-- Property 1 Input -->
+          <div class="input-row">
+            <label class="section-label" id="label-p1" for="input-p1">Pressure (P)</label>
+            <div class="input-combo">
+              <input type="number" step="any" id="input-p1" class="form-input" value="10">
+              <select id="unit-p1" class="form-select"></select>
+            </div>
+          </div>
+
+          <!-- Property 2 Input -->
+          <div class="input-row">
+            <label class="section-label" id="label-p2" for="input-p2">Temperature (T)</label>
+            <div class="input-combo">
+              <input type="number" step="any" id="input-p2" class="form-input" value="320">
+              <select id="unit-p2" class="form-select"></select>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-top:6px;">
+            <button class="btn btn-primary" style="flex:1;" id="btn-solve">Fix State</button>
+            <button class="btn" id="btn-pin-state" title="Pin current state to Cycle Table (Ctrl+Enter)">+ Pin State</button>
+          </div>
+
+          <!-- Quick Benchmark Presets -->
+          <div class="preset-bar" id="preset-bar">
+            <span class="section-label" style="width:100%; margin-bottom:2px;">Quick Test States</span>
+            <button class="btn btn-sm preset-btn" data-fluid="H2O" data-pair="PT" data-v1="10" data-u1="bar" data-v2="320" data-u2="C">Steam 10 bar, 320°C</button>
+            <button class="btn btn-sm preset-btn" data-fluid="H2O" data-pair="Ph" data-v1="10" data-u1="bar" data-v2="2274.28" data-u2="kJ/kg">2-Phase x=0.75</button>
+            <button class="btn btn-sm preset-btn" data-fluid="H2O" data-pair="PT" data-v1="100" data-u1="bar" data-v2="80" data-u2="C">Subcooled 100 bar, 80°C</button>
+            <button class="btn btn-sm preset-btn" data-fluid="R134a" data-pair="Px" data-v1="2.4" data-u1="bar" data-v2="0" data-u2="-">R-134a Sat Liq 2.4 bar</button>
+            <button class="btn btn-sm preset-btn" data-fluid="Air" data-pair="PT" data-v1="1.01325" data-u1="bar" data-v2="25" data-u2="C">Air 1 atm, 25°C</button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: RESULTS, EXTENDED PROPERTIES, DIAGRAM & PINNED STATES -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+
+          <!-- State Results Card -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">2. Fixed Thermodynamic State</span>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span class="mono" style="font-size:11px; color:var(--text-soft);" id="table-source-tag">Tables A-2–A-5</span>
+                <button class="btn btn-sm" id="btn-copy-state">Copy All</button>
+              </div>
+            </div>
+
+            <!-- Phase Status Banner -->
+            <div id="phase-banner" class="phase-banner phase-vapor">
+              <div>
+                <div class="phase-title" id="phase-title">Superheated Vapor</div>
+                <div class="phase-sub" id="phase-sub">T &gt; T_sat(P) — Single-phase vapor region</div>
+              </div>
+              <span class="mono" style="font-size:12px; font-weight:700;" id="phase-badge">PHASE FIXED</span>
+            </div>
+
+            <!-- Primary Property Cards -->
+            <div class="prop-grid" id="prop-cards"></div>
+
+            <!-- Extended Thermophysical, Derivative & Transport Properties -->
+            <div style="margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+                <span class="section-label" style="margin-bottom:0;">Extended Thermophysical &amp; Transport Properties</span>
+                <span class="mono" style="font-size:11px; color:var(--text-soft);" id="ext-prop-note">Click any card to copy</span>
+              </div>
+              <div class="prop-grid" id="ext-prop-cards"></div>
+            </div>
+
+            <!-- Saturation Reference Strip -->
+            <div class="sat-strip" id="sat-strip"></div>
+
+            <!-- Interpolation Audit Note -->
+            <div class="audit-box" id="audit-body"></div>
+          </div>
+
+          <!-- Interactive Property Diagram Card -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">3. Live Property Diagram &amp; Saturation Dome</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="pill-btn active" id="btn-diag-zoom" title="Toggle between local state auto-scale and full saturation dome">Zoom: State</button>
+                <button class="pill-btn active diag-mode-btn" data-diag="Ts">T–s Diagram</button>
+                <button class="pill-btn diag-mode-btn" data-diag="PvTex" title="Textbook-proportioned P–v diagram with skewed axes labeled in actual bar and m³/kg units + isotherms">P–v (Textbook)</button>
+                <button class="pill-btn diag-mode-btn" data-diag="PvLin">P–v (Linear)</button>
+                <button class="pill-btn diag-mode-btn" data-diag="Pv">log P–log v</button>
+                <button class="pill-btn diag-mode-btn" data-diag="hs">h–s (Mollier)</button>
+              </div>
+            </div>
+            <div class="diagram-box" id="diagram-container"></div>
+          </div>
+
+          <!-- Pinned Process / Cycle States Table -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">4. Pinned Cycle / Process States &amp; Step Deltas</span>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-sm" id="btn-export-csv">Export CSV</button>
+                <button class="btn btn-sm" id="btn-clear-pins">Clear</button>
+              </div>
+            </div>
+            <div class="table-wrap" style="max-height:260px;">
+              <table class="thermo-table" id="pinned-table">
+                <thead>
+                  <tr>
+                    <th>State</th>
+                    <th>Fluid</th>
+                    <th>Phase</th>
+                    <th>P (bar)</th>
+                    <th>T (°C)</th>
+                    <th>x</th>
+                    <th>v (m³/kg)</th>
+                    <th>u (kJ/kg)</th>
+                    <th>h (kJ/kg)</th>
+                    <th>s (kJ/kg·K)</th>
+                    <th>Δh (kJ/kg)</th>
+                    <th>Δs (kJ/kg·K)</th>
+                  </tr>
+                </thead>
+                <tbody id="pinned-tbody">
+                  <tr>
+                    <td colspan="12" style="text-align:center; color:var(--text-soft); padding:16px;">
+                      No states pinned yet. Click <strong>+ Pin State</strong> above to log Rankine, Brayton, or refrigeration cycle points.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 2: ALL 27 SI THERMODYNAMIC PROPERTY TABLES (A-1 THROUGH A-27)
+         ======================================================================= -->
+    <section id="view-tables" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="card-title" id="active-table-title">Table A-1: Atomic/Molecular Weights &amp; Critical Properties</span>
+            <div style="font-size:12px; color:var(--text-soft);" id="active-table-desc">Click any numeric row to send state directly into the State Fixer (where applicable).</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="table-search" class="form-input" style="width:220px; font-family:var(--font-sans); font-size:13px; padding:7px 10px;" placeholder="Filter rows or values...">
+          </div>
+        </div>
+
+        <span class="section-label">Select SI Reference Table (Tables A-1 – A-27)</span>
+        <div class="table-pills" id="table-selector-pills"></div>
+
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="thermo-table" id="catalog-table">
+            <thead id="catalog-thead"></thead>
+            <tbody id="catalog-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 3: INTERPOLATOR, GENERALIZED COMPRESSIBILITY (Z) & UNIT CONVERTER
+         ======================================================================= -->
+    <section id="view-tools" class="view-section">
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:16px;">
+
+        <!-- Generalized Compressibility (Z) & Principle of Corresponding States -->
+        <div class="card" style="grid-column: 1 / -1;">
+          <div class="card-header">
+            <div>
+              <span class="card-title">Generalized Compressibility (Z) &amp; Principle of Corresponding States</span>
+              <div style="font-size:12px; color:var(--text-soft);">Normalize P and T by Table A-1 critical values (P_R = P/P_c, T_R = T/T_c) to solve real-gas Z = Pv/RT and specific volume</div>
+            </div>
+            <span class="mono" style="font-size:11px; color:var(--accent-text); font-weight:700;">Lee–Kesler / Pitzer Correlation</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:16px; align-items:start;">
+            <div style="min-width:0;">
+              <span class="section-label">Gas / Fluid (Critical Constants from Table A-1)</span>
+              <select id="z-fluid-select" class="form-select" style="width:100%; max-width:100%; margin-bottom:10px;"></select>
+
+              <div class="grid-cols-3-fit" style="margin-bottom:12px;">
+                <div style="min-width:0;">
+                  <label class="section-label">T_c (K)</label>
+                  <input type="number" step="any" id="z-tc" class="form-input" value="132.5">
+                </div>
+                <div style="min-width:0;">
+                  <label class="section-label">P_c (bar)</label>
+                  <input type="number" step="any" id="z-pc" class="form-input" value="37.7">
+                </div>
+                <div style="min-width:0;">
+                  <label class="section-label">Acentric ω</label>
+                  <input type="number" step="any" id="z-omega" class="form-input" value="0.035">
+                </div>
+              </div>
+
+              <span class="section-label">Known Pair</span>
+              <div class="pill-group" id="z-mode-group">
+                <button class="pill-btn active" data-zmode="PT">P &amp; T Known</button>
+                <button class="pill-btn" data-zmode="Pv">P &amp; v Known</button>
+                <button class="pill-btn" data-zmode="Tv">T &amp; v Known</button>
+              </div>
+
+              <div class="grid-cols-2-fit" style="margin-bottom:12px;">
+                <div style="min-width:0;">
+                  <label class="section-label" id="z-lbl-1">Pressure P (bar)</label>
+                  <input type="number" step="any" id="z-in-1" class="form-input" value="75.4">
+                </div>
+                <div style="min-width:0;">
+                  <label class="section-label" id="z-lbl-2">Temperature T (K)</label>
+                  <input type="number" step="any" id="z-in-2" class="form-input" value="198.75">
+                </div>
+              </div>
+
+              <div class="prop-grid" id="z-results-grid"></div>
+            </div>
+
+            <div style="min-width:0;">
+              <span class="section-label">Live Generalized Compressibility Chart (Z vs. Reduced Pressure P_R)</span>
+              <div class="diagram-box" id="z-chart-container"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1D & 2D Linear Table Interpolator -->
+        <div class="card" style="min-width:0;">
+          <div class="card-header">
+            <span class="card-title">Quick 1D Table Interpolator</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+            Enter bounding table values (x₁, y₁) and (x₂, y₂) plus target x to compute exact linear interpolation.
+          </p>
+          <div class="grid-cols-2-fit" style="margin-bottom:10px;">
+            <div style="min-width:0;">
+              <label class="section-label">Lower x₁</label>
+              <input type="number" step="any" id="interp-x1" class="form-input" value="10">
+            </div>
+            <div style="min-width:0;">
+              <label class="section-label">Lower y₁</label>
+              <input type="number" step="any" id="interp-y1" class="form-input" value="2827.9">
+            </div>
+            <div style="min-width:0;">
+              <label class="section-label">Upper x₂</label>
+              <input type="number" step="any" id="interp-x2" class="form-input" value="15">
+            </div>
+            <div style="min-width:0;">
+              <label class="section-label">Upper y₂</label>
+              <input type="number" step="any" id="interp-y2" class="form-input" value="2815.9">
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label class="section-label">Target x</label>
+            <input type="number" step="any" id="interp-x" class="form-input" value="12.5">
+          </div>
+          <div class="phase-banner phase-vapor" style="margin-bottom:0;">
+            <div>
+              <div class="phase-title mono" id="interp-result">y = 2821.9000</div>
+              <div class="phase-sub mono" id="interp-frac">Interpolation factor f = 0.5000</div>
+            </div>
+            <button class="btn btn-sm" id="btn-copy-interp">Copy</button>
+          </div>
+        </div>
+
+        <!-- Engineering Unit Converter -->
+        <div class="card" style="min-width:0;">
+          <div class="card-header">
+            <span class="card-title">Thermodynamic Unit Converter</span>
+          </div>
+          <div style="margin-bottom:10px;">
+            <label class="section-label">Quantity Category</label>
+            <select id="conv-cat" class="form-select" style="width:100%; max-width:100%;">
+              <option value="pressure">Pressure (bar, kPa, MPa, atm, psi)</option>
+              <option value="temperature">Temperature (°C, K, °F, °R)</option>
+              <option value="energy">Specific Energy / Enthalpy (kJ/kg, J/g, Btu/lbm)</option>
+              <option value="entropy">Specific Entropy / Heat Cap. (kJ/kg·K, Btu/lbm·°R)</option>
+              <option value="volume">Specific Volume (m³/kg, cm³/g, ft³/lbm)</option>
+            </select>
+          </div>
+          <div class="grid-cols-2-fit" style="margin-bottom:12px;">
+            <div style="min-width:0;">
+              <label class="section-label">Input Value</label>
+              <input type="number" step="any" id="conv-val" class="form-input" value="10">
+            </div>
+            <div style="min-width:0;">
+              <label class="section-label">From Unit</label>
+              <select id="conv-from" class="form-select" style="width:100%; max-width:100%;"></select>
+            </div>
+          </div>
+          <div class="prop-grid" id="conv-outputs"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       IOS MOBILE BOTTOM TAB BAR
+       ========================================================================= -->
+  <nav class="ios-tabbar" aria-label="Mobile Tab Navigation">
+    <button class="ios-tab-item active" data-view="view-fixer">
+      <span class="ios-tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14"/></svg>
+      </span>
+      <span>State Fixer</span>
+    </button>
+    <button class="ios-tab-item" data-view="view-tables">
+      <span class="ios-tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 9v12"/></svg>
+      </span>
+      <span>All 27 Tables</span>
+    </button>
+    <button class="ios-tab-item" data-view="view-tools">
+      <span class="ios-tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      </span>
+      <span>Z-Chart &amp; Tools</span>
+    </button>
+  </nav>
+
+  <!-- =========================================================================
+       INSTALL GUIDE MODAL (IPHONE IOS & WINDOWS DESKTOP)
+       ========================================================================= -->
+  <div class="modal-backdrop" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-card">
+      <div class="sheet-grabber"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 id="install-modal-title" style="font-size:16px; font-weight:800;">Add to iPhone Home Screen</h2>
+        <button class="btn btn-sm" id="btn-close-install">Done</button>
+      </div>
+      <div class="modal-step">
+        <strong style="color:var(--accent-text);">Option A: True Full-Screen Home Screen App (No Files Bar)</strong><br>
+        Opening inside Apple <em>Files</em> adds a bottom QuickLook toolbar. To get a genuine full-screen Home Screen app icon in Airplane Mode:
+        <ol style="margin:6px 0 8px 18px; line-height:1.45;">
+          <li>Tap <strong>Copy Home Screen App Link</strong> below.</li>
+          <li>Open <strong>Safari</strong>, paste into the address bar, and tap <strong>Go</strong>.</li>
+          <li>Tap Safari's <strong>Share</strong> icon (square with arrow) → <strong>Add to Home Screen</strong>.</li>
+        </ol>
+        <button class="btn btn-sm btn-primary" id="btn-copy-app-uri">Copy Home Screen App Link</button>
+      </div>
+      <div class="modal-step">
+        <strong>Option B: Apple Shortcuts Home Screen Icon</strong><br>
+        Save <code>ThermoTables_Pro.html</code> to <strong>Files → On My iPhone</strong>, open the <strong>Shortcuts</strong> app → <strong>+</strong> → <strong>Open File</strong> (select <code>ThermoTables_Pro.html</code>) → tap Share → <strong>Add to Home Screen</strong>.
+        <div style="margin-top:8px;">
+          <button class="btn btn-sm" id="btn-modal-download">Download ThermoTables_Pro.html</button>
+        </div>
+      </div>
+      <div class="modal-step" style="margin-bottom:0;">
+        <strong>Windows PC (Edge / Chrome App Window)</strong><br>
+        Double-click <code>ThermoTables_Pro.html</code> in Edge or Chrome, then click menu (<strong>⋯</strong>) → <strong>Apps → Install this site as an app</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <!-- =========================================================================
+       EMBEDDED THERMODYNAMIC ENGINE & ALL 27 SI PROPERTY TABLES (A-1 – A-27)
+       ========================================================================= -->
+  <script>
+  'use strict';
+
+  /* ---------------------------------------------------------------------------
+     1. UNIT CONVERSION DEFINITIONS
+     --------------------------------------------------------------------------- */
+  const UNIT_CONFIG = {
+    P: {
+      base: 'bar',
+      units: {
+        bar:  { label: 'bar', toBase: v => v, fromBase: v => v },
+        kPa:  { label: 'kPa', toBase: v => v / 100, fromBase: v => v * 100 },
+        MPa:  { label: 'MPa', toBase: v => v * 10, fromBase: v => v / 10 },
+        atm:  { label: 'atm', toBase: v => v * 1.01325, fromBase: v => v / 1.01325 },
+        psi:  { label: 'psia', toBase: v => v * 0.06894757, fromBase: v => v / 0.06894757 }
+      }
+    },
+    T: {
+      base: 'C',
+      units: {
+        C: { label: '°C', toBase: v => v, fromBase: v => v },
+        K: { label: 'K', toBase: v => v - 273.15, fromBase: v => v + 273.15 },
+        F: { label: '°F', toBase: v => (v - 32) * 5 / 9, fromBase: v => v * 9 / 5 + 32 }
+      }
+    },
+    x: {
+      base: '-',
+      units: {
+        '-': { label: 'quality (0–1)', toBase: v => v, fromBase: v => v },
+        '%': { label: '% vapor', toBase: v => v / 100, fromBase: v => v * 100 }
+      }
+    },
+    h: {
+      base: 'kJ/kg',
+      units: {
+        'kJ/kg':   { label: 'kJ/kg', toBase: v => v, fromBase: v => v },
+        'Btu/lbm': { label: 'Btu/lbm', toBase: v => v * 2.326, fromBase: v => v / 2.326 }
+      }
+    },
+    u: {
+      base: 'kJ/kg',
+      units: {
+        'kJ/kg':   { label: 'kJ/kg', toBase: v => v, fromBase: v => v },
+        'Btu/lbm': { label: 'Btu/lbm', toBase: v => v * 2.326, fromBase: v => v / 2.326 }
+      }
+    },
+    s: {
+      base: 'kJ/kg·K',
+      units: {
+        'kJ/kg·K':   { label: 'kJ/(kg·K)', toBase: v => v, fromBase: v => v },
+        'Btu/lbm·R': { label: 'Btu/(lbm·°R)', toBase: v => v * 4.1868, fromBase: v => v / 4.1868 }
+      }
+    },
+    v: {
+      base: 'm³/kg',
+      units: {
+        'm³/kg':   { label: 'm³/kg', toBase: v => v, fromBase: v => v },
+        'cm³/g':   { label: 'cm³/g', toBase: v => v / 1000, fromBase: v => v * 1000 },
+        'ft³/lbm': { label: 'ft³/lbm', toBase: v => v * 0.06242796, fromBase: v => v / 0.06242796 }
+      }
+    }
+  };
+
+  const PROP_LABELS = {
+    P: 'Pressure (P)',
+    T: 'Temperature (T)',
+    x: 'Quality (x)',
+    h: 'Specific Enthalpy (h)',
+    s: 'Specific Entropy (s)',
+    v: 'Specific Volume (v)',
+    u: 'Internal Energy (u)'
+  };
+
+  /* ---------------------------------------------------------------------------
+     2. REAL FLUID & IDEAL GAS PROPERTY TABLES (SI)
+     --------------------------------------------------------------------------- */
+  const FLUIDS = {
+    H2O: {
+      name: 'Water / Steam (H₂O)',
+      type: 'real',
+      M: 18.015,
+      R: 0.46152,
+      Tc: 373.95,
+      Pc: 220.6,
+      Tmin: 0.01,
+      Tmax: 1000,
+      Pmin: 0.006113,
+      Pmax: 500,
+      tableRef: 'Tables A-2, A-3, A-4, A-5',
+      sat: [
+        [0.01,   0.006113, 0.0010002, 206.136,    0.00, 2375.3,    0.01, 2501.4, 0.0000, 9.1562],
+        [5,      0.008721, 0.0010001, 147.120,   20.97, 2382.3,   20.98, 2510.6, 0.0761, 9.0257],
+        [10,     0.012276, 0.0010004, 106.379,   42.00, 2389.2,   42.01, 2519.8, 0.1510, 8.9008],
+        [15,     0.017051, 0.0010009,  77.926,   62.99, 2396.1,   62.99, 2528.9, 0.2245, 8.7814],
+        [20,     0.02339,  0.0010018,  57.791,   83.95, 2402.9,   83.96, 2538.1, 0.2966, 8.6672],
+        [25,     0.03169,  0.0010029,  43.360,  104.88, 2409.8,  104.89, 2547.2, 0.3674, 8.5580],
+        [30,     0.04246,  0.0010043,  32.894,  125.78, 2416.6,  125.79, 2556.3, 0.4369, 8.4533],
+        [40,     0.07384,  0.0010078,  19.523,  167.56, 2430.1,  167.57, 2574.3, 0.5725, 8.2570],
+        [45.81,  0.10,     0.0010102,  14.674,  191.82, 2437.9,  191.83, 2584.7, 0.6493, 8.1502],
+        [50,     0.1235,   0.0010121,  12.032,  209.32, 2443.5,  209.33, 2592.1, 0.7038, 8.0763],
+        [60,     0.1994,   0.0010172,   7.671,  251.11, 2456.6,  251.13, 2609.6, 0.8312, 7.9096],
+        [69.10,  0.30,     0.0010223,   5.229,  289.20, 2468.4,  289.23, 2625.3, 0.9439, 7.7686],
+        [75.87,  0.40,     0.0010265,   3.993,  317.53, 2477.0,  317.58, 2636.8, 1.0259, 7.6700],
+        [80,     0.4739,   0.0010291,   3.407,  334.86, 2482.2,  334.91, 2643.7, 1.0753, 7.6122],
+        [81.33,  0.50,     0.0010300,   3.240,  340.44, 2483.9,  340.49, 2645.9, 1.0910, 7.5939],
+        [90,     0.7014,   0.0010360,   2.361,  376.85, 2494.5,  376.92, 2660.1, 1.1925, 7.4791],
+        [99.63,  1.00,     0.0010432,   1.694,  417.36, 2506.1,  417.46, 2675.5, 1.3026, 7.3594],
+        [100,    1.0135,   0.0010435,   1.6729, 418.94, 2506.5,  419.04, 2676.1, 1.3069, 7.3549],
+        [111.37, 1.50,     0.0010528,   1.1593, 466.94, 2519.7,  467.11, 2693.6, 1.4336, 7.2233],
+        [120.23, 2.00,     0.0010605,   0.8857, 504.49, 2529.5,  504.70, 2706.7, 1.5301, 7.1271],
+        [133.55, 3.00,     0.0010732,   0.6058, 561.15, 2543.6,  561.47, 2725.3, 1.6718, 6.9919],
+        [143.63, 4.00,     0.0010836,   0.4625, 604.31, 2553.6,  604.74, 2738.6, 1.7766, 6.8959],
+        [151.86, 5.00,     0.0010926,   0.3749, 639.68, 2561.2,  640.23, 2748.7, 1.8607, 6.8213],
+        [158.85, 6.00,     0.0011006,   0.3157, 669.90, 2567.4,  670.56, 2756.8, 1.9312, 6.7600],
+        [164.97, 7.00,     0.0011080,   0.2729, 696.44, 2572.5,  697.22, 2763.5, 1.9922, 6.7080],
+        [170.43, 8.00,     0.0011148,   0.2404, 720.22, 2576.8,  721.11, 2769.1, 2.0462, 6.6628],
+        [179.91, 10.0,     0.0011273,   0.1944, 761.68, 2583.6,  762.81, 2778.1, 2.1387, 6.5865],
+        [198.32, 15.0,     0.0011539,   0.1318, 843.16, 2594.5,  844.89, 2792.2, 2.3150, 6.4448],
+        [212.42, 20.0,     0.0011767,   0.09963,899.78, 2600.3,  908.79, 2799.5, 2.4474, 6.3409],
+        [233.90, 30.0,     0.0012165,   0.06668,1004.78,2604.1, 1008.42, 2804.2, 2.6457, 6.1869],
+        [250.40, 40.0,     0.0012522,   0.04978,1082.31,2602.3, 1087.31, 2801.4, 2.7964, 6.0701],
+        [263.99, 50.0,     0.0012859,   0.03944,1147.81,2597.1, 1154.23, 2794.3, 2.9202, 5.9734],
+        [275.84, 60.0,     0.0013187,   0.03244,1205.44,2589.7, 1213.35, 2784.3, 3.0267, 5.8892],
+        [285.88, 70.0,     0.0013513,   0.02737,1257.55,2580.5, 1267.00, 2772.1, 3.1211, 5.8133],
+        [295.06, 80.0,     0.0013842,   0.02352,1305.57,2569.8, 1316.64, 2758.0, 3.2068, 5.7432],
+        [311.06, 100.0,    0.0014524,   0.01803,1393.04,2544.4, 1407.56, 2724.7, 3.3596, 5.6141],
+        [324.75, 120.0,    0.0015267,   0.01426,1473.0, 2513.7, 1491.3,  2684.9, 3.4962, 5.4924],
+        [336.75, 140.0,    0.0016107,   0.01149,1548.6, 2476.8, 1571.1,  2637.6, 3.6232, 5.3717],
+        [347.44, 160.0,    0.0017107,   0.009306,1622.7,2431.7, 1650.1,  2580.6, 3.7461, 5.2455],
+        [357.06, 180.0,    0.0018397,   0.007489,1698.9,2374.3, 1732.0,  2509.1, 3.8715, 5.1044],
+        [365.81, 200.0,    0.002036,    0.005834,1785.6,2293.0, 1826.3,  2409.7, 4.0139, 4.9269],
+        [373.95, 220.6,    0.003155,    0.003155,2029.6,2029.6, 2099.3,  2099.3, 4.4298, 4.4298]
+      ],
+      sup: {
+        0.06: [[40, 25.67, 2430.5, 2584.5, 8.353], [80, 28.98, 2488.0, 2661.9, 8.585], [120, 32.28, 2546.1, 2739.8, 8.794], [160, 35.58, 2605.0, 2818.5, 8.984], [200, 38.87, 2664.9, 2898.1, 9.160], [300, 47.09, 2819.7, 3102.2, 9.551], [400, 55.31, 2982.0, 3313.9, 9.892], [500, 63.53, 3152.3, 3533.5, 10.196]],
+        0.35: [[80, 4.625, 2483.7, 2645.6, 7.7564], [120, 5.163, 2542.4, 2723.1, 7.9644], [160, 5.696, 2601.2, 2800.6, 8.1519], [200, 6.228, 2660.4, 2878.4, 8.3237], [280, 7.287, 2780.9, 3036.0, 8.6314], [360, 8.344, 2905.5, 3197.5, 8.9038], [440, 9.400, 3034.7, 3363.7, 9.1509], [500, 10.192, 3134.9, 3491.6, 9.3231]],
+        0.70: [[100, 2.434, 2509.7, 2680.0, 7.5341], [120, 2.571, 2539.7, 2719.6, 7.6375], [160, 2.841, 2599.4, 2798.2, 7.8279], [200, 3.108, 2659.1, 2876.7, 8.0012], [280, 3.640, 2780.2, 3035.0, 8.3101], [360, 4.170, 2905.0, 3196.9, 8.5828], [440, 4.698, 3034.4, 3363.3, 8.8301], [500, 5.095, 3134.6, 3491.2, 9.0025]],
+        1.00: [[100, 1.696, 2506.7, 2676.2, 7.3614], [120, 1.793, 2537.3, 2716.6, 7.4668], [160, 1.984, 2597.8, 2796.2, 7.6597], [200, 2.172, 2658.1, 2875.3, 7.8343], [280, 2.546, 2779.6, 3034.2, 8.1445], [360, 2.917, 2904.6, 3196.4, 8.4175], [440, 3.288, 3034.1, 3362.9, 8.6651], [500, 3.565, 3134.4, 3490.9, 8.8375], [600, 4.028, 3301.9, 3704.7, 9.0975], [800, 4.952, 3658.4, 4153.6, 9.5588], [1000, 5.875, 4043.6, 4631.1, 9.9664]],
+        1.50: [[120, 1.188, 2533.3, 2711.4, 7.2693], [160, 1.317, 2595.2, 2792.8, 7.4665], [200, 1.444, 2656.2, 2872.9, 7.6433], [280, 1.695, 2778.6, 3032.8, 7.9555], [360, 1.943, 2904.0, 3195.5, 8.2293], [440, 2.191, 3033.7, 3362.4, 8.4773], [500, 2.376, 3134.0, 3490.4, 8.6499]],
+        3.00: [[140, 0.6167, 2553.0, 2738.0, 7.0226], [160, 0.6506, 2587.1, 2782.3, 7.1276], [200, 0.7163, 2650.7, 2865.5, 7.3115], [280, 0.8440, 2775.4, 3028.6, 7.6299], [360, 0.9695, 2901.9, 3192.8, 7.9061], [440, 1.0941, 3032.3, 3360.6, 8.1552], [500, 1.1871, 3132.9, 3489.0, 8.3282], [600, 1.3414, 3300.8, 3703.2, 8.5892]],
+        5.00: [[160, 0.3836, 2576.0, 2767.8, 6.8659], [200, 0.4249, 2642.9, 2855.4, 7.0592], [240, 0.4646, 2707.6, 2939.9, 7.2307], [280, 0.5034, 2771.2, 3022.9, 7.3865], [360, 0.5796, 2899.2, 3189.0, 7.6660], [440, 0.6548, 3030.5, 3357.9, 7.9165], [500, 0.7109, 3131.6, 3487.1, 8.0899], [600, 0.8041, 3299.6, 3701.7, 8.3522]],
+        7.00: [[180, 0.2847, 2600.7, 2800.0, 6.7901], [200, 0.2999, 2634.8, 2844.8, 6.8865], [240, 0.3292, 2701.8, 2932.2, 7.0641], [280, 0.3574, 2766.9, 3017.1, 7.2233], [360, 0.4126, 2896.5, 3185.3, 7.5063], [440, 0.4667, 3028.7, 3355.4, 7.7583], [500, 0.5070, 3130.2, 3485.1, 7.9325]],
+        10.0: [[200, 0.2060, 2621.9, 2827.9, 6.6940], [240, 0.2275, 2692.9, 2920.4, 6.8817], [280, 0.2480, 2760.2, 3008.2, 7.0465], [320, 0.2678, 2826.1, 3093.9, 7.1962], [360, 0.2873, 2892.4, 3179.7, 7.3361], [400, 0.3066, 2957.3, 3263.9, 7.4651], [440, 0.3257, 3023.6, 3349.3, 7.5883], [500, 0.3541, 3124.4, 3478.5, 7.7622], [600, 0.4011, 3296.8, 3697.9, 8.0290], [800, 0.4943, 3656.2, 4150.5, 8.4938]],
+        15.0: [[200, 0.1325, 2598.1, 2796.8, 6.4546], [240, 0.1483, 2676.9, 2899.3, 6.6628], [280, 0.1627, 2748.6, 2992.7, 6.8381], [320, 0.1765, 2817.1, 3081.9, 6.9938], [360, 0.1899, 2885.1, 3169.9, 7.1375], [400, 0.2030, 2951.3, 3255.8, 7.2690], [440, 0.2160, 3018.5, 3342.5, 7.3940], [500, 0.2352, 3120.3, 3473.1, 7.5698], [600, 0.2668, 3293.9, 3694.0, 7.8385]],
+        20.0: [[240, 0.1085, 2659.6, 2876.5, 6.4952], [280, 0.1200, 2736.4, 2976.4, 6.6828], [320, 0.1308, 2807.9, 3069.5, 6.8452], [360, 0.1411, 2877.7, 3159.9, 6.9927], [400, 0.1512, 2945.2, 3247.6, 7.1271], [440, 0.1611, 3013.4, 3335.5, 7.2540], [500, 0.1757, 3116.2, 3467.6, 7.4317], [600, 0.1996, 3290.9, 3690.1, 7.7024]],
+        30.0: [[240, 0.0682, 2619.7, 2824.3, 6.2265], [280, 0.0771, 2709.9, 2941.3, 6.4462], [320, 0.0850, 2788.4, 3043.4, 6.6245], [360, 0.0923, 2862.2, 3139.2, 6.7808], [400, 0.0994, 2932.8, 3230.9, 6.9212], [440, 0.1062, 3002.9, 3321.5, 7.0520], [500, 0.1162, 3108.0, 3456.5, 7.2338], [600, 0.1324, 3285.0, 3682.3, 7.5085]],
+        40.0: [[280, 0.05546, 2680.0, 2901.8, 6.2568], [320, 0.06199, 2767.4, 3015.4, 6.4553], [360, 0.06788, 2846.1, 3117.6, 6.6221], [400, 0.07341, 2919.9, 3213.6, 6.7690], [440, 0.07872, 2992.2, 3307.1, 6.9041], [500, 0.08643, 3099.5, 3445.3, 7.0901], [600, 0.09885, 3279.1, 3674.4, 7.3688]],
+        60.0: [[280, 0.03317, 2605.2, 2804.2, 5.9252], [320, 0.03876, 2720.0, 2952.6, 6.1846], [360, 0.04331, 2811.2, 3071.1, 6.3782], [400, 0.04739, 2892.9, 3177.2, 6.5408], [440, 0.05122, 2970.0, 3277.3, 6.6853], [500, 0.05665, 3082.2, 3422.2, 6.8803], [600, 0.06525, 3266.9, 3658.4, 7.1677]],
+        80.0: [[320, 0.02682, 2662.7, 2877.2, 5.9489], [360, 0.03089, 2772.7, 3019.8, 6.1819], [400, 0.03432, 2863.8, 3138.3, 6.3634], [440, 0.03742, 2946.7, 3246.1, 6.5190], [500, 0.04175, 3064.3, 3398.3, 6.7240], [600, 0.04845, 3254.4, 3642.0, 7.0206]],
+        100.0: [[320, 0.01925, 2588.8, 2781.3, 5.7103], [360, 0.02331, 2729.1, 2962.1, 6.0060], [400, 0.02641, 2832.4, 3096.5, 6.2120], [440, 0.02911, 2922.1, 3213.2, 6.3805], [500, 0.03279, 3045.8, 3373.7, 6.5966], [600, 0.03837, 3241.7, 3625.3, 6.9029], [800, 0.04859, 3628.9, 4114.8, 7.4077]],
+        140.0: [[360, 0.01422, 2617.4, 2816.5, 5.6602], [400, 0.01722, 2760.9, 3001.9, 5.9448], [440, 0.01954, 2868.6, 3142.2, 6.1474], [500, 0.02249, 3006.9, 3321.8, 6.3894], [600, 0.02683, 3215.7, 3591.3, 6.7172]],
+        200.0: [[400, 0.00994, 2619.3, 2818.1, 5.5540], [440, 0.01222, 2774.9, 3019.4, 5.8450], [500, 0.01476, 2942.9, 3238.2, 6.1401], [600, 0.01818, 3174.0, 3537.6, 6.5048], [800, 0.02385, 3592.7, 4069.7, 7.0544]],
+        300.0: [[400, 0.00279, 2067.4, 2151.1, 4.4728], [440, 0.00674, 2575.3, 2777.5, 5.3775], [500, 0.00868, 2820.7, 3081.1, 5.7905], [600, 0.01144, 3100.5, 3443.9, 6.2331], [800, 0.01562, 3555.5, 4024.2, 6.8332]]
+      },
+      comp: {
+        25:  [[20, 0.0010006, 83.80, 86.30, 0.2961], [40, 0.0010067, 167.25, 169.77, 0.5715], [80, 0.0010280, 334.29, 336.86, 1.0737], [100, 0.0010423, 418.24, 420.85, 1.3050], [140, 0.0010784, 587.82, 590.52, 1.7369], [180, 0.0011261, 761.16, 763.97, 2.1375], [200, 0.0011555, 849.9, 852.8, 2.3294]],
+        50:  [[20, 0.0009995, 83.65, 88.65, 0.2956], [40, 0.0010056, 166.95, 171.97, 0.5705], [80, 0.0010268, 333.72, 338.85, 1.0720], [100, 0.0010410, 417.52, 422.72, 1.3030], [140, 0.0010768, 586.76, 592.15, 1.7343], [180, 0.0011240, 759.63, 765.25, 2.1341], [200, 0.0011530, 848.1, 853.9, 2.3255], [240, 0.0012264, 1031.4, 1037.5, 2.6979]],
+        100: [[20, 0.0009972, 83.36, 93.33, 0.2945], [40, 0.0010034, 166.35, 176.38, 0.5686], [80, 0.0010245, 332.59, 342.83, 1.0688], [100, 0.0010385, 416.12, 426.50, 1.2992], [140, 0.0010737, 584.68, 595.42, 1.7292], [180, 0.0011199, 756.65, 767.84, 2.1275], [200, 0.0011480, 844.5, 856.0, 2.3178], [260, 0.0012645, 1121.1, 1133.7, 2.8699], [300, 0.0013972, 1328.4, 1342.3, 3.2469]],
+        150: [[20, 0.0009950, 83.06, 97.99, 0.2934], [40, 0.0010013, 165.75, 180.78, 0.5666], [80, 0.0010222, 331.48, 346.81, 1.0656], [100, 0.0010361, 414.74, 430.28, 1.2955], [140, 0.0010707, 582.66, 598.72, 1.7242], [200, 0.0011433, 841.0, 858.2, 2.3104], [260, 0.0012550, 1113.4, 1132.2, 2.8559], [300, 0.0013770, 1316.6, 1337.3, 3.2260]],
+        200: [[20, 0.0009928, 82.77, 102.62, 0.2923], [40, 0.0009992, 165.17, 185.16, 0.5646], [80, 0.0010199, 330.40, 350.80, 1.0624], [100, 0.0010337, 413.39, 434.06, 1.2917], [140, 0.0010678, 580.69, 602.04, 1.7193], [200, 0.0011388, 837.7, 860.5, 2.3031], [260, 0.0012462, 1106.2, 1131.1, 2.8430], [300, 0.0013596, 1306.1, 1333.3, 3.2071], [340, 0.0015684, 1539.7, 1571.0, 3.6075]],
+        300: [[20, 0.0009886, 82.17, 111.84, 0.2899], [40, 0.0009951, 164.04, 193.89, 0.5607], [80, 0.0010156, 328.30, 358.77, 1.0561], [100, 0.0010290, 410.78, 441.66, 1.2844], [200, 0.0011302, 831.4, 865.3, 2.2893], [300, 0.0013304, 1287.9, 1327.8, 3.1741]]
+      }
+    },
+
+    R22: {
+      name: 'Refrigerant 22 (CHClF₂)',
+      type: 'real',
+      M: 86.48,
+      R: 0.09614,
+      Tc: 96.0,
+      Pc: 49.8,
+      Tmin: -60,
+      Tmax: 160,
+      Pmin: 0.3749,
+      Pmax: 35,
+      tableRef: 'Tables A-7, A-8, A-9',
+      sat: [
+        [-60, 0.3749, 0.0006833, 0.5372, -21.57, 198.18, -21.54, 218.32, -0.0964, 1.0285],
+        [-50, 0.6439, 0.0006953, 0.3246, -10.89, 202.38, -10.85, 223.28, -0.0474, 1.0028],
+        [-40, 1.0495, 0.0007082, 0.2057,   0.00, 206.56,   0.07, 228.15,  0.0000, 0.9793],
+        [-30, 1.6348, 0.0007223, 0.1358,  11.13, 210.70,  11.25, 232.90,  0.0467, 0.9585],
+        [-20, 2.4483, 0.0007377, 0.09284, 22.49, 214.77,  22.67, 237.50,  0.0924, 0.9398],
+        [-10, 3.5430, 0.0007546, 0.06534, 34.09, 218.74,  34.36, 241.89,  0.1372, 0.9228],
+        [0,   4.9757, 0.0007734, 0.04714, 45.95, 222.58,  46.33, 246.04,  0.1813, 0.9073],
+        [10,  6.8070, 0.0007945, 0.03471, 58.10, 226.25,  58.64, 249.88,  0.2249, 0.8929],
+        [20,  9.1030, 0.0008186, 0.02598, 70.58, 229.69,  71.33, 253.34,  0.2681, 0.8794],
+        [30, 11.934,  0.0008465, 0.01967, 83.48, 232.85,  84.49, 256.32,  0.3112, 0.8663],
+        [40, 15.335,  0.0008795, 0.01501, 96.91, 235.61,  98.26, 258.63,  0.3546, 0.8532],
+        [50, 19.423,  0.0009198, 0.01149,111.02, 237.84, 112.81, 260.15,  0.3987, 0.8397],
+        [60, 24.266,  0.0009714, 0.00877,126.08, 239.29, 128.44, 260.57,  0.4444, 0.8249]
+      ],
+      sup: {
+        1.0: [[-40, 0.2170, 206.7, 228.4, 0.985], [-20, 0.2377, 218.2, 242.0, 1.041], [0, 0.2580, 230.3, 256.1, 1.095], [20, 0.2781, 243.0, 270.8, 1.147], [40, 0.2980, 256.3, 286.1, 1.197], [60, 0.3177, 270.2, 302.0, 1.246], [80, 0.3374, 284.7, 318.4, 1.294], [100, 0.3570, 299.8, 335.5, 1.341]],
+        2.0: [[-20, 0.1157, 216.1, 239.2, 0.967], [0, 0.1265, 228.6, 253.9, 1.023], [20, 0.1370, 241.6, 269.0, 1.076], [40, 0.1473, 255.1, 284.6, 1.128], [60, 0.1574, 269.2, 300.7, 1.178], [80, 0.1674, 283.8, 317.3, 1.226], [100, 0.1774, 299.0, 334.5, 1.273]],
+        5.0: [[10, 0.04914, 230.2, 254.8, 0.937], [20, 0.05147, 237.2, 262.9, 0.965], [40, 0.05593, 251.4, 279.4, 1.019], [60, 0.06022, 266.0, 296.1, 1.071], [80, 0.06439, 281.1, 313.3, 1.121], [100, 0.06847, 296.6, 330.8, 1.169], [120, 0.07249, 312.7, 348.9, 1.216]],
+        10.0: [[30, 0.02471, 236.7, 261.4, 0.898], [40, 0.02606, 244.4, 270.5, 0.928], [60, 0.02855, 260.0, 288.6, 0.984], [80, 0.03089, 275.9, 306.8, 1.037], [100, 0.03312, 292.1, 325.2, 1.087], [120, 0.03528, 308.6, 343.9, 1.136], [140, 0.03738, 325.7, 363.1, 1.184]],
+        16.0: [[50, 0.01548, 243.4, 268.2, 0.875], [60, 0.01648, 251.9, 278.3, 0.906], [80, 0.01825, 268.9, 298.1, 0.964], [100, 0.01986, 286.0, 317.8, 1.018], [120, 0.02137, 303.3, 337.5, 1.070], [140, 0.02280, 320.9, 357.4, 1.119], [160, 0.02418, 338.9, 377.6, 1.167]]
+      }
+    },
+
+    R134a: {
+      name: 'Refrigerant 134a (CF₃CH₂F)',
+      type: 'real',
+      M: 102.03,
+      R: 0.08149,
+      Tc: 101.1,
+      Pc: 40.7,
+      Tmin: -40,
+      Tmax: 160,
+      Pmin: 0.5164,
+      Pmax: 30,
+      tableRef: 'Tables A-10, A-11, A-12',
+      sat: [
+        [-40, 0.5164, 0.0007055, 0.3569, -0.04, 204.45,   0.00, 222.88, 0.0000, 0.9560],
+        [-30, 0.8490, 0.0007201, 0.2237, 12.16, 210.42,  12.22, 229.41, 0.0512, 0.9446],
+        [-20, 1.3373, 0.0007362, 0.1464, 24.67, 216.36,  24.77, 235.94, 0.1016, 0.9352],
+        [-10, 2.0170, 0.0007542, 0.09921,37.49, 222.25,  37.64, 242.26, 0.1512, 0.9273],
+        [-5.37,2.40,  0.0007631, 0.08343,43.54, 224.94,  43.72, 244.96, 0.1741, 0.9241],
+        [0,   2.9401, 0.0007742, 0.06919,50.65, 228.06,  50.88, 248.40, 0.2001, 0.9206],
+        [10,  4.1583, 0.0007969, 0.04938,64.17, 233.75,  64.50, 254.28, 0.2486, 0.9149],
+        [20,  5.728,  0.0008229, 0.03600,78.08, 239.29,  78.55, 259.91, 0.2967, 0.9099],
+        [30,  7.710,  0.0008531, 0.02664,92.46, 244.60,  93.12, 265.14, 0.3446, 0.9052],
+        [40, 10.170,  0.0008889, 0.01995,107.39,249.61, 108.29, 269.90, 0.3926, 0.9005],
+        [50, 13.181,  0.0009322, 0.01502,122.96,254.18, 124.19, 273.98, 0.4410, 0.8953],
+        [60, 16.818,  0.0009864, 0.01131,139.33,258.13, 140.99, 277.15, 0.4903, 0.8889]
+      ],
+      sup: {
+        1.0: [[-20, 0.1984, 217.5, 237.3, 0.961], [0, 0.2156, 231.1, 252.7, 1.019], [20, 0.2325, 245.5, 268.8, 1.076], [40, 0.2492, 260.7, 285.6, 1.132], [60, 0.2658, 276.7, 303.3, 1.186], [80, 0.2823, 293.5, 321.7, 1.240], [100, 0.2987, 311.1, 341.0, 1.293]],
+        2.4: [[0, 0.08574, 228.3, 248.9, 0.9384], [10, 0.08960, 235.8, 257.3, 0.9687], [20, 0.09336, 243.6, 266.0, 0.9987], [30, 0.09704, 251.6, 274.9, 1.0285], [40, 0.10066, 259.9, 284.1, 1.0581], [60, 0.10776, 277.2, 303.1, 1.1169], [80, 0.11472, 295.4, 322.9, 1.1749]],
+        6.0: [[30, 0.03581, 246.3, 267.8, 0.9327], [40, 0.03747, 254.9, 277.4, 0.9640], [50, 0.03906, 263.8, 287.2, 0.9949], [60, 0.04060, 272.9, 297.3, 1.0255], [80, 0.04356, 291.7, 317.8, 1.0855], [100, 0.04641, 311.4, 339.2, 1.1444], [120, 0.04917, 331.9, 361.4, 1.2023]],
+        10.0: [[40, 0.02041, 249.4, 269.8, 0.9022], [50, 0.02153, 258.9, 280.4, 0.9355], [60, 0.02258, 268.5, 291.1, 0.9680], [80, 0.02453, 288.0, 312.5, 1.0306], [100, 0.02635, 308.1, 334.5, 1.0911], [120, 0.02807, 329.0, 357.1, 1.1502], [140, 0.02972, 350.6, 380.3, 1.2078]],
+        14.0: [[60, 0.01495, 263.4, 284.3, 0.9261], [70, 0.01577, 273.6, 295.7, 0.9597], [80, 0.01653, 283.9, 307.0, 0.9923], [100, 0.01794, 304.6, 329.7, 1.0548], [120, 0.01925, 325.9, 352.9, 1.1152], [140, 0.02048, 347.9, 376.6, 1.1740]]
+      }
+    },
+
+    NH3: {
+      name: 'Ammonia (NH₃)',
+      type: 'real',
+      M: 17.03,
+      R: 0.4882,
+      Tc: 132.4,
+      Pc: 112.8,
+      Tmin: -50,
+      Tmax: 180,
+      Pmin: 0.4086,
+      Pmax: 30,
+      tableRef: 'Tables A-13, A-14, A-15',
+      sat: [
+        [-50, 0.4086, 0.001424, 2.6265, -44.3, 1265.2, -44.2, 1372.5, -0.1942, 6.1561],
+        [-40, 0.7174, 0.001449, 1.5526,   0.0, 1281.5,   0.1, 1392.9,  0.0000, 5.9735],
+        [-30, 1.1955, 0.001476, 0.9635,  44.3, 1297.2,  44.5, 1412.4,  0.1873, 5.8110],
+        [-20, 1.9019, 0.001504, 0.6237,  89.0, 1312.1,  89.3, 1430.7,  0.3682, 5.6643],
+        [-10, 2.9089, 0.001534, 0.4185, 134.1, 1326.1, 134.5, 1447.8,  0.5435, 5.5307],
+        [0,   4.2938, 0.001566, 0.2897, 179.7, 1338.9, 180.4, 1463.3,  0.7140, 5.4076],
+        [10,  6.1505, 0.001601, 0.2056, 225.9, 1350.5, 226.9, 1476.9,  0.8805, 5.2931],
+        [20,  8.5762, 0.001639, 0.1494, 272.9, 1360.6, 274.3, 1488.7,  1.0439, 5.1855],
+        [30, 11.672,  0.001680, 0.1106, 320.7, 1369.0, 322.7, 1498.1,  1.2048, 5.0831],
+        [40, 15.554,  0.001726, 0.0833, 369.6, 1375.5, 372.3, 1505.1,  1.3640, 4.9846],
+        [50, 20.340,  0.001777, 0.0635, 419.8, 1379.8, 423.4, 1509.0,  1.5223, 4.8886]
+      ],
+      sup: {
+        1.0: [[-20, 1.217, 1324.4, 1446.1, 6.017], [0, 1.320, 1358.8, 1490.8, 6.187], [20, 1.422, 1393.3, 1535.5, 6.345], [40, 1.523, 1428.3, 1580.6, 6.494], [80, 1.723, 1500.2, 1672.5, 6.770], [120, 1.922, 1575.4, 1767.6, 7.025]],
+        3.0: [[0, 0.4243, 1346.6, 1473.9, 5.643], [20, 0.4605, 1383.8, 1521.9, 5.813], [40, 0.4957, 1420.5, 1569.2, 5.969], [80, 0.5643, 1494.6, 1663.9, 6.254], [120, 0.6317, 1571.1, 1760.6, 6.513]],
+        8.0: [[20, 0.1615, 1356.7, 1485.9, 5.217], [40, 0.1763, 1398.9, 1539.9, 5.396], [60, 0.1904, 1439.5, 1591.8, 5.556], [100, 0.2173, 1520.2, 1694.0, 5.846], [140, 0.2432, 1602.5, 1797.1, 6.108]],
+        15.0: [[40, 0.0869, 1378.8, 1509.2, 4.989], [60, 0.0955, 1424.9, 1568.2, 5.172], [80, 0.1035, 1468.5, 1623.8, 5.334], [120, 0.1185, 1554.3, 1732.1, 5.624], [160, 0.1328, 1641.2, 1840.4, 5.886]]
+      }
+    },
+
+    Propane: {
+      name: 'Propane (C₃H₈)',
+      type: 'real',
+      M: 44.09,
+      R: 0.1886,
+      Tc: 96.7,
+      Pc: 42.5,
+      Tmin: -40,
+      Tmax: 140,
+      Pmin: 1.11,
+      Pmax: 30,
+      tableRef: 'Tables A-16, A-17, A-18',
+      sat: [
+        [-40, 1.11, 0.001728, 0.372,   0.0, 392.0,   0.2, 433.3, 0.000, 1.858],
+        [-20, 2.45, 0.001802, 0.176,  45.4, 412.2,  45.8, 455.3, 0.187, 1.805],
+        [0,   4.75, 0.001890, 0.0937, 93.2, 432.2,  94.1, 476.7, 0.369, 1.770],
+        [20,  8.36, 0.002000, 0.0540,143.9, 451.5, 145.6, 496.6, 0.548, 1.745],
+        [40, 13.69, 0.002140, 0.0328,198.3, 469.5, 201.2, 514.4, 0.727, 1.727],
+        [60, 21.16, 0.002331, 0.0204,257.6, 485.0, 262.5, 528.2, 0.911, 1.708]
+      ],
+      sup: {
+        1.0: [[-20, 0.464, 415.0, 461.4, 1.983], [0, 0.503, 444.8, 495.1, 2.111], [20, 0.542, 476.8, 531.0, 2.238], [60, 0.619, 547.8, 609.7, 2.490], [100, 0.695, 628.2, 697.7, 2.739]],
+        5.0: [[10, 0.0942, 447.2, 494.3, 1.825], [30, 0.1028, 480.8, 532.2, 1.954], [60, 0.1151, 535.4, 592.9, 2.145], [100, 0.1308, 616.6, 682.0, 2.397]],
+        12.0: [[40, 0.0394, 475.2, 522.5, 1.766], [60, 0.0434, 513.5, 565.6, 1.899], [80, 0.0471, 554.0, 610.5, 2.030], [120, 0.0540, 642.0, 706.8, 2.288]]
+      }
+    },
+
+    /* -------------------------------------------------------------------------
+       IDEAL GASES (Tables A-22 & A-23)
+       ------------------------------------------------------------------------- */
+    Air: {
+      name: 'Air (Ideal Gas)',
+      type: 'idealgas',
+      M: 28.97,
+      R: 0.2870,
+      Tmin: 200,
+      Tmax: 2250,
+      tableRef: 'Table A-22',
+      ig: [
+        [200,  199.97, 142.56, 1.29559, 0.3363, 1707.0],
+        [220,  220.01, 156.82, 1.39105, 0.4690, 1346.0],
+        [240,  240.02, 171.13, 1.47824, 0.6355, 1084.0],
+        [260,  260.09, 185.45, 1.55848, 0.8405,  887.8],
+        [280,  280.13, 199.75, 1.63279, 1.0889,  738.0],
+        [298.15, 298.18, 212.64, 1.69528, 1.3543, 631.9],
+        [300,  300.19, 214.07, 1.70203, 1.3860,  621.2],
+        [320,  320.29, 228.42, 1.76690, 1.7375,  528.6],
+        [340,  340.42, 242.82, 1.82790, 2.149,   454.1],
+        [360,  360.58, 257.24, 1.88543, 2.626,   393.4],
+        [380,  380.77, 271.69, 1.94001, 3.176,   343.4],
+        [400,  400.98, 286.16, 1.99194, 3.806,   301.6],
+        [450,  451.80, 322.62, 2.11161, 5.775,   223.6],
+        [500,  503.02, 359.49, 2.21952, 8.411,   170.6],
+        [550,  554.74, 396.86, 2.31809, 11.86,   133.1],
+        [600,  607.02, 434.78, 2.40902, 16.28,   105.8],
+        [650,  659.84, 473.25, 2.49364, 21.86,    85.34],
+        [700,  713.27, 512.33, 2.57277, 28.80,    69.76],
+        [750,  767.29, 551.99, 2.64737, 37.35,    57.63],
+        [800,  821.95, 592.30, 2.71787, 47.75,    48.08],
+        [900,  932.93, 674.58, 2.84856, 75.29,    34.31],
+        [1000, 1046.04, 758.94, 2.96770, 114.0,   25.17],
+        [1100, 1161.07, 845.33, 3.07732, 167.1,   18.896],
+        [1200, 1277.79, 933.33, 3.17888, 238.0,   14.470],
+        [1400, 1515.42, 1113.52, 3.36200, 450.5,   8.919],
+        [1600, 1757.57, 1298.30, 3.52364, 791.2,   5.804],
+        [1800, 2003.30, 1486.70, 3.66840, 1310.0,  3.944],
+        [2000, 2252.10, 1678.70, 3.79940, 2068.0,  2.776],
+        [2250, 2566.40, 1921.30, 3.94770, 3464.0,  1.864]
+      ]
+    },
+
+    CO2: {
+      name: 'Carbon Dioxide (CO₂)',
+      type: 'idealgas',
+      M: 44.01,
+      R: 0.1889,
+      Tmin: 220,
+      Tmax: 2000,
+      tableRef: 'Table A-23 (Molar → Mass)',
+      ig: [
+        [220,  151.3, 109.7, 4.602,  1.0, 1.0],
+        [250,  174.1, 126.9, 4.699,  1.0, 1.0],
+        [298.15, 212.8, 156.5, 4.855, 1.0, 1.0],
+        [300,  214.4, 157.7, 4.861,  1.0, 1.0],
+        [400,  303.6, 228.0, 5.117,  1.0, 1.0],
+        [500,  401.1, 306.6, 5.334,  1.0, 1.0],
+        [600,  505.5, 392.2, 5.524,  1.0, 1.0],
+        [700,  615.4, 483.2, 5.693,  1.0, 1.0],
+        [800,  729.9, 578.8, 5.846,  1.0, 1.0],
+        [1000, 969.9, 781.0, 6.113,  1.0, 1.0],
+        [1200, 1220.4, 993.7, 6.342, 1.0, 1.0],
+        [1500, 1609.4, 1326.0, 6.631, 1.0, 1.0],
+        [2000, 2279.6, 1901.8, 7.016, 1.0, 1.0]
+      ]
+    },
+
+    CO: {
+      name: 'Carbon Monoxide (CO)',
+      type: 'idealgas',
+      M: 28.01,
+      R: 0.2968,
+      Tmin: 220,
+      Tmax: 2000,
+      tableRef: 'Table A-23 (Molar → Mass)',
+      ig: [
+        [220,  228.2, 162.9, 6.736,  1.0, 1.0],
+        [250,  259.4, 185.2, 6.869,  1.0, 1.0],
+        [298.15, 309.5, 221.0, 7.053, 1.0, 1.0],
+        [300,  311.4, 222.4, 7.059,  1.0, 1.0],
+        [400,  415.7, 297.0, 7.360,  1.0, 1.0],
+        [500,  521.4, 373.0, 7.595,  1.0, 1.0],
+        [600,  629.3, 451.2, 7.792,  1.0, 1.0],
+        [800,  852.7, 615.3, 8.113,  1.0, 1.0],
+        [1000, 1085.6, 788.8, 8.373, 1.0, 1.0],
+        [1500, 1697.8, 1252.6, 8.869, 1.0, 1.0],
+        [2000, 2335.5, 1741.9, 9.236, 1.0, 1.0]
+      ]
+    },
+
+    H2O_IG: {
+      name: 'Water Vapor (Ideal Gas)',
+      type: 'idealgas',
+      M: 18.015,
+      R: 0.46152,
+      Tmin: 220,
+      Tmax: 2000,
+      tableRef: 'Table A-23 (Molar → Mass)',
+      ig: [
+        [220,  404.3, 302.8, 9.914,  1.0, 1.0],
+        [250,  459.7, 344.3, 10.150, 1.0, 1.0],
+        [298.15, 549.8, 412.2, 10.478, 1.0, 1.0],
+        [300,  553.2, 414.7, 10.490, 1.0, 1.0],
+        [400,  741.3, 556.7, 11.031, 1.0, 1.0],
+        [500,  935.1, 704.3, 11.463, 1.0, 1.0],
+        [600,  1135.4, 858.5, 11.828, 1.0, 1.0],
+        [800,  1557.9, 1188.7, 12.435, 1.0, 1.0],
+        [1000, 2011.2, 1549.7, 12.940, 1.0, 1.0],
+        [1500, 3272.7, 2580.4, 13.960, 1.0, 1.0],
+        [2000, 4672.1, 3749.1, 14.764, 1.0, 1.0]
+      ]
+    },
+
+    O2: {
+      name: 'Oxygen (O₂)',
+      type: 'idealgas',
+      M: 32.00,
+      R: 0.2598,
+      Tmin: 220,
+      Tmax: 2000,
+      tableRef: 'Table A-23 (Molar → Mass)',
+      ig: [
+        [220,  200.2, 143.0, 6.129,  1.0, 1.0],
+        [250,  227.5, 162.6, 6.245,  1.0, 1.0],
+        [298.15, 271.3, 193.8, 6.407, 1.0, 1.0],
+        [300,  273.0, 195.1, 6.413,  1.0, 1.0],
+        [400,  365.9, 262.0, 6.680,  1.0, 1.0],
+        [500,  462.4, 332.5, 6.895,  1.0, 1.0],
+        [600,  562.6, 406.7, 7.078,  1.0, 1.0],
+        [800,  772.3, 564.5, 7.379,  1.0, 1.0],
+        [1000, 990.5, 730.7, 7.622,  1.0, 1.0],
+        [1500, 1559.1, 1169.4, 8.083, 1.0, 1.0],
+        [2000, 2149.4, 1629.8, 8.422, 1.0, 1.0]
+      ]
+    },
+
+    N2: {
+      name: 'Nitrogen (N₂)',
+      type: 'idealgas',
+      M: 28.01,
+      R: 0.2968,
+      Tmin: 220,
+      Tmax: 2000,
+      tableRef: 'Table A-23 (Molar → Mass)',
+      ig: [
+        [220,  228.5, 163.2, 6.524,  1.0, 1.0],
+        [250,  259.7, 185.5, 6.657,  1.0, 1.0],
+        [298.15, 309.5, 221.0, 6.840, 1.0, 1.0],
+        [300,  311.5, 222.5, 6.846,  1.0, 1.0],
+        [400,  415.6, 296.9, 7.146,  1.0, 1.0],
+        [500,  520.9, 372.5, 7.381,  1.0, 1.0],
+        [600,  628.2, 450.1, 7.577,  1.0, 1.0],
+        [800,  849.8, 612.4, 7.895,  1.0, 1.0],
+        [1000, 1081.4, 784.6, 8.153, 1.0, 1.0],
+        [1500, 1691.5, 1246.3, 8.647, 1.0, 1.0],
+        [2000, 2328.4, 1734.8, 9.013, 1.0, 1.0]
+      ]
+    }
+  };
+
+  /* ---------------------------------------------------------------------------
+     3. COMPLETE 27-TABLE CATALOG (TABLES A-1 THROUGH A-27)
+     --------------------------------------------------------------------------- */
+  const TABLES_CATALOG = [
+    {
+      id: 'A-1',
+      title: 'Table A-1: Atomic or Molecular Weights and Critical Properties of Selected Elements and Compounds',
+      headers: ['Substance', 'Formula', 'M (kg/kmol)', 'T_c (K)', 'p_c (bar)', 'Z_c = p_c v_c / R T_c'],
+      rows: [
+        ['Acetylene', 'C₂H₂', '26.04', '309', '62.8', '0.274'],
+        ['Air (equivalent)', '—', '28.97', '133', '37.7', '0.284'],
+        ['Ammonia', 'NH₃', '17.03', '406', '112.8', '0.242'],
+        ['Argon', 'Ar', '39.94', '151', '48.6', '0.290'],
+        ['Benzene', 'C₆H₆', '78.11', '563', '49.3', '0.274'],
+        ['Butane', 'C₄H₁₀', '58.12', '425', '38.0', '0.274'],
+        ['Carbon', 'C', '12.01', '—', '—', '—'],
+        ['Carbon dioxide', 'CO₂', '44.01', '304', '73.9', '0.276'],
+        ['Carbon monoxide', 'CO', '28.01', '133', '35.0', '0.294'],
+        ['Copper', 'Cu', '63.54', '—', '—', '—'],
+        ['Ethane', 'C₂H₆', '30.07', '305', '48.8', '0.285'],
+        ['Ethyl alcohol', 'C₂H₅OH', '46.07', '516', '63.8', '0.249'],
+        ['Ethylene', 'C₂H₄', '28.05', '283', '51.2', '0.270'],
+        ['Helium', 'He', '4.003', '5.2', '2.3', '0.300'],
+        ['Hydrogen', 'H₂', '2.016', '33.2', '13.0', '0.304'],
+        ['Methane', 'CH₄', '16.04', '191', '46.4', '0.290'],
+        ['Methyl alcohol', 'CH₃OH', '32.04', '513', '79.5', '0.220'],
+        ['Nitrogen', 'N₂', '28.01', '126', '33.9', '0.291'],
+        ['Octane', 'C₈H₁₈', '114.22', '569', '24.9', '0.258'],
+        ['Oxygen', 'O₂', '32.00', '154', '50.5', '0.290'],
+        ['Propane', 'C₃H₈', '44.09', '370', '42.7', '0.276'],
+        ['Refrigerant 12', 'CCl₂F₂', '120.92', '385', '41.2', '0.278'],
+        ['Refrigerant 22', 'CHClF₂', '86.48', '369', '49.8', '0.267'],
+        ['Refrigerant 134a', 'CF₃CH₂F', '102.03', '374', '40.7', '0.260'],
+        ['Sulfur dioxide', 'SO₂', '64.06', '431', '78.7', '0.268'],
+        ['Water', 'H₂O', '18.02', '647.3', '220.9', '0.233']
+      ]
+    },
+    {
+      id: 'A-2',
+      title: 'Table A-2: Properties of Saturated Water (Liquid–Vapor): Temperature Table',
+      fluidLink: 'H2O',
+      pairLink: 'Tx',
+      headers: ['Temp. (°C)', 'Press. (bar)', 'v_f (m³/kg)', 'v_g (m³/kg)', 'u_f (kJ/kg)', 'u_g (kJ/kg)', 'h_f (kJ/kg)', 'h_g (kJ/kg)', 's_f (kJ/kg·K)', 's_g (kJ/kg·K)'],
+      rows: FLUIDS.H2O.sat.map(r => r.map((v, i) => i === 1 ? v.toFixed(4) : i === 2 ? v.toFixed(7) : v.toFixed(4)))
+    },
+    {
+      id: 'A-3',
+      title: 'Table A-3: Properties of Saturated Water (Liquid–Vapor): Pressure Table',
+      fluidLink: 'H2O',
+      pairLink: 'Px',
+      headers: ['Press. (bar)', 'Temp. (°C)', 'v_f (m³/kg)', 'v_g (m³/kg)', 'u_f (kJ/kg)', 'u_g (kJ/kg)', 'h_f (kJ/kg)', 'h_g (kJ/kg)', 's_f (kJ/kg·K)', 's_g (kJ/kg·K)'],
+      rows: FLUIDS.H2O.sat.map(r => [r[1].toFixed(4), r[0].toFixed(2), r[2].toFixed(7), r[3].toFixed(4), r[4].toFixed(2), r[5].toFixed(2), r[6].toFixed(2), r[7].toFixed(2), r[8].toFixed(4), r[9].toFixed(4)])
+    },
+    {
+      id: 'A-4',
+      title: 'Table A-4: Properties of Superheated Water Vapor',
+      fluidLink: 'H2O',
+      pairLink: 'PT',
+      headers: ['P (bar)', 'T (°C)', 'v (m³/kg)', 'u (kJ/kg)', 'h (kJ/kg)', 's (kJ/kg·K)'],
+      rows: Object.entries(FLUIDS.H2O.sup).flatMap(([p, arr]) => arr.map(r => [Number(p).toFixed(2), r[0], r[1].toFixed(5), r[2].toFixed(1), r[3].toFixed(1), r[4].toFixed(4)]))
+    },
+    {
+      id: 'A-5',
+      title: 'Table A-5: Properties of Compressed Liquid Water',
+      fluidLink: 'H2O',
+      pairLink: 'PT',
+      headers: ['P (bar)', 'T (°C)', 'v (m³/kg)', 'u (kJ/kg)', 'h (kJ/kg)', 's (kJ/kg·K)'],
+      rows: Object.entries(FLUIDS.H2O.comp).flatMap(([p, arr]) => arr.map(r => [Number(p).toFixed(1), r[0], r[1].toFixed(7), r[2].toFixed(2), r[3].toFixed(2), r[4].toFixed(4)]))
+    },
+    {
+      id: 'A-6',
+      title: 'Table A-6: Properties of Saturated Water (Solid–Vapor): Temperature Table',
+      headers: ['Temp. (°C)', 'Press. (kPa)', 'v_i × 10³ (m³/kg)', 'v_g (m³/kg)', 'u_i (kJ/kg)', 'u_g (kJ/kg)', 'h_i (kJ/kg)', 'h_g (kJ/kg)', 's_i (kJ/kg·K)', 's_g (kJ/kg·K)'],
+      rows: [
+        ['0.01', '0.6113', '1.0908', '206.1', '-333.40', '2375.3', '-333.40', '2501.4', '-1.221', '9.156'],
+        ['0', '0.6108', '1.0908', '206.3', '-333.43', '2375.3', '-333.43', '2501.3', '-1.221', '9.157'],
+        ['-4', '0.437', '1.0901', '283.8', '-341.78', '2369.8', '-341.78', '2494.0', '-1.253', '9.283'],
+        ['-8', '0.310', '1.0894', '394.4', '-350.02', '2364.2', '-350.02', '2486.6', '-1.284', '9.414'],
+        ['-12', '0.217', '1.0888', '553.9', '-358.14', '2358.7', '-358.14', '2479.2', '-1.315', '9.550'],
+        ['-16', '0.151', '1.0882', '786.0', '-366.14', '2353.2', '-366.14', '2471.8', '-1.346', '9.691'],
+        ['-20', '0.103', '1.0876', '1128.6', '-374.03', '2347.7', '-374.03', '2464.3', '-1.377', '9.839'],
+        ['-30', '0.0381', '1.0861', '2947', '-393.23', '2333.8', '-393.23', '2445.5', '-1.455', '10.233'],
+        ['-40', '0.0129', '1.0847', '8354', '-411.70', '2319.8', '-411.70', '2426.5', '-1.532', '10.671']
+      ]
+    },
+    {
+      id: 'A-7',
+      title: 'Table A-7: Properties of Saturated Refrigerant 22 (Liquid–Vapor): Temperature Table',
+      fluidLink: 'R22',
+      pairLink: 'Tx',
+      headers: ['Temp. (°C)', 'Press. (bar)', 'v_f (m³/kg)', 'v_g (m³/kg)', 'u_f (kJ/kg)', 'u_g (kJ/kg)', 'h_f (kJ/kg)', 'h_g (kJ/kg)', 's_f (kJ/kg·K)', 's_g (kJ/kg·K)'],
+      rows: FLUIDS.R22.sat.map(r => r.map(v => v.toFixed(4)))
+    },
+    {
+      id: 'A-8',
+      title: 'Table A-8: Properties of Saturated Refrigerant 22 (Liquid–Vapor): Pressure Table',
+      fluidLink: 'R22',
+      pairLink: 'Px',
+      headers: ['Press. (bar)', 'Temp. (°C)', 'v_f (m³/kg)', 'v_g (m³/kg)', 'u_f (kJ/kg)', 'u_g (kJ/kg)', 'h_f (kJ/kg)', 'h_g (kJ/kg)', 's_f (kJ/kg·K)', 's_g (kJ/kg·K)'],
+      rows: FLUIDS.R22.sat.map(r => [r[1].toFixed(4), r[0].toFixed(2), r[2].toFixed(6), r[3].toFixed(5), r[4].toFixed(2), r[5].toFixed(2), r[6].toFixed(2), r[7].toFixed(2), r[8].toFixed(4), r[9].toFixed(4)])
+    },
+    {
+      id: 'A-9',
+      title: 'Table A-9: Properties of Superheated Refrigerant 22 Vapor',
+      fluidLink: 'R22',
+      pairLink: 'PT',
+      headers: ['P (bar)', 'T (°C)', 'v (m³/kg)', 'u (kJ/kg)', 'h (kJ/kg)', 's (kJ/kg·K)'],
+      rows: Object.entries(FLUIDS.R22.sup).flatMap(([p, arr]) => arr.map(r => [Number(p).toFixed(1), r[0], r[1].toFixed(5), r[2].toFixed(1), r[3].toFixed(1), r[4].toFixed(4)]))
+    },
+    {
+      id: 'A-10',
+      title: 'Table A-10: Properties of Saturated Refrigerant 134a (Liquid–Vapor): Temperature Table',
+      fluidLink: 'R134a',
+      pairLink: 'Tx',
+      headers: ['Temp. (°C)', 'Press. (bar)', 'v_f (m³/kg)', 'v_g (m³/kg)', 'u_f (kJ/kg)', 'u_g (kJ/kg)', 'h_f (kJ/kg)', 'h_g (kJ/kg)', 's_f (kJ/kg·K)', 's_g (kJ/kg·K)'],
+      rows: FLUIDS.R134a.sat.map(r => r.map(v => v.toFixed(4)))
+    },
+    {
+      id: 'A-11',
+      title: 'Table A-11: Properties of Saturated Refrigerant 134a (Liquid–Vapor): Pressure Table',
+      fluidLink: 'R134a',
+      pairLink: 'Px',
+      headers: ['Press. (bar)', 'Temp. (°C)', 'v_f (m³/kg)', 'v_g (m³/kg)', 'u_f (kJ/kg)', 'u_g (kJ/kg)', 'h_f (kJ/kg)', 'h_g (kJ/kg)', 's_f (kJ/kg·K)', 's_g (kJ/kg·K)'],
+      rows: FLUIDS.R134a.sat.map(r => [r[1].toFixed(4), r[0].toFixed(2), r[2].toFixed(6), r[3].toFixed(5), r[4].toFixed(2), r[5].toFixed(2), r[6].toFixed(2), r[7].toFixed(2), r[8].toFixed(4), r[9].toFixed(4)])
+    },
+    {
+      id: 'A-12',
+      title: 'Table A-12: Properties of Superheated Refrigerant 134a Vapor',
+      fluidLink: 'R134a',
+      pairLink: 'PT',
+      headers: ['P (bar)', 'T (°C)', 'v (m³/kg)', 'u (kJ/kg)', 'h (kJ/kg)', 's (kJ/kg·K)'],
+      rows: Object.entries(FLUIDS.R134a.sup).flatMap(([p, arr]) => arr.map(r => [Number(p).toFixed(1), r[0], r[1].toFixed(5), r[2].toFixed(1), r[3].toFixed(1), r[4].toFixed(4)]))
+    },
+    {
+      id: 'A-13',
+      title: 'Table A-13: Properties of Saturated Ammonia (Liquid–Vapor): Temperature Table',
+      fluidLink: 'NH3',
+      pairLink: 'Tx',
+      headers: ['Temp. (°C)', 'Press. (bar)', 'v_f (m³/kg)', 'v_g (m³/kg)', 'u_f (kJ/kg)', 'u_g (kJ/kg)', 'h_f (kJ/kg)', 'h_g (kJ/kg)', 's_f (kJ/kg·K)', 's_g (kJ/kg·K)'],
+      rows: FLUIDS.NH3.sat.map(r => r.map(v => v.toFixed(4)))
+    },
+    {
+      id: 'A-14',
+      title: 'Table A-14: Properties of Saturated Ammonia (Liquid–Vapor): Pressure Table',
+      fluidLink: 'NH3',
+      pairLink: 'Px',
+      headers: ['Press. (bar)', 'Temp. (°C)', 'v_f (m³/kg)', 'v_g (m³/kg)', 'u_f (kJ/kg)', 'u_g (kJ/kg)', 'h_f (kJ/kg)', 'h_g (kJ/kg)', 's_f (kJ/kg·K)', 's_g (kJ/kg·K)'],
+      rows: FLUIDS.NH3.sat.map(r => [r[1].toFixed(4), r[0].toFixed(2), r[2].toFixed(6), r[3].toFixed(5), r[4].toFixed(1), r[5].toFixed(1), r[6].toFixed(1), r[7].toFixed(1), r[8].toFixed(4), r[9].toFixed(4)])
+    },
+    {
+      id: 'A-15',
+      title: 'Table A-15: Properties of Superheated Ammonia Vapor',
+      fluidLink: 'NH3',
+      pairLink: 'PT',
+      headers: ['P (bar)', 'T (°C)', 'v (m³/kg)', 'u (kJ/kg)', 'h (kJ/kg)', 's (kJ/kg·K)'],
+      rows: Object.entries(FLUIDS.NH3.sup).flatMap(([p, arr]) => arr.map(r => [Number(p).toFixed(1), r[0], r[1].toFixed(4), r[2].toFixed(1), r[3].toFixed(1), r[4].toFixed(3)]))
+    },
+    {
+      id: 'A-16',
+      title: 'Table A-16: Properties of Saturated Propane (Liquid–Vapor): Temperature Table',
+      fluidLink: 'Propane',
+      pairLink: 'Tx',
+      headers: ['Temp. (°C)', 'Press. (bar)', 'v_f (m³/kg)', 'v_g (m³/kg)', 'u_f (kJ/kg)', 'u_g (kJ/kg)', 'h_f (kJ/kg)', 'h_g (kJ/kg)', 's_f (kJ/kg·K)', 's_g (kJ/kg·K)'],
+      rows: FLUIDS.Propane.sat.map(r => r.map(v => v.toFixed(4)))
+    },
+    {
+      id: 'A-17',
+      title: 'Table A-17: Properties of Saturated Propane (Liquid–Vapor): Pressure Table',
+      fluidLink: 'Propane',
+      pairLink: 'Px',
+      headers: ['Press. (bar)', 'Temp. (°C)', 'v_f (m³/kg)', 'v_g (m³/kg)', 'u_f (kJ/kg)', 'u_g (kJ/kg)', 'h_f (kJ/kg)', 'h_g (kJ/kg)', 's_f (kJ/kg·K)', 's_g (kJ/kg·K)'],
+      rows: FLUIDS.Propane.sat.map(r => [r[1].toFixed(2), r[0].toFixed(1), r[2].toFixed(6), r[3].toFixed(4), r[4].toFixed(1), r[5].toFixed(1), r[6].toFixed(1), r[7].toFixed(1), r[8].toFixed(3), r[9].toFixed(3)])
+    },
+    {
+      id: 'A-18',
+      title: 'Table A-18: Properties of Superheated Propane Vapor',
+      fluidLink: 'Propane',
+      pairLink: 'PT',
+      headers: ['P (bar)', 'T (°C)', 'v (m³/kg)', 'u (kJ/kg)', 'h (kJ/kg)', 's (kJ/kg·K)'],
+      rows: Object.entries(FLUIDS.Propane.sup).flatMap(([p, arr]) => arr.map(r => [Number(p).toFixed(1), r[0], r[1].toFixed(4), r[2].toFixed(1), r[3].toFixed(1), r[4].toFixed(3)]))
+    },
+    {
+      id: 'A-19',
+      title: 'Table A-19: Properties of Selected Solids and Liquids: c_p, ρ, and κ',
+      headers: ['Substance', 'Temp. (°C)', 'Specific Heat c_p (kJ/kg·K)', 'Density ρ (kg/m³)', 'Thermal Cond. κ (W/m·K)'],
+      rows: [
+        ['Aluminum', '27', '0.903', '2700', '237'],
+        ['Copper', '27', '0.385', '8930', '401'],
+        ['Iron', '27', '0.447', '7870', '80.2'],
+        ['Lead', '27', '0.129', '11340', '35.3'],
+        ['Silver', '27', '0.235', '10500', '429'],
+        ['Steel (mild)', '27', '0.500', '7830', '45.3'],
+        ['Brick (common)', '20', '0.840', '1920', '0.72'],
+        ['Concrete', '20', '0.880', '2300', '1.4'],
+        ['Glass (plate)', '20', '0.800', '2500', '1.4'],
+        ['Ice', '0', '2.11', '917', '2.22'],
+        ['Ammonia (liquid)', '27', '4.80', '602', '0.465'],
+        ['Ethyl alcohol', '27', '2.43', '789', '0.171'],
+        ['Glycerin', '27', '2.42', '1260', '0.286'],
+        ['Mercury', '27', '0.139', '13530', '8.54'],
+        ['Refrigerant 134a (liq)', '27', '1.43', '1200', '0.081'],
+        ['Water (liquid)', '27', '4.18', '997', '0.613']
+      ]
+    },
+    {
+      id: 'A-20',
+      title: 'Table A-20: Ideal Gas Specific Heats of Some Common Gases (kJ/kg·K)',
+      headers: ['Temp. (K)', 'Air c_p', 'Air c_v', 'Air k', 'N₂ c_p', 'N₂ k', 'O₂ c_p', 'O₂ k', 'CO₂ c_p', 'CO₂ k'],
+      rows: [
+        ['250', '1.003', '0.716', '1.401', '1.039', '1.400', '0.913', '1.398', '0.791', '1.314'],
+        ['300', '1.005', '0.718', '1.400', '1.039', '1.400', '0.918', '1.395', '0.846', '1.288'],
+        ['350', '1.008', '0.721', '1.398', '1.041', '1.399', '0.928', '1.389', '0.895', '1.268'],
+        ['400', '1.013', '0.726', '1.395', '1.044', '1.397', '0.941', '1.382', '0.939', '1.252'],
+        ['450', '1.020', '0.733', '1.391', '1.049', '1.395', '0.956', '1.373', '0.978', '1.239'],
+        ['500', '1.029', '0.742', '1.387', '1.056', '1.391', '0.972', '1.365', '1.014', '1.229'],
+        ['600', '1.051', '0.764', '1.376', '1.075', '1.382', '1.003', '1.350', '1.075', '1.213'],
+        ['700', '1.075', '0.788', '1.364', '1.098', '1.371', '1.031', '1.337', '1.126', '1.202'],
+        ['800', '1.099', '0.812', '1.354', '1.122', '1.360', '1.054', '1.327', '1.168', '1.193'],
+        ['900', '1.121', '0.834', '1.344', '1.146', '1.350', '1.074', '1.319', '1.204', '1.186'],
+        ['1000', '1.142', '0.855', '1.336', '1.167', '1.341', '1.090', '1.313', '1.234', '1.181']
+      ]
+    },
+    {
+      id: 'A-21',
+      title: 'Table A-21: Variation of c̄_p / R̄ with Temperature for Selected Ideal Gases (300–1000 K)',
+      headers: ['Gas', 'Formula', 'α', 'β × 10³', 'γ × 10⁶', 'δ × 10⁹', 'ε × 10¹²'],
+      rows: [
+        ['Carbon monoxide', 'CO', '3.710', '-1.619', '3.692', '-2.032', '0.240'],
+        ['Carbon dioxide', 'CO₂', '2.401', '8.735', '-6.607', '2.002', '0.000'],
+        ['Hydrogen', 'H₂', '3.057', '2.677', '-5.810', '5.521', '-1.812'],
+        ['Water vapor', 'H₂O', '4.070', '-1.108', '4.152', '-2.964', '0.807'],
+        ['Oxygen', 'O₂', '3.626', '-1.878', '7.055', '-6.764', '2.156'],
+        ['Nitrogen', 'N₂', '3.675', '-1.208', '2.324', '-0.632', '-0.226'],
+        ['Air (dry)', '—', '3.653', '-1.337', '3.294', '-1.913', '0.276'],
+        ['Sulfur dioxide', 'SO₂', '3.267', '5.324', '0.684', '-5.281', '2.559'],
+        ['Methane', 'CH₄', '3.826', '-3.979', '24.558', '-22.733', '6.963'],
+        ['Acetylene', 'C₂H₂', '1.410', '19.057', '-24.501', '16.391', '-4.135'],
+        ['Ethylene', 'C₂H₄', '1.426', '11.383', '7.989', '-16.254', '6.749'],
+        ['Ethane', 'C₂H₆', '1.131', '19.225', '-5.561', '-2.828', '1.787'],
+        ['Propane', 'C₃H₈', '0.966', '27.959', '-8.590', '-3.193', '2.212']
+      ]
+    },
+    {
+      id: 'A-22',
+      title: 'Table A-22: Ideal Gas Properties of Air (Mass Basis)',
+      fluidLink: 'Air',
+      pairLink: 'PT',
+      headers: ['T (K)', 'h (kJ/kg)', 'u (kJ/kg)', 's° (kJ/kg·K)', 'p_r', 'v_r'],
+      rows: FLUIDS.Air.ig.map(r => [r[0], r[1].toFixed(2), r[2].toFixed(2), r[3].toFixed(5), r[4], r[5]])
+    },
+    {
+      id: 'A-23',
+      title: 'Table A-23: Ideal Gas Properties of Selected Gases (Molar Basis: kJ/kmol & kJ/kmol·K)',
+      headers: ['T (K)', 'CO₂ h̄', 'CO₂ s̄°', 'CO h̄', 'CO s̄°', 'H₂O h̄', 'H₂O s̄°', 'O₂ h̄', 'O₂ s̄°', 'N₂ h̄', 'N₂ s̄°'],
+      rows: [
+        ['220', '6659', '202.53', '6391', '188.69', '7284', '178.63', '6404', '196.17', '6391', '182.77'],
+        ['298', '9364', '213.69', '8669', '197.54', '9904', '188.72', '8682', '205.03', '8669', '191.50'],
+        ['300', '9431', '213.92', '8723', '197.72', '9966', '188.93', '8736', '205.21', '8723', '191.68'],
+        ['400', '13372', '225.23', '11644', '206.13', '13356', '198.67', '11711', '213.77', '11640', '200.07'],
+        ['500', '17678', '234.81', '14600', '212.72', '16828', '206.41', '14770', '220.59', '14581', '206.63'],
+        ['600', '22280', '243.20', '17611', '218.20', '20402', '212.92', '17929', '226.35', '17563', '212.07'],
+        ['800', '32179', '257.41', '23844', '227.16', '27896', '223.69', '24523', '235.81', '23714', '220.91'],
+        ['1000', '42769', '269.22', '30355', '234.42', '35882', '232.60', '31389', '243.47', '30129', '228.06'],
+        ['1500', '71078', '292.11', '47517', '248.31', '57999', '250.45', '49292', '257.97', '47073', '241.77'],
+        ['2000', '100804', '309.21', '65408', '258.60', '82593', '264.57', '67881', '268.66', '64810', '251.97']
+      ]
+    },
+    {
+      id: 'A-24',
+      title: 'Table A-24: Constants for the van der Waals, Redlich–Kwong, and Benedict–Webb–Rubin Equations of State',
+      headers: ['Substance', 'vdW a (bar·(m³/kmol)²)', 'vdW b (m³/kmol)', 'RK a (bar·(m³/kmol)²·K⁰·⁵)', 'RK b (m³/kmol)'],
+      rows: [
+        ['Air', '1.368', '0.0367', '15.989', '0.02541'],
+        ['Butane (C₄H₁₀)', '13.86', '0.1162', '289.55', '0.08060'],
+        ['Carbon dioxide (CO₂)', '3.647', '0.0428', '64.43', '0.02963'],
+        ['Carbon monoxide (CO)', '1.474', '0.0395', '17.22', '0.02737'],
+        ['Methane (CH₄)', '2.293', '0.0428', '32.11', '0.02965'],
+        ['Nitrogen (N₂)', '1.366', '0.0386', '15.53', '0.02677'],
+        ['Oxygen (O₂)', '1.369', '0.0317', '17.22', '0.02197'],
+        ['Propane (C₃H₈)', '9.349', '0.0901', '182.23', '0.06242'],
+        ['Refrigerant 12', '10.49', '0.0971', '208.59', '0.06731'],
+        ['Sulfur dioxide (SO₂)', '6.883', '0.0569', '144.80', '0.03945'],
+        ['Water (H₂O)', '5.531', '0.0305', '142.59', '0.02111']
+      ]
+    },
+    {
+      id: 'A-25',
+      title: 'Table A-25: Thermochemical Properties of Selected Substances at 298 K and 1 atm',
+      headers: ['Substance', 'Formula', 'M (kg/kmol)', 'h̄°_f (kJ/kmol)', 'ḡ°_f (kJ/kmol)', 's̄° (kJ/kmol·K)', 'Heating Value HHV (kJ/kg)', 'Heating Value LHV (kJ/kg)'],
+      rows: [
+        ['Carbon', 'C(s)', '12.01', '0', '0', '5.74', '32770', '32770'],
+        ['Hydrogen', 'H₂(g)', '2.016', '0', '0', '130.57', '141780', '119950'],
+        ['Nitrogen', 'N₂(g)', '28.01', '0', '0', '191.50', '—', '—'],
+        ['Oxygen', 'O₂(g)', '32.00', '0', '0', '205.03', '—', '—'],
+        ['Carbon monoxide', 'CO(g)', '28.01', '-110530', '-137150', '197.54', '—', '—'],
+        ['Carbon dioxide', 'CO₂(g)', '44.01', '-393520', '-394380', '213.69', '—', '—'],
+        ['Water (vapor)', 'H₂O(g)', '18.02', '-241820', '-228590', '188.72', '—', '—'],
+        ['Water (liquid)', 'H₂O(l)', '18.02', '-285830', '-237180', '69.95', '—', '—'],
+        ['Methane', 'CH₄(g)', '16.04', '-74850', '-50790', '186.16', '55510', '50020'],
+        ['Acetylene', 'C₂H₂(g)', '26.04', '+226730', '+209170', '200.85', '49910', '48220'],
+        ['Ethylene', 'C₂H₄(g)', '28.05', '+52280', '+68120', '219.83', '50300', '47160'],
+        ['Ethane', 'C₂H₆(g)', '30.07', '-84680', '-32890', '229.49', '51900', '47480'],
+        ['Propane', 'C₃H₈(g)', '44.09', '-103850', '-23490', '269.91', '50350', '46360'],
+        ['Octane (vapor)', 'C₈H₁₈(g)', '114.22', '-208450', '+17320', '463.67', '48260', '44790'],
+        ['Octane (liquid)', 'C₈H₁₈(l)', '114.22', '-249910', '+6610', '360.79', '47900', '44430'],
+        ['Methyl alcohol (l)', 'CH₃OH(l)', '32.04', '-238810', '-166240', '126.80', '22690', '19910'],
+        ['Ethyl alcohol (l)', 'C₂H₅OH(l)', '46.07', '-277690', '-174890', '160.70', '29670', '26800']
+      ]
+    },
+    {
+      id: 'A-26',
+      title: 'Table A-26: Standard Molar Chemical Exergy, ē^ch (kJ/kmol), of Selected Substances at 298.15 K and p₀',
+      headers: ['Substance', 'Formula', 'Model I (kJ/kmol)', 'Model II (kJ/kmol)'],
+      rows: [
+        ['Nitrogen', 'N₂(g)', '639', '720'],
+        ['Oxygen', 'O₂(g)', '3951', '3970'],
+        ['Carbon dioxide', 'CO₂(g)', '14176', '19870'],
+        ['Water (gas)', 'H₂O(g)', '8636', '9500'],
+        ['Water (liquid)', 'H₂O(l)', '45', '900'],
+        ['Carbon (graphite)', 'C(s)', '404590', '410260'],
+        ['Hydrogen', 'H₂(g)', '235249', '236100'],
+        ['Sulfur', 'S(s)', '598158', '609600'],
+        ['Carbon monoxide', 'CO(g)', '269412', '275100'],
+        ['Sulfur dioxide', 'SO₂(g)', '301939', '313400'],
+        ['Nitrogen monoxide', 'NO(g)', '88851', '88900'],
+        ['Nitrogen dioxide', 'NO₂(g)', '55565', '55600'],
+        ['Hydrogen sulfide', 'H₂S(g)', '799890', '812000'],
+        ['Ammonia', 'NH₃(g)', '336684', '337900'],
+        ['Methane', 'CH₄(g)', '824348', '831650'],
+        ['Ethane', 'C₂H₆(g)', '1482033', '1495840'],
+        ['Propane', 'C₃H₈(g)', '—', '2154000'],
+        ['Octane (liquid)', 'C₈H₁₈(l)', '—', '5413100'],
+        ['Methyl alcohol (liquid)', 'CH₃OH(l)', '710747', '718000'],
+        ['Ethyl alcohol (liquid)', 'C₂H₅OH(l)', '1348328', '1357700']
+      ]
+    },
+    {
+      id: 'A-27',
+      title: 'Table A-27: Logarithms to the Base 10 of the Equilibrium Constant K',
+      headers: ['Temp. (K)', 'H₂ ⇌ 2H', 'O₂ ⇌ 2O', 'N₂ ⇌ 2N', '½O₂+½N₂ ⇌ NO', 'H₂O ⇌ H₂+½O₂', 'H₂O ⇌ OH+½H₂', 'CO₂ ⇌ CO+½O₂', 'CO₂+H₂ ⇌ CO+H₂O'],
+      rows: [
+        ['298', '-71.224', '-81.208', '-159.600', '-15.171', '-40.048', '-46.054', '-45.066', '-5.018'],
+        ['500', '-40.316', '-45.880', '-92.672', '-8.783', '-22.886', '-26.130', '-25.025', '-2.139'],
+        ['1000', '-17.292', '-19.614', '-43.056', '-4.062', '-10.062', '-11.280', '-10.221', '-0.159'],
+        ['1200', '-13.414', '-15.208', '-34.754', '-3.275', '-7.899', '-8.811', '-7.764', '+0.135'],
+        ['1400', '-10.630', '-12.054', '-28.812', '-2.712', '-6.347', '-7.021', '-6.014', '+0.333'],
+        ['1600', '-8.532', '-9.684', '-24.350', '-2.290', '-5.180', '-5.677', '-4.706', '+0.474'],
+        ['1800', '-6.896', '-7.836', '-20.874', '-1.962', '-4.270', '-4.613', '-3.693', '+0.577'],
+        ['2000', '-5.582', '-6.356', '-18.092', '-1.699', '-3.540', '-3.776', '-2.884', '+0.656'],
+        ['2200', '-4.502', '-5.142', '-15.810', '-1.484', '-2.942', '-3.091', '-2.226', '+0.716'],
+        ['2400', '-3.600', '-4.130', '-13.908', '-1.305', '-2.443', '-2.520', '-1.679', '+0.764'],
+        ['2600', '-2.836', '-3.272', '-12.298', '-1.154', '-2.021', '-2.038', '-1.219', '+0.802'],
+        ['2800', '-2.178', '-2.536', '-10.914', '-1.025', '-1.658', '-1.624', '-0.825', '+0.833'],
+        ['3000', '-1.606', '-1.898', '-9.716', '-0.913', '-1.343', '-1.265', '-0.485', '+0.858'],
+        ['3500', '-0.462', '-0.620', '-7.312', '-0.690', '-0.712', '-0.552', '+0.190', '+0.902'],
+        ['4000', '+0.400', '+0.340', '-5.504', '-0.524', '-0.238', '-0.011', '+0.692', '+0.930']
+      ]
+    }
+  ];
+
+  /* ---------------------------------------------------------------------------
+     4. APPLICATION STATE & TOAST HELPER
+     --------------------------------------------------------------------------- */
+  const appState = {
+    fluid: 'H2O',
+    pair: 'PT',
+    diagMode: 'Ts',
+    diagZoomState: true,
+    activeTableId: 'A-1',
+    currentResult: null,
+    pinnedStates: [],
+    zMode: 'PT'
+  };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  /* ---------------------------------------------------------------------------
+     5. THERMODYNAMIC INTERPOLATION & TWO-PROPERTY STATE FIXER ENGINE
+     --------------------------------------------------------------------------- */
+  function lerp(x, x1, y1, x2, y2) {
+    if (Math.abs(x2 - x1) < 1e-12) return y1;
+    return y1 + ((x - x1) / (x2 - x1)) * (y2 - y1);
+  }
+
+  // Numerical 1D root-finder (bracketed bisection + secant refinement)
+  function solve1D(fn, lo, hi, target, tol = 1e-6, maxIter = 70) {
+    let fLo = fn(lo) - target;
+    let fHi = fn(hi) - target;
+    if (!Number.isFinite(fLo) || !Number.isFinite(fHi)) return null;
+    if (Math.abs(fLo) <= tol) return lo;
+    if (Math.abs(fHi) <= tol) return hi;
+    if (fLo * fHi > 0) return null;
+
+    let a = lo, b = hi, fa = fLo, fb = fHi;
+    for (let i = 0; i < maxIter; i++) {
+      const m = 0.5 * (a + b);
+      const fm = fn(m) - target;
+      if (!Number.isFinite(fm)) return null;
+      if (Math.abs(fm) <= tol || Math.abs(b - a) <= tol * (1 + Math.abs(m))) return m;
+      if (fa * fm <= 0) {
+        b = m; fb = fm;
+      } else {
+        a = m; fa = fm;
+      }
+    }
+    return 0.5 * (a + b);
+  }
+
+  // Interpolate Saturation row by Temperature T (°C)
+  function getSatAtT(fl, T_C) {
+    const tbl = fl.sat;
+    if (!tbl || T_C < tbl[0][0] - 1e-6 || T_C > tbl[tbl.length - 1][0] + 1e-6) return null;
+    const T = Math.max(tbl[0][0], Math.min(tbl[tbl.length - 1][0], T_C));
+    let idx = 0;
+    while (idx < tbl.length - 2 && tbl[idx + 1][0] < T) idx++;
+    const r1 = tbl[idx], r2 = tbl[idx + 1];
+    // Clausius-Clapeyron log-linear interpolation for saturation pressure
+    const lnP = lerp(T, r1[0], Math.log(r1[1]), r2[0], Math.log(r2[1]));
+    return {
+      T,
+      P: Math.exp(lnP),
+      vf: lerp(T, r1[0], r1[2], r2[0], r2[2]),
+      vg: lerp(T, r1[0], r1[3], r2[0], r2[3]),
+      uf: lerp(T, r1[0], r1[4], r2[0], r2[4]),
+      ug: lerp(T, r1[0], r1[5], r2[0], r2[5]),
+      hf: lerp(T, r1[0], r1[6], r2[0], r2[6]),
+      hg: lerp(T, r1[0], r1[7], r2[0], r2[7]),
+      sf: lerp(T, r1[0], r1[8], r2[0], r2[8]),
+      sg: lerp(T, r1[0], r1[9], r2[0], r2[9])
+    };
+  }
+
+  // Interpolate Saturation row by Pressure P (bar)
+  function getSatAtP(fl, P_bar) {
+    const tbl = fl.sat;
+    if (!tbl || P_bar < tbl[0][1] - 1e-7 || P_bar > tbl[tbl.length - 1][1] + 1e-5) return null;
+    const P = Math.max(tbl[0][1], Math.min(tbl[tbl.length - 1][1], P_bar));
+    let idx = 0;
+    while (idx < tbl.length - 2 && tbl[idx + 1][1] < P) idx++;
+    const r1 = tbl[idx], r2 = tbl[idx + 1];
+    const lnP = Math.log(P), lnP1 = Math.log(r1[1]), lnP2 = Math.log(r2[1]);
+    return {
+      T:  lerp(lnP, lnP1, r1[0], lnP2, r2[0]),
+      P,
+      vf: lerp(lnP, lnP1, r1[2], lnP2, r2[2]),
+      vg: lerp(lnP, lnP1, r1[3], lnP2, r2[3]),
+      uf: lerp(lnP, lnP1, r1[4], lnP2, r2[4]),
+      ug: lerp(lnP, lnP1, r1[5], lnP2, r2[5]),
+      hf: lerp(lnP, lnP1, r1[6], lnP2, r2[6]),
+      hg: lerp(lnP, lnP1, r1[7], lnP2, r2[7]),
+      sf: lerp(lnP, lnP1, r1[8], lnP2, r2[8]),
+      sg: lerp(lnP, lnP1, r1[9], lnP2, r2[9])
+    };
+  }
+
+  // Evaluate single-pressure superheated block at T (°C)
+  function evalIsobarSup(rows, T_C, P_bar, satAtP, fl) {
+    const tMin = rows[0][0], tMax = rows[rows.length - 1][0];
+    if (T_C <= tMin) {
+      if (satAtP && T_C >= satAtP.T - 1e-4 && tMin > satAtP.T) {
+        return {
+          v: lerp(T_C, satAtP.T, satAtP.vg, tMin, rows[0][1]),
+          u: lerp(T_C, satAtP.T, satAtP.ug, tMin, rows[0][2]),
+          h: lerp(T_C, satAtP.T, satAtP.hg, tMin, rows[0][3]),
+          s: lerp(T_C, satAtP.T, satAtP.sg, tMin, rows[0][4])
+        };
+      }
+      return { v: rows[0][1], u: rows[0][2], h: rows[0][3], s: rows[0][4] };
+    }
+    if (T_C >= tMax) {
+      const rA = rows[rows.length - 2], rB = rows[rows.length - 1];
+      const cp = (rB[3] - rA[3]) / (rB[0] - rA[0]);
+      const cv = (rB[2] - rA[2]) / (rB[0] - rA[0]);
+      const dT = T_C - rB[0];
+      return {
+        v: rB[1] * ((T_C + 273.15) / (rB[0] + 273.15)),
+        u: rB[2] + cv * dT,
+        h: rB[3] + cp * dT,
+        s: rB[4] + cp * Math.log((T_C + 273.15) / (rB[0] + 273.15))
+      };
+    }
+    let i = 0;
+    while (i < rows.length - 2 && rows[i + 1][0] < T_C) i++;
+    const a = rows[i], b = rows[i + 1];
+    return {
+      v: lerp(T_C, a[0], a[1], b[0], b[1]),
+      u: lerp(T_C, a[0], a[2], b[0], b[2]),
+      h: lerp(T_C, a[0], a[3], b[0], b[3]),
+      s: lerp(T_C, a[0], a[4], b[0], b[4])
+    };
+  }
+
+  // 2D Bilinear Interpolation in Superheated Vapor Tables (log-P vs T)
+  function evalSuperheatedPT(fl, P_bar, T_C) {
+    const pKeys = Object.keys(fl.sup).map(Number).sort((a, b) => a - b);
+    const sat = getSatAtP(fl, P_bar);
+
+    if (P_bar <= pKeys[0]) {
+      const base = evalIsobarSup(fl.sup[pKeys[0]], T_C, pKeys[0], getSatAtP(fl, pKeys[0]), fl);
+      const ratio = pKeys[0] / P_bar;
+      return {
+        v: base.v * ratio,
+        u: base.u,
+        h: base.h,
+        s: base.s + fl.R * Math.log(ratio)
+      };
+    }
+    if (P_bar >= pKeys[pKeys.length - 1]) {
+      const pTop = pKeys[pKeys.length - 1];
+      return evalIsobarSup(fl.sup[pTop], T_C, pTop, getSatAtP(fl, pTop), fl);
+    }
+
+    let idx = 0;
+    while (idx < pKeys.length - 2 && pKeys[idx + 1] < P_bar) idx++;
+    const p1 = pKeys[idx], p2 = pKeys[idx + 1];
+    const s1 = evalIsobarSup(fl.sup[p1], T_C, p1, getSatAtP(fl, p1), fl);
+    const s2 = evalIsobarSup(fl.sup[p2], T_C, p2, getSatAtP(fl, p2), fl);
+
+    const lnP = Math.log(P_bar), lnP1 = Math.log(p1), lnP2 = Math.log(p2);
+    const v1P1 = s1.v * p1, v2P2 = s2.v * p2;
+    const vInterp = lerp(lnP, lnP1, v1P1, lnP2, v2P2) / P_bar;
+
+    return {
+      v: vInterp,
+      u: lerp(lnP, lnP1, s1.u, lnP2, s2.u),
+      h: lerp(lnP, lnP1, s1.h, lnP2, s2.h),
+      s: lerp(lnP, lnP1, s1.s, lnP2, s2.s)
+    };
+  }
+
+  // 2D Bilinear Interpolation in Compressed Liquid Table (A-5 or Sat Liquid Approximation)
+  function evalCompressedPT(fl, P_bar, T_C) {
+    const satT = getSatAtT(fl, T_C);
+    if (!fl.comp) {
+      if (!satT) return null;
+      const dP_kPa = (P_bar - satT.P) * 100;
+      return {
+        v: satT.vf,
+        u: satT.uf,
+        h: satT.hf + satT.vf * dP_kPa,
+        s: satT.sf,
+        approxNote: 'Compressed liquid approximated as saturated liquid at T (h ≈ h_f(T) + v_f(T)[P − P_sat(T)]).'
+      };
+    }
+
+    const pKeys = Object.keys(fl.comp).map(Number).sort((a, b) => a - b);
+    if (P_bar < pKeys[0] && satT) {
+      const pTop = pKeys[0];
+      const topProps = evalIsobarComp(fl.comp[pTop], T_C);
+      return {
+        v: lerp(P_bar, satT.P, satT.vf, pTop, topProps.v),
+        u: lerp(P_bar, satT.P, satT.uf, pTop, topProps.u),
+        h: lerp(P_bar, satT.P, satT.hf, pTop, topProps.h),
+        s: lerp(P_bar, satT.P, satT.sf, pTop, topProps.s)
+      };
+    }
+
+    let idx = 0;
+    while (idx < pKeys.length - 2 && pKeys[idx + 1] < P_bar) idx++;
+    const p1 = pKeys[idx], p2 = pKeys[Math.min(idx + 1, pKeys.length - 1)];
+    const c1 = evalIsobarComp(fl.comp[p1], T_C);
+    const c2 = evalIsobarComp(fl.comp[p2], T_C);
+    return {
+      v: lerp(P_bar, p1, c1.v, p2, c2.v),
+      u: lerp(P_bar, p1, c1.u, p2, c2.u),
+      h: lerp(P_bar, p1, c1.h, p2, c2.h),
+      s: lerp(P_bar, p1, c1.s, p2, c2.s)
+    };
+  }
+
+  function evalIsobarComp(rows, T_C) {
+    if (T_C <= rows[0][0]) return { v: rows[0][1], u: rows[0][2], h: rows[0][3], s: rows[0][4] };
+    if (T_C >= rows[rows.length - 1][0]) {
+      const last = rows[rows.length - 1];
+      return { v: last[1], u: last[2], h: last[3], s: last[4] };
+    }
+    let i = 0;
+    while (i < rows.length - 2 && rows[i + 1][0] < T_C) i++;
+    const a = rows[i], b = rows[i + 1];
+    return {
+      v: lerp(T_C, a[0], a[1], b[0], b[1]),
+      u: lerp(T_C, a[0], a[2], b[0], b[2]),
+      h: lerp(T_C, a[0], a[3], b[0], b[3]),
+      s: lerp(T_C, a[0], a[4], b[0], b[4])
+    };
+  }
+
+  // Evaluate Ideal Gas at P (bar) and T (°C)
+  function evalIdealGasPT(fluidKey, P_bar, T_C) {
+    const fl = FLUIDS[fluidKey];
+    const T_K = T_C + 273.15;
+    if (P_bar <= 0) return { error: 'Pressure must be greater than 0 for an ideal gas.' };
+    if (T_K < fl.Tmin || T_K > fl.Tmax) {
+      return { error: `Temperature ${T_K.toFixed(2)} K is outside ${fl.tableRef} range (${fl.Tmin}–${fl.Tmax} K).` };
+    }
+    const tbl = fl.ig;
+    let i = 0;
+    while (i < tbl.length - 2 && tbl[i + 1][0] < T_K) i++;
+    const r1 = tbl[i], r2 = tbl[i + 1];
+    const h = lerp(T_K, r1[0], r1[1], r2[0], r2[1]);
+    const u = lerp(T_K, r1[0], r1[2], r2[0], r2[2]);
+    const s0 = lerp(T_K, r1[0], r1[3], r2[0], r2[3]);
+    const pr = Math.exp(lerp(T_K, r1[0], Math.log(r1[4]), r2[0], Math.log(r2[4])));
+    const vr = Math.exp(lerp(T_K, r1[0], Math.log(r1[5]), r2[0], Math.log(r2[5])));
+
+    const P_kPa = P_bar * 100;
+    const v = (fl.R * T_K) / P_kPa;
+    const s = s0 - fl.R * Math.log(P_bar / 1.01325);
+
+    return {
+      fluidKey,
+      fluidName: fl.name,
+      tableRef: fl.tableRef,
+      phaseClass: 'phase-vapor',
+      phaseName: 'Ideal Gas',
+      phaseDesc: `Ideal Gas Law (Pv = RT) with variable specific heats from ${fl.tableRef}`,
+      P: P_bar,
+      T: T_C,
+      T_K,
+      x: null,
+      v,
+      u,
+      h,
+      s,
+      s0,
+      pr: fluidKey === 'Air' ? pr : null,
+      vr: fluidKey === 'Air' ? vr : null,
+      sat: null,
+      audit: `Linearly interpolated at T = ${T_K.toFixed(2)} K between ${r1[0]} K and ${r2[0]} K; pressure entropy correction −R·ln(P/P_ref) applied.`
+    };
+  }
+
+  // Main Two-Property Thermodynamic State Fixer
+  function solveThermodynamicState(fluidKey, pair, v1, u1, v2, u2) {
+    const fl = FLUIDS[fluidKey];
+    const p1Code = pair[0];
+    const p2Code = pair[1];
+    const val1 = UNIT_CONFIG[p1Code].units[u1].toBase(v1);
+    const val2 = UNIT_CONFIG[p2Code].units[u2].toBase(v2);
+
+    if (!Number.isFinite(val1) || !Number.isFinite(val2)) {
+      return { error: 'Please enter valid finite numeric values for both properties.' };
+    }
+
+    if (fl.type === 'idealgas') {
+      if (pair === 'PT') return evalIdealGasPT(fluidKey, val1, val2);
+      if (pair === 'Pv') {
+        if (val1 <= 0 || val2 <= 0) return { error: 'Pressure and specific volume must be positive.' };
+        const T_K = (val1 * 100 * val2) / fl.R;
+        return evalIdealGasPT(fluidKey, val1, T_K - 273.15);
+      }
+      if (pair === 'Tv') {
+        if (val2 <= 0) return { error: 'Specific volume must be positive.' };
+        const P_bar = (fl.R * (val1 + 273.15)) / (val2 * 100);
+        return evalIdealGasPT(fluidKey, P_bar, val1);
+      }
+      if (pair === 'Ph') {
+        const T_C = solve1D(t => evalIdealGasPT(fluidKey, val1, t).h, fl.Tmin - 273.15, fl.Tmax - 273.15, val2);
+        if (T_C === null) return { error: `Enthalpy h = ${val2.toFixed(2)} kJ/kg is outside table temperature limits.` };
+        return evalIdealGasPT(fluidKey, val1, T_C);
+      }
+      if (pair === 'Pu') {
+        const T_C = solve1D(t => evalIdealGasPT(fluidKey, val1, t).u, fl.Tmin - 273.15, fl.Tmax - 273.15, val2);
+        if (T_C === null) return { error: `Internal energy u = ${val2.toFixed(2)} kJ/kg is outside table temperature limits.` };
+        return evalIdealGasPT(fluidKey, val1, T_C);
+      }
+      if (pair === 'Ps') {
+        const T_C = solve1D(t => evalIdealGasPT(fluidKey, val1, t).s, fl.Tmin - 273.15, fl.Tmax - 273.15, val2);
+        if (T_C === null) return { error: `Entropy s = ${val2.toFixed(4)} kJ/(kg·K) is outside table temperature limits.` };
+        return evalIdealGasPT(fluidKey, val1, T_C);
+      }
+      if (pair === 'Th') {
+        return { error: 'For an ideal gas, enthalpy h depends only on temperature T. Pair T with P, v, or s instead.' };
+      }
+      if (pair === 'Tu') {
+        return { error: 'For an ideal gas, internal energy u depends only on temperature T. Pair T with P, v, or s instead.' };
+      }
+      if (pair === 'Ts') {
+        const base = evalIdealGasPT(fluidKey, 1.01325, val1);
+        if (base.error) return base;
+        const P_bar = 1.01325 * Math.exp((base.s0 - val2) / fl.R);
+        return evalIdealGasPT(fluidKey, P_bar, val1);
+      }
+      if (pair === 'hs') {
+        const T_C = solve1D(t => evalIdealGasPT(fluidKey, 1.01325, t).h, fl.Tmin - 273.15, fl.Tmax - 273.15, val1);
+        if (T_C === null) return { error: `Enthalpy h = ${val1} kJ/kg is outside table range.` };
+        const st1 = evalIdealGasPT(fluidKey, 1.01325, T_C);
+        const P_bar = 1.01325 * Math.exp((st1.s0 - val2) / fl.R);
+        return evalIdealGasPT(fluidKey, P_bar, T_C);
+      }
+      if (pair === 'uv') {
+        const T_C = solve1D(t => evalIdealGasPT(fluidKey, 1.0, t).u, fl.Tmin - 273.15, fl.Tmax - 273.15, val1);
+        if (T_C === null) return { error: `Internal energy u = ${val1} kJ/kg is outside table range.` };
+        const P_bar = (fl.R * (T_C + 273.15)) / (val2 * 100);
+        return evalIdealGasPT(fluidKey, P_bar, T_C);
+      }
+      if (pair === 'hv') {
+        const T_C = solve1D(t => evalIdealGasPT(fluidKey, 1.0, t).h, fl.Tmin - 273.15, fl.Tmax - 273.15, val1);
+        if (T_C === null) return { error: `Enthalpy h = ${val1} kJ/kg is outside table range.` };
+        const P_bar = (fl.R * (T_C + 273.15)) / (val2 * 100);
+        return evalIdealGasPT(fluidKey, P_bar, T_C);
+      }
+    }
+
+    // ---------------- REAL FLUID SOLVER ----------------
+    const buildRealResult = (phaseClass, phaseName, phaseDesc, P, T, x, props, sat, audit) => ({
+      fluidKey,
+      fluidName: fl.name,
+      tableRef: fl.tableRef,
+      phaseClass,
+      phaseName,
+      phaseDesc,
+      P,
+      T,
+      T_K: T + 273.15,
+      x,
+      v: props.v,
+      u: props.u,
+      h: props.h,
+      s: props.s,
+      sat,
+      audit
+    });
+
+    // 1. (P, T)
+    if (pair === 'PT') {
+      const P = val1, T = val2;
+      if (P < fl.Pmin || P > fl.Pmax || T < fl.Tmin || T > fl.Tmax) {
+        return { error: `State (P = ${P} bar, T = ${T} °C) is outside ${fl.name} table range (${fl.Pmin}–${fl.Pmax} bar, ${fl.Tmin}–${fl.Tmax} °C).` };
+      }
+      if (P >= fl.Pc && T >= fl.Tc) {
+        const sup = evalSuperheatedPT(fl, P, T);
+        return buildRealResult('phase-supercrit', 'Supercritical Fluid', 'P ≥ P_c and T ≥ T_c — Above critical point', P, T, null, sup, null, 'Evaluated in high-pressure single-phase grid above critical point.');
+      }
+      const sat = getSatAtP(fl, P);
+      if (sat) {
+        if (Math.abs(T - sat.T) <= 0.05) {
+          return { error: `At P = ${P.toFixed(4)} bar, T_sat = ${sat.T.toFixed(2)} °C. Pressure and temperature are dependent inside the two-phase dome—use (P, x), (P, h), or (P, s) instead.` };
+        }
+        if (T < sat.T) {
+          const comp = evalCompressedPT(fl, P, T);
+          return buildRealResult(
+            'phase-liquid',
+            'Compressed / Subcooled Liquid',
+            `T (${T.toFixed(2)} °C) < T_sat (${sat.T.toFixed(2)} °C) at P = ${P.toFixed(3)} bar`,
+            P, T, null, comp, sat,
+            comp.approxNote || `2D bilinear interpolation in compressed liquid table at P = ${P.toFixed(3)} bar, T = ${T.toFixed(2)} °C.`
+          );
+        } else {
+          const sup = evalSuperheatedPT(fl, P, T);
+          return buildRealResult(
+            'phase-vapor',
+            'Superheated Vapor',
+            `T (${T.toFixed(2)} °C) > T_sat (${sat.T.toFixed(2)} °C) at P = ${P.toFixed(3)} bar`,
+            P, T, null, sup, sat,
+            `2D interpolation (log-P × linear-T) in superheated vapor table at P = ${P.toFixed(3)} bar, T = ${T.toFixed(2)} °C.`
+          );
+        }
+      } else {
+        const sup = evalSuperheatedPT(fl, P, T);
+        return buildRealResult('phase-vapor', 'Superheated / Dense Vapor', `P > P_sat(T) or P > P_c`, P, T, null, sup, null, 'Evaluated in single-phase vapor table.');
+      }
+    }
+
+    // 2. (P, x)
+    if (pair === 'Px') {
+      const P = val1, x = val2;
+      if (x < 0 || x > 1) return { error: 'Quality x must be between 0 (saturated liquid) and 1 (saturated vapor).' };
+      const sat = getSatAtP(fl, P);
+      if (!sat) return { error: `Saturation pressure P = ${P} bar is outside the two-phase dome (${fl.sat[0][1]}–${fl.Pc} bar).` };
+      const props = {
+        v: sat.vf + x * (sat.vg - sat.vf),
+        u: sat.uf + x * (sat.ug - sat.uf),
+        h: sat.hf + x * (sat.hg - sat.hf),
+        s: sat.sf + x * (sat.sg - sat.sf)
+      };
+      const label = x === 0 ? 'Saturated Liquid (x = 0)' : x === 1 ? 'Saturated Vapor (x = 1)' : `Two-Phase Liquid–Vapor Mixture (x = ${x.toFixed(4)})`;
+      return buildRealResult('phase-mixture', label, `T_sat = ${sat.T.toFixed(2)} °C at P = ${P.toFixed(4)} bar`, P, sat.T, x, props, sat, `Clausius-Clapeyron log-P interpolation on saturation table + lever rule y = y_f + x(y_g − y_f).`);
+    }
+
+    // 3. (T, x)
+    if (pair === 'Tx') {
+      const T = val1, x = val2;
+      if (x < 0 || x > 1) return { error: 'Quality x must be between 0 (saturated liquid) and 1 (saturated vapor).' };
+      const sat = getSatAtT(fl, T);
+      if (!sat) return { error: `Saturation temperature T = ${T} °C is outside the two-phase dome (${fl.sat[0][0]}–${fl.Tc} °C).` };
+      const props = {
+        v: sat.vf + x * (sat.vg - sat.vf),
+        u: sat.uf + x * (sat.ug - sat.uf),
+        h: sat.hf + x * (sat.hg - sat.hf),
+        s: sat.sf + x * (sat.sg - sat.sf)
+      };
+      const label = x === 0 ? 'Saturated Liquid (x = 0)' : x === 1 ? 'Saturated Vapor (x = 1)' : `Two-Phase Liquid–Vapor Mixture (x = ${x.toFixed(4)})`;
+      return buildRealResult('phase-mixture', label, `P_sat = ${sat.P.toFixed(4)} bar at T = ${T.toFixed(2)} °C`, sat.P, T, x, props, sat, `Linear T interpolation on saturation table + lever rule y = y_f + x(y_g − y_f).`);
+    }
+
+    // 4. (P, h), (P, s), (P, v), or (P, u)
+    if (p1Code === 'P' && ['h', 's', 'v', 'u'].includes(p2Code)) {
+      const P = val1, target = val2;
+      const sat = getSatAtP(fl, P);
+      if (sat) {
+        const yf = sat[p2Code + 'f'];
+        const yg = sat[p2Code + 'g'];
+        if (target >= yf - 1e-6 && target <= yg + 1e-6) {
+          const x = Math.max(0, Math.min(1, (target - yf) / (yg - yf)));
+          return solveThermodynamicState(fluidKey, 'Px', P, 'bar', x, '-');
+        }
+        if (target < yf) {
+          const T_sol = solve1D(t => evalCompressedPT(fl, P, t)[p2Code], fl.Tmin, sat.T - 0.01, target);
+          if (T_sol === null) return { error: `Subcooled state at P = ${P} bar, ${p2Code} = ${target} is below minimum table temperature (${fl.Tmin} °C).` };
+          return solveThermodynamicState(fluidKey, 'PT', P, 'bar', T_sol, 'C');
+        }
+        if (target > yg) {
+          const T_sol = solve1D(t => evalSuperheatedPT(fl, P, t)[p2Code], sat.T + 0.01, fl.Tmax, target);
+          if (T_sol === null) return { error: `Superheated state at P = ${P} bar, ${p2Code} = ${target} exceeds maximum table temperature (${fl.Tmax} °C).` };
+          return solveThermodynamicState(fluidKey, 'PT', P, 'bar', T_sol, 'C');
+        }
+      } else if (P >= fl.Pc) {
+        const T_sol = solve1D(t => evalSuperheatedPT(fl, P, t)[p2Code], fl.Tmin, fl.Tmax, target);
+        if (T_sol === null) return { error: `Supercritical state at P = ${P} bar, ${p2Code} = ${target} is outside table temperature bounds.` };
+        return solveThermodynamicState(fluidKey, 'PT', P, 'bar', T_sol, 'C');
+      }
+      return { error: `Pressure P = ${P} bar is out of table range.` };
+    }
+
+    // 5. (T, h), (T, s), (T, v), or (T, u)
+    if (p1Code === 'T' && ['h', 's', 'v', 'u'].includes(p2Code)) {
+      const T = val1, target = val2;
+      const sat = getSatAtT(fl, T);
+      if (sat) {
+        const yf = sat[p2Code + 'f'];
+        const yg = sat[p2Code + 'g'];
+        if (target >= yf - 1e-6 && target <= yg + 1e-6) {
+          const x = Math.max(0, Math.min(1, (target - yf) / (yg - yf)));
+          return solveThermodynamicState(fluidKey, 'Tx', T, 'C', x, '-');
+        }
+        if ((p2Code === 'v' && target < yf) || (p2Code !== 'v' && target < yf)) {
+          const P_sol = solve1D(p => evalCompressedPT(fl, p, T)[p2Code], sat.P * 1.001, fl.Pmax, target);
+          if (P_sol === null) return { error: `Compressed liquid state at T = ${T} °C, ${p2Code} = ${target} exceeds max table pressure (${fl.Pmax} bar).` };
+          return solveThermodynamicState(fluidKey, 'PT', P_sol, 'bar', T, 'C');
+        } else {
+          const P_sol = solve1D(p => evalSuperheatedPT(fl, p, T)[p2Code], fl.Pmin, sat.P * 0.999, target);
+          if (P_sol === null) return { error: `Superheated state at T = ${T} °C, ${p2Code} = ${target} is below min table pressure (${fl.Pmin} bar).` };
+          return solveThermodynamicState(fluidKey, 'PT', P_sol, 'bar', T, 'C');
+        }
+      }
+      return { error: `Temperature T = ${T} °C is outside saturation bounds.` };
+    }
+
+    // 6. Mollier (h, s)
+    if (pair === 'hs') {
+      const hTarget = val1, sTarget = val2;
+      const hAtPs = (P_bar) => {
+        const sat = getSatAtP(fl, P_bar);
+        if (sat) {
+          if (sTarget >= sat.sf && sTarget <= sat.sg) {
+            const x = (sTarget - sat.sf) / (sat.sg - sat.sf);
+            return sat.hf + x * (sat.hg - sat.hf);
+          }
+          if (sTarget < sat.sf) {
+            const T_sol = solve1D(t => evalCompressedPT(fl, P_bar, t).s, fl.Tmin, sat.T - 0.01, sTarget);
+            return T_sol !== null ? evalCompressedPT(fl, P_bar, T_sol).h : NaN;
+          }
+          const T_sol = solve1D(t => evalSuperheatedPT(fl, P_bar, t).s, sat.T + 0.01, fl.Tmax, sTarget);
+          return T_sol !== null ? evalSuperheatedPT(fl, P_bar, T_sol).h : NaN;
+        }
+        const T_sol = solve1D(t => evalSuperheatedPT(fl, P_bar, t).s, fl.Tmin, fl.Tmax, sTarget);
+        return T_sol !== null ? evalSuperheatedPT(fl, P_bar, T_sol).h : NaN;
+      };
+
+      const N = 60;
+      const logMin = Math.log(fl.Pmin), logMax = Math.log(fl.Pmax);
+      let prevP = fl.Pmin, prevDiff = hAtPs(prevP) - hTarget;
+      for (let i = 1; i <= N; i++) {
+        const currP = Math.exp(logMin + (i / N) * (logMax - logMin));
+        const currH = hAtPs(currP);
+        if (!Number.isFinite(currH)) { prevP = currP; prevDiff = NaN; continue; }
+        const currDiff = currH - hTarget;
+        if (Number.isFinite(prevDiff) && prevDiff * currDiff <= 0) {
+          const pSol = solve1D(hAtPs, prevP, currP, hTarget, 1e-4, 50);
+          if (pSol !== null) return solveThermodynamicState(fluidKey, 'Ps', pSol, 'bar', sTarget, 'kJ/kg·K');
+        }
+        prevP = currP;
+        prevDiff = currDiff;
+      }
+      return { error: `State (h = ${hTarget} kJ/kg, s = ${sTarget} kJ/kg·K) is outside the valid Mollier table domain for ${fl.name}.` };
+    }
+
+    // 7. (u, v) or (h, v) — Isochoric Energy/Enthalpy State Fixer
+    if (pair === 'uv' || pair === 'hv') {
+      const prop = pair === 'uv' ? 'u' : 'h';
+      const eTarget = val1, vTarget = val2;
+      if (vTarget <= 0) return { error: 'Specific volume v must be positive.' };
+
+      const eAtTv = (T) => {
+        const sat = getSatAtT(fl, T);
+        if (sat && vTarget >= sat.vf && vTarget <= sat.vg) {
+          const x = (vTarget - sat.vf) / (sat.vg - sat.vf);
+          return sat[prop + 'f'] + x * (sat[prop + 'g'] - sat[prop + 'f']);
+        }
+        if (sat && vTarget > sat.vg) {
+          const pKeys = Object.keys(fl.sup).map(Number).sort((a, b) => a - b);
+          const pSol = solve1D(p => {
+            const st = evalSuperheatedPT(fl, p, T);
+            return st ? st.v : NaN;
+          }, pKeys[0], sat.P, vTarget, 1e-7, 45);
+          if (pSol !== null) {
+            const st = evalSuperheatedPT(fl, pSol, T);
+            return st ? st[prop] : NaN;
+          }
+        }
+        if (sat && vTarget < sat.vf) {
+          const pSol = solve1D(p => {
+            const st = evalCompressedPT(fl, p, T);
+            return st ? st.v : NaN;
+          }, sat.P, fl.Pmax, vTarget, 1e-8, 45);
+          if (pSol !== null) {
+            const st = evalCompressedPT(fl, pSol, T);
+            return st ? st[prop] : NaN;
+          }
+        }
+        return NaN;
+      };
+
+      const N = 60;
+      const tLow = fl.Tmin, tHigh = fl.Tmax;
+      let prevT = tLow, prevDiff = eAtTv(tLow) - eTarget;
+      for (let i = 1; i <= N; i++) {
+        const currT = tLow + (i / N) * (tHigh - tLow);
+        const currE = eAtTv(currT);
+        if (!Number.isFinite(currE)) { prevT = currT; prevDiff = NaN; continue; }
+        const currDiff = currE - eTarget;
+        if (Number.isFinite(prevDiff) && prevDiff * currDiff <= 0) {
+          const tSol = solve1D(eAtTv, prevT, currT, eTarget, 1e-4, 45);
+          if (tSol !== null) {
+            return solveThermodynamicState(fluidKey, 'Tv', tSol, 'C', vTarget, 'm³/kg');
+          }
+        }
+        prevT = currT;
+        prevDiff = currDiff;
+      }
+      return { error: `State (${prop} = ${eTarget} kJ/kg, v = ${vTarget} m³/kg) is outside table bounds for ${fl.name}.` };
+    }
+
+    return { error: 'Unsupported property combination.' };
+  }
+
+  function fmt(num, dec = 4) {
+    if (num === null || num === undefined || !Number.isFinite(num)) return '—';
+    return Number(num).toFixed(dec);
+  }
+
+  function fmtSciOrFixed(num, sig = 6) {
+    if (num === null || num === undefined || !Number.isFinite(num)) return '—';
+    const abs = Math.abs(num);
+    if (abs === 0) return '0';
+    if (abs < 1e-3 || abs >= 1e5) return num.toExponential(sig - 1).toUpperCase();
+    return Number(num.toPrecision(sig)).toString();
+  }
+
+  /* =========================================================================
+     EXTENDED THERMOPHYSICAL, DERIVATIVE & TRANSPORT PROPERTY ENGINE
+     Computes cp, cv, k, w, alpha_v, kappa_T, mu, nu, lambda, Pr, alpha, Z, a, g
+     ========================================================================= */
+
+  // IAPWS-2008 Dynamic Viscosity for H2O (Pa*s) given T_K and rho (kg/m3)
+  function iapwsWaterViscosity(TK, rho) {
+    const Tbar = TK / 647.096;
+    const rbar = rho / 322.0;
+    const H = [1.67752, 2.20462, 0.6366564, -0.241605];
+    let sum0 = 0;
+    for (let i = 0; i < 4; i++) sum0 += H[i] / Math.pow(Tbar, i);
+    const mu0 = (100 * Math.sqrt(Tbar)) / sum0; // microPa*s
+
+    const Hij = [
+      [0.520094, 0.222531, -0.281378, 0.161913, -0.0325372, 0, 0],
+      [0.0850895, 0.999115, -0.906851, 0.257399, 0, 0, 0],
+      [-1.08374, 1.88797, -0.772479, 0, 0, 0, 0],
+      [-0.289555, 1.26613, -0.489837, 0, 0.0698452, 0, -0.00435673],
+      [0, 0, -0.257040, 0, 0, 0.00872102, 0],
+      [0, 0, 0, 0, 0.120573, 0, 0],
+      [0, 0, 0, -0.000593264, 0, 0, 0]
+    ];
+    const dT = (1 / Tbar) - 1;
+    const dR = rbar - 1;
+    let sum1 = 0;
+    for (let i = 0; i < 6; i++) {
+      const tPow = Math.pow(dT, i);
+      for (let j = 0; j < 7; j++) {
+        if (Hij[i][j] !== 0) {
+          sum1 += Hij[i][j] * tPow * Math.pow(dR, j);
+        }
+      }
+    }
+    const mu1 = Math.exp(rbar * sum1);
+    return (mu0 * mu1) * 1e-6; // Pa*s
+  }
+
+  // IAPWS-2011 Thermal Conductivity for H2O (W/(m*K)) given T_K and rho (kg/m3)
+  function iapwsWaterThermalCond(TK, rho) {
+    const Tbar = TK / 647.096;
+    const rbar = rho / 322.0;
+    const L0 = [2.443221e-3, 1.323095e-2, 6.770357e-3, -3.454586e-3, 4.096266e-4];
+    let sum0 = 0;
+    for (let k = 0; k < 5; k++) sum0 += L0[k] / Math.pow(Tbar, k);
+    const lam0 = Math.sqrt(Tbar) / sum0;
+
+    const Lij = [
+      [1.60397357, -0.646013523, 0.111443906, 0.102997357, -0.0504123634, 0.00609859258],
+      [2.33771842, -2.78843778, 1.53616167, -0.463045512, 0.0832827019, -0.00719201245],
+      [2.19650529, -4.54580785, 3.55777244, -1.40944978, 0.275418278, -0.0205938816],
+      [-1.21051378, 1.60812989, -0.621178141, 0.0716373224, 0, 0],
+      [-2.7203370, 4.57586331, -3.18369245, 1.1168348, -0.19268305, 0.012913842]
+    ];
+    const dT = (1 / Tbar) - 1;
+    const dR = rbar - 1;
+    let sum1 = 0;
+    for (let i = 0; i < 5; i++) {
+      const tPow = Math.pow(dT, i);
+      for (let j = 0; j < 6; j++) {
+        if (Lij[i][j] !== 0) {
+          sum1 += Lij[i][j] * tPow * Math.pow(dR, j);
+        }
+      }
+    }
+    const lam1 = Math.exp(rbar * sum1);
+    return lam0 * lam1 * 1e-3; // W/(m*K) (reference lambda* = 1 mW/(m*K))
+  }
+
+  function computeExtendedProperties(res) {
+    if (!res || res.error) return null;
+    const fl = FLUIDS[res.fluidKey];
+    const R = fl.R; // kJ/(kg*K)
+    const TK = res.T_K;
+    const P_bar = res.P;
+    const P_kPa = P_bar * 100;
+    const v = res.v;
+    const rho = 1 / v;
+    const Z = (P_kPa * v) / (R * TK);
+    const a_helm = res.u - TK * res.s;
+    const g_gibbs = res.h - TK * res.s;
+
+    let cp = null, cv = null, k = null, w = null, alpha_v = null, kappa_T = null;
+
+    if (fl.type === 'idealgas') {
+      const dT = 1.0;
+      const T1 = Math.max(fl.Tmin, TK - dT);
+      const T2 = Math.min(fl.Tmax, TK + dT);
+      const st1 = evalIdealGasPT(res.fluidKey, P_bar, T1 - 273.15);
+      const st2 = evalIdealGasPT(res.fluidKey, P_bar, T2 - 273.15);
+      if (!st1.error && !st2.error && T2 > T1) {
+        cp = (st2.h - st1.h) / (T2 - T1);
+        cv = (st2.u - st1.u) / (T2 - T1);
+        k = cp / cv;
+        w = Math.sqrt(k * R * 1000 * TK);
+      }
+      alpha_v = 1 / TK;
+      kappa_T = 1 / P_kPa;
+    } else if (res.x !== null) {
+      alpha_v = Infinity;
+      kappa_T = Infinity;
+    } else {
+      const isLiq = res.phaseClass === 'phase-liquid';
+      const evalSingle = isLiq
+        ? (p, t) => evalCompressedPT(fl, p, t)
+        : (p, t) => evalSuperheatedPT(fl, p, t);
+
+      const dT = isLiq ? 1.5 : 2.0;
+      const tLow = Math.max(fl.Tmin, res.T - dT);
+      const tHigh = Math.min(fl.Tmax, res.T + dT);
+      const sT1 = evalSingle(P_bar, tLow);
+      const sT2 = evalSingle(P_bar, tHigh);
+
+      if (sT1 && sT2 && tHigh > tLow) {
+        cp = (sT2.h - sT1.h) / (tHigh - tLow);
+        const dv_dT = (sT2.v - sT1.v) / (tHigh - tLow);
+        alpha_v = dv_dT / v;
+      }
+
+      const dP = Math.max(0.02, P_bar * 0.03);
+      const pLow = Math.max(fl.Pmin, P_bar - dP);
+      const pHigh = Math.min(fl.Pmax, P_bar + dP);
+      const sP1 = evalSingle(pLow, res.T);
+      const sP2 = evalSingle(pHigh, res.T);
+
+      if (sP1 && sP2 && pHigh > pLow) {
+        const dv_dP_kPa = (sP2.v - sP1.v) / ((pHigh - pLow) * 100);
+        kappa_T = -dv_dP_kPa / v;
+      }
+
+      if (cp !== null && alpha_v !== null && kappa_T !== null && kappa_T > 0) {
+        const diff = (TK * v * alpha_v * alpha_v) / kappa_T;
+        cv = Math.max(0.05, cp - diff);
+        k = cp / cv;
+        w = Math.sqrt((k * 1000) / (rho * kappa_T));
+      } else if (cp !== null) {
+        cv = Math.max(0.05, cp - R);
+        k = cp / cv;
+        w = Math.sqrt(k * Z * R * 1000 * TK);
+      }
+    }
+
+    let mu = null, lambda = null;
+    if (res.fluidKey === 'H2O' || res.fluidKey === 'H2O_IG') {
+      if (res.x === null) {
+        mu = iapwsWaterViscosity(TK, rho);
+        lambda = iapwsWaterThermalCond(TK, rho);
+      } else {
+        const mu_f = iapwsWaterViscosity(TK, 1 / res.sat.vf);
+        const mu_g = iapwsWaterViscosity(TK, 1 / res.sat.vg);
+        const lam_f = iapwsWaterThermalCond(TK, 1 / res.sat.vf);
+        const lam_g = iapwsWaterThermalCond(TK, 1 / res.sat.vg);
+        mu = 1 / ((1 - res.x) / mu_f + res.x / mu_g);
+        lambda = (1 - res.x) * lam_f + res.x * lam_g;
+      }
+    } else if (res.fluidKey === 'Air') {
+      mu = 1.458e-6 * Math.pow(TK, 1.5) / (TK + 110.4);
+      lambda = (0.00249 * Math.pow(TK, 1.5)) / (TK + 194.0);
+    } else if (res.fluidKey === 'N2') {
+      mu = 1.4067e-6 * Math.pow(TK, 1.5) / (TK + 111.0);
+      lambda = (0.0026 * Math.pow(TK, 1.5)) / (TK + 200.0);
+    } else if (res.fluidKey === 'O2') {
+      mu = 1.6934e-6 * Math.pow(TK, 1.5) / (TK + 127.0);
+      lambda = (0.0028 * Math.pow(TK, 1.5)) / (TK + 210.0);
+    } else if (res.fluidKey === 'CO2') {
+      mu = 1.57e-6 * Math.pow(TK, 1.5) / (TK + 240.0);
+      lambda = (0.00369 * Math.pow(TK, 1.5)) / (TK + 450.0);
+    } else if (res.fluidKey === 'CO') {
+      mu = 1.41e-6 * Math.pow(TK, 1.5) / (TK + 102.0);
+      lambda = (0.0025 * Math.pow(TK, 1.5)) / (TK + 180.0);
+    } else {
+      const Tc_K = (fl.Tc || 100) + 273.15;
+      const Pc_bar = fl.Pc || 45;
+      const Tr = TK / Tc_K;
+      const xi = 0.176 * Math.pow(Tc_K / (Math.pow(fl.M, 3) * Math.pow(Pc_bar, 4)), 1 / 6);
+      const mu_gas = ((0.807 * Math.pow(Tr, 0.618) - 0.357 * Math.exp(-0.449 * Tr) + 0.340 * Math.exp(-4.058 * Tr) + 0.018) / xi) * 1e-7;
+      if (res.phaseClass === 'phase-liquid') {
+        mu = mu_gas * Math.exp(2.2 / Tr);
+        lambda = 0.095 - 0.00028 * res.T;
+      } else {
+        mu = mu_gas * (1 + 0.15 * (P_bar / Pc_bar));
+        lambda = (cp ? cp * 1000 : 850) * mu * 1.25;
+      }
+    }
+
+    const nu = mu !== null ? mu / rho : null;
+    const Pr = (cp !== null && mu !== null && lambda !== null && lambda > 0)
+      ? (cp * 1000 * mu) / lambda
+      : null;
+    const alpha_th = (cp !== null && lambda !== null && cp > 0)
+      ? lambda / (rho * cp * 1000)
+      : null;
+
+    return {
+      cp, cv, k, w, alpha_v, kappa_T,
+      mu, nu, lambda, Pr, alpha_th,
+      Z, a_helm, g_gibbs
+    };
+  }
+
+  /* ---------------------------------------------------------------------------
+     6. UI RENDERING: STATE FIXER & PROPERTY CARDS
+     --------------------------------------------------------------------------- */
+  const PAIRS_REAL = [
+    { id: 'PT', label: 'P & T', p1: 'P', p2: 'T' },
+    { id: 'Px', label: 'P & x', p1: 'P', p2: 'x' },
+    { id: 'Tx', label: 'T & x', p1: 'T', p2: 'x' },
+    { id: 'Ph', label: 'P & h', p1: 'P', p2: 'h' },
+    { id: 'Ps', label: 'P & s', p1: 'P', p2: 's' },
+    { id: 'hs', label: 'h & s', p1: 'h', p2: 's' },
+    { id: 'uv', label: 'u & v', p1: 'u', p2: 'v' },
+    { id: 'hv', label: 'h & v', p1: 'h', p2: 'v' },
+    { id: 'Pv', label: 'P & v', p1: 'P', p2: 'v' },
+    { id: 'Pu', label: 'P & u', p1: 'P', p2: 'u' },
+    { id: 'Th', label: 'T & h', p1: 'T', p2: 'h' },
+    { id: 'Ts', label: 'T & s', p1: 'T', p2: 's' },
+    { id: 'Tv', label: 'T & v', p1: 'T', p2: 'v' },
+    { id: 'Tu', label: 'T & u', p1: 'T', p2: 'u' }
+  ];
+
+  const PAIRS_IG = [
+    { id: 'PT', label: 'P & T', p1: 'P', p2: 'T' },
+    { id: 'Ph', label: 'P & h', p1: 'P', p2: 'h' },
+    { id: 'Ps', label: 'P & s', p1: 'P', p2: 's' },
+    { id: 'hs', label: 'h & s', p1: 'h', p2: 's' },
+    { id: 'uv', label: 'u & v', p1: 'u', p2: 'v' },
+    { id: 'hv', label: 'h & v', p1: 'h', p2: 'v' },
+    { id: 'Pv', label: 'P & v', p1: 'P', p2: 'v' },
+    { id: 'Pu', label: 'P & u', p1: 'P', p2: 'u' },
+    { id: 'Tv', label: 'T & v', p1: 'T', p2: 'v' },
+    { id: 'Ts', label: 'T & s', p1: 'T', p2: 's' }
+  ];
+
+  function populatePairSelector() {
+    const fl = FLUIDS[appState.fluid];
+    const pairs = fl.type === 'idealgas' ? PAIRS_IG : PAIRS_REAL;
+    if (!pairs.some(p => p.id === appState.pair)) {
+      appState.pair = 'PT';
+    }
+    const container = document.getElementById('pair-selector');
+    container.innerHTML = pairs.map(p =>
+      `<button class="pill-btn ${p.id === appState.pair ? 'active' : ''}" data-pair="${p.id}">${p.label}</button>`
+    ).join('');
+
+    container.querySelectorAll('.pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        appState.pair = btn.dataset.pair;
+        populatePairSelector();
+        updateInputFieldsForPair();
+        runSolve();
+      });
+    });
+  }
+
+  function updateInputFieldsForPair() {
+    const p1Code = appState.pair[0];
+    const p2Code = appState.pair[1];
+    document.getElementById('label-p1').textContent = PROP_LABELS[p1Code];
+    document.getElementById('label-p2').textContent = PROP_LABELS[p2Code];
+
+    const fillSelect = (selId, code) => {
+      const sel = document.getElementById(selId);
+      const units = UNIT_CONFIG[code].units;
+      sel.innerHTML = Object.entries(units).map(([k, u]) => `<option value="${k}">${u.label}</option>`).join('');
+    };
+    fillSelect('unit-p1', p1Code);
+    fillSelect('unit-p2', p2Code);
+  }
+
+  function runSolve() {
+    const v1 = parseFloat(document.getElementById('input-p1').value);
+    const u1 = document.getElementById('unit-p1').value;
+    const v2 = parseFloat(document.getElementById('input-p2').value);
+    const u2 = document.getElementById('unit-p2').value;
+
+    const res = solveThermodynamicState(appState.fluid, appState.pair, v1, u1, v2, u2);
+    appState.currentResult = res;
+    renderResult(res);
+    renderDiagram();
+  }
+
+  function renderResult(res) {
+    const banner = document.getElementById('phase-banner');
+    const pTitle = document.getElementById('phase-title');
+    const pSub = document.getElementById('phase-sub');
+    const pBadge = document.getElementById('phase-badge');
+    const cardsEl = document.getElementById('prop-cards');
+    const extCardsEl = document.getElementById('ext-prop-cards');
+    const satEl = document.getElementById('sat-strip');
+    const auditEl = document.getElementById('audit-body');
+    const srcTag = document.getElementById('table-source-tag');
+
+    srcTag.textContent = FLUIDS[appState.fluid].tableRef;
+
+    if (!res || res.error) {
+      banner.className = 'phase-banner phase-error';
+      pTitle.textContent = 'State Out of Bounds / Dependent Pair';
+      pSub.textContent = res ? res.error : 'Invalid input';
+      pBadge.textContent = 'CHECK INPUTS';
+      cardsEl.innerHTML = '';
+      if (extCardsEl) extCardsEl.innerHTML = '';
+      satEl.innerHTML = '';
+      auditEl.textContent = 'Tip: Inside the two-phase saturation dome, P and T are dependent. Pair P or T with x, h, s, v, or u.';
+      return;
+    }
+
+    banner.className = `phase-banner ${res.phaseClass}`;
+    pTitle.textContent = res.phaseName;
+    pSub.textContent = res.phaseDesc;
+    pBadge.textContent = res.x !== null ? `x = ${fmt(res.x, 4)}` : 'SINGLE PHASE';
+
+    const items = [
+      { name: 'Pressure (P)', val: fmt(res.P, 4), unit: `bar (${fmt(res.P * 100, 2)} kPa)` },
+      { name: 'Temperature (T)', val: fmt(res.T, 2), unit: `°C (${fmt(res.T_K, 2)} K)` },
+      { name: 'Specific Volume (v)', val: res.v < 0.01 ? fmt(res.v, 7) : fmt(res.v, 5), unit: `m³/kg (ρ = ${fmt(1 / res.v, 3)} kg/m³)` },
+      { name: 'Internal Energy (u)', val: fmt(res.u, 2), unit: `kJ/kg (${fmt(res.u / 2.326, 2)} Btu/lbm)` },
+      { name: 'Enthalpy (h)', val: fmt(res.h, 2), unit: `kJ/kg (${fmt(res.h / 2.326, 2)} Btu/lbm)` },
+      { name: 'Entropy (s)', val: fmt(res.s, 4), unit: `kJ/(kg·K)` }
+    ];
+
+    if (res.x !== null) {
+      items.push({ name: 'Vapor Quality (x)', val: fmt(res.x, 4), unit: `${fmt(res.x * 100, 2)}% vapor by mass` });
+    }
+    if (res.pr !== null && res.pr !== undefined) {
+      items.push({ name: 'Relative Press. (p_r)', val: fmt(res.pr, 3), unit: 'Isentropic ref. (Table A-22)' });
+      items.push({ name: 'Relative Vol. (v_r)', val: fmt(res.vr, 2), unit: 'Isentropic ref. (Table A-22)' });
+    }
+
+    cardsEl.innerHTML = items.map(it => `
+      <div class="prop-card" data-copy="${it.val}" title="Click to copy value">
+        <div class="prop-name">${it.name}</div>
+        <div class="prop-val mono">${it.val}</div>
+        <div class="prop-unit">${it.unit}</div>
+      </div>
+    `).join('');
+
+    cardsEl.querySelectorAll('.prop-card').forEach(card => {
+      card.addEventListener('click', () => copyText(card.dataset.copy));
+    });
+
+    // Extended Thermophysical, Derivative & Transport Properties
+    const ext = computeExtendedProperties(res);
+    res.ext = ext;
+    if (ext && extCardsEl) {
+      const extItems = [
+        {
+          name: 'Isobaric Heat Cap. (c_p)',
+          val: ext.cp !== null ? fmt(ext.cp, 4) : '∞ (2-Phase)',
+          unit: 'kJ/(kg·K)'
+        },
+        {
+          name: 'Isochoric Heat Cap. (c_v)',
+          val: ext.cv !== null ? fmt(ext.cv, 4) : '— (2-Phase)',
+          unit: 'kJ/(kg·K)'
+        },
+        {
+          name: 'Specific Heat Ratio (k)',
+          val: ext.k !== null ? fmt(ext.k, 4) : '—',
+          unit: 'c_p / c_v (isentropic exp.)'
+        },
+        {
+          name: 'Speed of Sound (w)',
+          val: ext.w !== null ? fmt(ext.w, 2) : '—',
+          unit: 'm/s (acoustic velocity)'
+        },
+        {
+          name: 'Vol. Expansivity (α_v)',
+          val: ext.alpha_v === Infinity ? '∞ (2-Phase)' : fmtSciOrFixed(ext.alpha_v, 4),
+          unit: '1/K  [(1/v)(∂v/∂T)_P]'
+        },
+        {
+          name: 'Isothermal Comp. (κ_T)',
+          val: ext.kappa_T === Infinity ? '∞ (2-Phase)' : fmtSciOrFixed(ext.kappa_T, 4),
+          unit: '1/kPa  [-(1/v)(∂v/∂P)_T]'
+        },
+        {
+          name: 'Dynamic Viscosity (μ)',
+          val: ext.mu !== null ? fmtSciOrFixed(ext.mu, 4) : '—',
+          unit: ext.mu !== null ? `Pa·s (${fmt(ext.mu * 1e6, 2)} μPa·s)` : 'Pa·s'
+        },
+        {
+          name: 'Kinematic Viscosity (ν)',
+          val: ext.nu !== null ? fmtSciOrFixed(ext.nu, 4) : '—',
+          unit: 'm²/s  (μ / ρ)'
+        },
+        {
+          name: 'Thermal Cond. (λ)',
+          val: ext.lambda !== null ? fmtSciOrFixed(ext.lambda, 4) : '—',
+          unit: ext.lambda !== null ? `W/(m·K) (${fmt(ext.lambda * 1000, 1)} mW/m·K)` : 'W/(m·K)'
+        },
+        {
+          name: 'Prandtl Number (Pr)',
+          val: ext.Pr !== null ? fmt(ext.Pr, 4) : '—',
+          unit: 'c_p·μ / λ (dimensionless)'
+        },
+        {
+          name: 'Thermal Diffusivity (α)',
+          val: ext.alpha_th !== null ? fmtSciOrFixed(ext.alpha_th, 4) : '—',
+          unit: 'm²/s  [λ / (ρ·c_p)]'
+        },
+        {
+          name: 'Compressibility Factor (Z)',
+          val: fmt(ext.Z, 4),
+          unit: 'Pv / RT (dimensionless)'
+        },
+        {
+          name: 'Helmholtz Energy (a)',
+          val: fmt(ext.a_helm, 2),
+          unit: 'kJ/kg  (u − T·s)'
+        },
+        {
+          name: 'Gibbs Function (g)',
+          val: fmt(ext.g_gibbs, 2),
+          unit: 'kJ/kg  (h − T·s)'
+        }
+      ];
+
+      extCardsEl.innerHTML = extItems.map(it => `
+        <div class="prop-card" data-copy="${it.val}" title="Click to copy value">
+          <div class="prop-name">${it.name}</div>
+          <div class="prop-val mono">${it.val}</div>
+          <div class="prop-unit">${it.unit}</div>
+        </div>
+      `).join('');
+
+      extCardsEl.querySelectorAll('.prop-card').forEach(card => {
+        card.addEventListener('click', () => copyText(card.dataset.copy));
+      });
+    }
+
+    if (res.sat) {
+      satEl.style.display = 'flex';
+      satEl.innerHTML = `
+        <div class="sat-item">Sat. Envelope @ P = <strong>${fmt(res.sat.P, 4)} bar</strong> / T = <strong>${fmt(res.sat.T, 2)} °C</strong>:</div>
+        <div class="sat-item">v_f = <strong>${fmt(res.sat.vf, 6)}</strong>, v_g = <strong>${fmt(res.sat.vg, 4)}</strong> m³/kg</div>
+        <div class="sat-item">h_f = <strong>${fmt(res.sat.hf, 2)}</strong>, h_fg = <strong>${fmt(res.sat.hg - res.sat.hf, 2)}</strong>, h_g = <strong>${fmt(res.sat.hg, 2)}</strong> kJ/kg</div>
+        <div class="sat-item">s_f = <strong>${fmt(res.sat.sf, 4)}</strong>, s_g = <strong>${fmt(res.sat.sg, 4)}</strong> kJ/(kg·K)</div>
+      `;
+    } else {
+      satEl.style.display = 'none';
+    }
+
+    auditEl.innerHTML = `<strong>Method:</strong> ${res.audit}`;
+  }
+
+  /* ---------------------------------------------------------------------------
+     7. INTERACTIVE SVG PROPERTY DIAGRAMS (T-s, Textbook P-v, linear P-v, log P-log v, h-s)
+     --------------------------------------------------------------------------- */
+  function renderDiagram() {
+    const container = document.getElementById('diagram-container');
+    const fl = FLUIDS[appState.fluid];
+    const mode = appState.diagMode;
+    const zoomToState = appState.diagZoomState;
+    const W = 680, H = 305;
+    const pad = { l: 68, r: 24, t: 22, b: 40 };
+    const plotW = W - pad.l - pad.r;
+    const plotH = H - pad.t - pad.b;
+
+    const res = appState.currentResult;
+    const pins = appState.pinnedStates.filter(s => s.fluidKey === appState.fluid);
+
+    // Skewed textbook P-v coordinate mapping:
+    // Expands narrow liquid specific-volume decade relative to vc and uses power-law pressure P^0.32
+    // so the saturation dome forms a classic symmetric bell curve while axes display true physical units.
+    const vcRef = (fl.type === 'real' && fl.sat && fl.sat.length > 0)
+      ? fl.sat[fl.sat.length - 1][2]
+      : 0.05;
+    const xiC = Math.log10(vcRef);
+    const kLiqStretch = 3.6;
+    const pGamma = 0.32;
+
+    const toTexX = (v) => {
+      const xi = Math.log10(Math.max(1e-7, v));
+      return xi <= xiC ? xiC + kLiqStretch * (xi - xiC) : xi;
+    };
+    const fromTexX = (xVal) => {
+      const xi = xVal <= xiC ? xiC + (xVal - xiC) / kLiqStretch : xVal;
+      return Math.pow(10, xi);
+    };
+    const toTexY = (p) => Math.pow(Math.max(0, p), pGamma);
+    const fromTexY = (yVal) => Math.pow(Math.max(0, yVal), 1 / pGamma);
+
+    // Map any state object to active diagram coordinates (x, y)
+    const mapStateXY = (st) => {
+      if (mode === 'Ts') return { x: st.s, y: st.T };
+      if (mode === 'PvTex') return { x: toTexX(st.v), y: toTexY(st.P) };
+      if (mode === 'PvLin') return { x: st.v, y: st.P };
+      if (mode === 'Pv') return { x: Math.log10(st.v), y: Math.log10(st.P) };
+      return { x: st.s, y: st.h };
+    };
+
+    const pts = [];
+    if (fl.type === 'real' && fl.sat) {
+      fl.sat.forEach(r => {
+        if (mode === 'Ts') pts.push({ x: r[8], y: r[0], side: 'f' });
+        else if (mode === 'PvTex') pts.push({ x: toTexX(r[2]), y: toTexY(r[1]), side: 'f' });
+        else if (mode === 'PvLin') pts.push({ x: r[2], y: r[1], side: 'f' });
+        else if (mode === 'Pv') pts.push({ x: Math.log10(r[2]), y: Math.log10(r[1]), side: 'f' });
+        else pts.push({ x: r[8], y: r[6], side: 'f' });
+      });
+      for (let i = fl.sat.length - 1; i >= 0; i--) {
+        const r = fl.sat[i];
+        if (mode === 'Ts') pts.push({ x: r[9], y: r[0], side: 'g' });
+        else if (mode === 'PvTex') pts.push({ x: toTexX(r[3]), y: toTexY(r[1]), side: 'g' });
+        else if (mode === 'PvLin') pts.push({ x: r[3], y: r[1], side: 'g' });
+        else if (mode === 'Pv') pts.push({ x: Math.log10(r[3]), y: Math.log10(r[1]), side: 'g' });
+        else pts.push({ x: r[9], y: r[7], side: 'g' });
+      }
+    }
+
+    const curPt = (res && !res.error) ? mapStateXY(res) : null;
+    const pinPts = pins.map(s => ({ ...mapStateXY(s), label: s.id }));
+
+    let minX, maxX, minY, maxY;
+
+    if (zoomToState && (curPt || pinPts.length > 0)) {
+      // Auto-scale axes to the relevant neighborhood of the active state(s) & local saturation boundary
+      const focusX = [];
+      const focusY = [];
+      const activeStates = [];
+      if (res && !res.error) activeStates.push(res);
+      pins.forEach(s => activeStates.push(s));
+
+      activeStates.forEach(st => {
+        const pt = mapStateXY(st);
+        focusX.push(pt.x);
+        focusY.push(pt.y);
+
+        // Include nearby saturation points at the state's pressure/temperature so the dome curve remains visible in frame
+        if (st.sat) {
+          if (mode === 'Ts') {
+            focusY.push(st.sat.T);
+            if (st.x !== null) { focusX.push(st.sat.sf, st.sat.sg); }
+            else if (st.T < st.sat.T) { focusX.push(st.sat.sf); }
+            else { focusX.push(st.sat.sg); }
+          } else if (mode === 'PvTex') {
+            focusY.push(toTexY(st.sat.P), toTexY(fl.Pc) * 0.72);
+            focusX.push(toTexX(st.sat.vf), toTexX(st.sat.vg));
+          } else if (mode === 'PvLin') {
+            focusY.push(st.sat.P);
+            if (st.x !== null) { focusX.push(st.sat.vf, st.sat.vg); }
+            else if (st.v <= st.sat.vf * 2.5) { focusX.push(st.sat.vf); }
+            else { focusX.push(st.sat.vg); }
+          } else if (mode === 'Pv') {
+            focusY.push(Math.log10(st.sat.P));
+            if (st.x !== null) { focusX.push(Math.log10(st.sat.vf), Math.log10(st.sat.vg)); }
+            else if (st.v < st.sat.vf) { focusX.push(Math.log10(st.sat.vf)); }
+            else { focusX.push(Math.log10(st.sat.vg)); }
+          } else {
+            focusY.push(st.sat.hf, st.sat.hg);
+            if (st.x !== null) { focusX.push(st.sat.sf, st.sat.sg); }
+            else if (st.h < st.sat.hf) { focusX.push(st.sat.sf); }
+            else { focusX.push(st.sat.sg); }
+          }
+        }
+      });
+
+      const rawMinX = Math.min(...focusX), rawMaxX = Math.max(...focusX);
+      const rawMinY = Math.min(...focusY), rawMaxY = Math.max(...focusY);
+
+      const minSpanX = mode === 'PvLin'
+        ? Math.max(Math.abs(rawMaxX) * 0.45, 5e-5)
+        : mode === 'PvTex' ? 1.8
+        : mode === 'Pv' ? 0.6 : 1.2;
+      const minSpanY = mode === 'PvLin'
+        ? Math.max(Math.abs(rawMaxY) * 0.55, 0.5)
+        : mode === 'PvTex' ? 1.6
+        : mode === 'Pv' ? 0.5 : mode === 'Ts' ? 65 : 350;
+
+      const spanX = Math.max(minSpanX, (rawMaxX - rawMinX) * 1.45);
+      const spanY = Math.max(minSpanY, (rawMaxY - rawMinY) * 1.45);
+      const midX = 0.5 * (rawMinX + rawMaxX);
+      const midY = 0.5 * (rawMinY + rawMaxY);
+
+      minX = mode === 'PvLin' ? Math.max(0, midX - 0.5 * spanX) : midX - 0.5 * spanX;
+      maxX = minX + spanX;
+      minY = (mode === 'PvLin' || mode === 'PvTex') ? Math.max(0, midY - 0.5 * spanY) : midY - 0.5 * spanY;
+      maxY = minY + spanY;
+    } else {
+      // Full Saturation Dome View
+      const allX = pts.map(p => p.x);
+      const allY = pts.map(p => p.y);
+      if (curPt) { allX.push(curPt.x); allY.push(curPt.y); }
+      pinPts.forEach(p => { allX.push(p.x); allY.push(p.y); });
+
+      if (allX.length === 0) {
+        if (mode === 'PvTex') { allX.push(toTexX(0.01), toTexX(10)); allY.push(toTexY(0.1), toTexY(50)); }
+        else { allX.push(1, 9); allY.push(0, 500); }
+      }
+
+      minX = Math.min(...allX);
+      maxX = Math.max(...allX);
+      minY = Math.min(...allY);
+      maxY = Math.max(...allY);
+      const spanX = Math.max(mode === 'PvLin' ? 1e-4 : 0.5, maxX - minX);
+      const spanY = Math.max(mode === 'PvLin' ? 0.5 : 0.6, maxY - minY);
+      minX = mode === 'PvLin' ? Math.max(0, minX - spanX * 0.05) : minX - spanX * (mode === 'PvTex' ? 0.16 : 0.1);
+      maxX += spanX * (mode === 'PvTex' ? 0.16 : 0.12);
+      minY = (mode === 'PvLin' || mode === 'PvTex') ? Math.max(0, minY - spanY * 0.06) : minY - spanY * 0.1;
+      maxY += spanY * (mode === 'PvTex' ? 0.18 : 0.12);
+    }
+
+    const sx = val => pad.l + ((val - minX) / (maxX - minX)) * plotW;
+    const sy = val => pad.t + plotH - ((val - minY) / (maxY - minY)) * plotH;
+
+    let domePath = '';
+    if (pts.length > 2) {
+      domePath = pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${sx(p.x).toFixed(1)} ${sy(p.y).toFixed(1)}`).join(' ');
+    }
+
+    const fmtTick = (val, span) => {
+      if (val === 0) return '0';
+      if (span < 0.01) return val.toFixed(5);
+      if (span < 0.1) return val.toFixed(4);
+      if (span < 2) return val.toFixed(3);
+      if (span < 20) return val.toFixed(2);
+      if (span < 200) return val.toFixed(1);
+      return val.toFixed(0);
+    };
+
+    const fmtPhysicalTick = (val) => {
+      if (!Number.isFinite(val) || val <= 0) return '0';
+      if (val < 0.001) return val.toExponential(1);
+      if (val < 0.01) return val.toFixed(4);
+      if (val < 0.1) return val.toFixed(3);
+      if (val < 10) return val.toFixed(2);
+      if (val < 100) return val.toFixed(1);
+      return val.toFixed(0);
+    };
+
+    const xSpan = maxX - minX;
+    const ySpan = maxY - minY;
+    let gridSvg = '';
+    for (let i = 0; i <= 4; i++) {
+      const gx = pad.l + (i / 4) * plotW;
+      const vx = minX + (i / 4) * xSpan;
+      const xTickText = mode === 'PvTex' ? fmtPhysicalTick(fromTexX(vx)) : fmtTick(vx, xSpan);
+      gridSvg += `<line x1="${gx}" y1="${pad.t}" x2="${gx}" y2="${pad.t + plotH}" stroke="var(--border)" stroke-dasharray="3,3"/>`;
+      gridSvg += `<text x="${gx}" y="${H - 14}" text-anchor="middle" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">${xTickText}</text>`;
+
+      const gy = pad.t + (i / 4) * plotH;
+      const vy = maxY - (i / 4) * ySpan;
+      const yTickText = mode === 'PvTex' ? fmtPhysicalTick(fromTexY(vy)) : fmtTick(vy, ySpan);
+      gridSvg += `<line x1="${pad.l}" y1="${gy}" x2="${pad.l + plotW}" y2="${gy}" stroke="var(--border)" stroke-dasharray="3,3"/>`;
+      gridSvg += `<text x="${pad.l - 6}" y="${gy + 3}" text-anchor="end" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">${yTickText}</text>`;
+    }
+
+    const xLabel = (mode === 'PvLin' || mode === 'PvTex')
+      ? 'Specific Volume v [m³/kg]'
+      : mode === 'Pv' ? 'log₁₀(v [m³/kg])' : 'Entropy s [kJ/(kg·K)]';
+    const yLabel = mode === 'Ts'
+      ? 'Temp T [°C]'
+      : (mode === 'PvLin' || mode === 'PvTex') ? 'Pressure P [bar]'
+      : mode === 'Pv' ? 'log₁₀(P [bar])' : 'Enthalpy h [kJ/kg]';
+
+    // Build textbook isotherms, saturation tie-line markers, and region annotations for PvTex mode
+    let textbookSvg = '';
+    if (mode === 'PvTex') {
+      const buildIsothermPath = (T_iso) => {
+        const isoPts = [];
+        const pFloor = Math.max(fl.Pmin ? fl.Pmin * 0.25 : 0.005, 0.005);
+        const pCeil = fl.Pmax ? Math.min(fl.Pmax, Math.max(fl.Pc ? fl.Pc * 1.45 : 300, (res && !res.error ? res.P * 1.35 : 250))) : 300;
+
+        if (fl.type === 'real' && fl.sat && T_iso < fl.Tc - 0.05) {
+          const satI = getSatAtT(fl, T_iso);
+          if (satI) {
+            // 1. Subcooled liquid branch (smooth monotonic compression from pTopLiq down to Psat)
+            const pTopLiq = Math.max(satI.P * 1.15, pCeil);
+            const compTop = evalCompressedPT(fl, pTopLiq, T_iso);
+            const vTop = (compTop && compTop.v < satI.vf)
+              ? compTop.v
+              : satI.vf * Math.exp(-3.5e-4 * (pTopLiq - satI.P));
+            for (let k = 0; k <= 12; k++) {
+              const p = pTopLiq - (k / 12) * (pTopLiq - satI.P);
+              const frac = (p - satI.P) / Math.max(1e-6, pTopLiq - satI.P);
+              const vLiq = satI.vf * Math.pow(vTop / satI.vf, frac);
+              isoPts.push({ x: toTexX(vLiq), y: toTexY(p) });
+            }
+            // 2. Horizontal two-phase tie-line from vf to vg at Psat
+            isoPts.push({ x: toTexX(satI.vf), y: toTexY(satI.P) });
+            isoPts.push({ x: toTexX(satI.vg), y: toTexY(satI.P) });
+            // 3. Superheated vapor branch (hyperbolic descent from Psat down to pFloor)
+            const logPStart = Math.log(satI.P);
+            const logPEnd = Math.log(Math.min(satI.P * 0.85, pFloor));
+            for (let k = 1; k <= 24; k++) {
+              const p = Math.exp(logPStart + (k / 24) * (logPEnd - logPStart));
+              let vVap = satI.vg * (satI.P / p);
+              if (fl.sup && p >= fl.Pmin) {
+                const supSt = evalSuperheatedPT(fl, p, T_iso);
+                if (supSt && Number.isFinite(supSt.v)) vVap = supSt.v;
+              }
+              isoPts.push({ x: toTexX(vVap), y: toTexY(p) });
+            }
+          }
+        } else {
+          // Supercritical or Ideal Gas isotherm
+          const logPStart = Math.log(pCeil);
+          const logPEnd = Math.log(pFloor);
+          for (let k = 0; k <= 34; k++) {
+            const p = Math.exp(logPStart + (k / 34) * (logPEnd - logPStart));
+            let vVal;
+            if (fl.type === 'idealgas') {
+              vVal = (fl.R * (T_iso + 273.15)) / (p * 100);
+            } else {
+              const supSt = evalSuperheatedPT(fl, p, T_iso);
+              vVal = (supSt && Number.isFinite(supSt.v)) ? supSt.v : (fl.R * (T_iso + 273.15)) / (p * 100);
+            }
+            isoPts.push({ x: toTexX(vVal), y: toTexY(p) });
+          }
+        }
+        return isoPts.map((pt, idx) => `${idx === 0 ? 'M' : 'L'} ${sx(pt.x).toFixed(1)} ${sy(pt.y).toFixed(1)}`).join(' ');
+      };
+
+      // Critical isotherm (dashed) for real fluids
+      if (fl.type === 'real' && fl.Tc !== undefined) {
+        const critD = buildIsothermPath(fl.Tc);
+        if (critD) {
+          textbookSvg += `<path d="${critD}" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3" stroke-opacity="0.7"/>`;
+        }
+        // Critical point dot & label
+        const critRow = fl.sat[fl.sat.length - 1];
+        const cpx = sx(toTexX(critRow[2]));
+        const cpy = sy(toTexY(critRow[1]));
+        textbookSvg += `
+          <circle cx="${cpx.toFixed(1)}" cy="${cpy.toFixed(1)}" r="4" fill="#0284c7" stroke="#fff" stroke-width="1.4"/>
+          <text x="${cpx.toFixed(1)}" y="${(cpy - 8).toFixed(1)}" text-anchor="middle" fill="var(--text-main)" font-size="10" font-weight="700">Critical Point (T_c)</text>
+        `;
+      }
+
+      // Active state's constant-temperature isotherm (highlighted in green like textbook diagrams)
+      if (res && !res.error) {
+        const activeIsoD = buildIsothermPath(res.T);
+        if (activeIsoD) {
+          textbookSvg += `<path d="${activeIsoD}" fill="none" stroke="#16a34a" stroke-width="2" stroke-opacity="0.9"/>`;
+        }
+
+        // If saturation envelope exists, mark vf, vg, Psat dashed guides & isotherm label
+        if (res.sat) {
+          const xVf = sx(toTexX(res.sat.vf));
+          const xVg = sx(toTexX(res.sat.vg));
+          const yPs = sy(toTexY(res.sat.P));
+          const yBot = pad.t + plotH;
+          const xMidIso = 0.5 * (xVf + xVg);
+          textbookSvg += `
+            <line x1="${pad.l}" y1="${yPs.toFixed(1)}" x2="${xVg.toFixed(1)}" y2="${yPs.toFixed(1)}" stroke="#16a34a" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.65"/>
+            <line x1="${xVf.toFixed(1)}" y1="${yPs.toFixed(1)}" x2="${xVf.toFixed(1)}" y2="${yBot}" stroke="#16a34a" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.65"/>
+            <line x1="${xVg.toFixed(1)}" y1="${yPs.toFixed(1)}" x2="${xVg.toFixed(1)}" y2="${yBot}" stroke="#16a34a" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.65"/>
+            <circle cx="${xVf.toFixed(1)}" cy="${yPs.toFixed(1)}" r="3.2" fill="#16a34a"/>
+            <circle cx="${xVg.toFixed(1)}" cy="${yPs.toFixed(1)}" r="3.2" fill="#16a34a"/>
+            <text x="${xMidIso.toFixed(1)}" y="${(yPs - 6).toFixed(1)}" text-anchor="middle" fill="#15803d" font-size="9.5" font-weight="700" font-family="var(--font-mono)">T = ${fmt(res.T, 1)}°C</text>
+            <text x="${(xVf - 4).toFixed(1)}" y="${(yBot - 5).toFixed(1)}" text-anchor="end" fill="#15803d" font-size="9.5" font-weight="700" font-family="var(--font-mono)">v_f</text>
+            <text x="${(xVg + 4).toFixed(1)}" y="${(yBot - 5).toFixed(1)}" text-anchor="start" fill="#15803d" font-size="9.5" font-weight="700" font-family="var(--font-mono)">v_g</text>
+          `;
+        }
+      }
+
+      // Region annotations inside dome & surrounding liquid/vapor zones
+      if (fl.type === 'real' && fl.sat) {
+        const midSat = fl.sat[Math.floor(fl.sat.length * 0.45)];
+        const domeMidX = sx(0.5 * (toTexX(midSat[2]) + toTexX(midSat[3])));
+        const domeMidY = sy(toTexY(midSat[1]));
+        textbookSvg += `
+          <text x="${(pad.l + 12)}" y="${(pad.t + 36)}" fill="var(--text-soft)" font-size="10" font-weight="700">Subcooled Liquid</text>
+          <text x="${(pad.l + plotW - 12)}" y="${(pad.t + 36)}" text-anchor="end" fill="var(--text-soft)" font-size="10" font-weight="700">Superheated Vapor</text>
+          <text x="${domeMidX.toFixed(1)}" y="${(domeMidY + 14).toFixed(1)}" text-anchor="middle" fill="var(--accent-text)" font-size="10" font-weight="700">Two-Phase Dome (0 &lt; x &lt; 1)</text>
+        `;
+      }
+    }
+
+    let pinSvg = '';
+    if (pinPts.length > 0) {
+      const coords = pinPts.map(p => ({ px: sx(p.x), py: sy(p.y), label: p.label }));
+      if (coords.length > 1) {
+        const poly = coords.map((c, idx) => `${idx === 0 ? 'M' : 'L'} ${c.px.toFixed(1)} ${c.py.toFixed(1)}`).join(' ');
+        pinSvg += `<path d="${poly}" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3"/>`;
+      }
+      coords.forEach(c => {
+        pinSvg += `<circle cx="${c.px.toFixed(1)}" cy="${c.py.toFixed(1)}" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>`;
+        pinSvg += `<text x="${(c.px + 7).toFixed(1)}" y="${(c.py - 6).toFixed(1)}" fill="#d97706" font-size="11" font-weight="700" font-family="var(--font-mono)">${c.label}</text>`;
+      });
+    }
+
+    let curSvg = '';
+    if (curPt) {
+      const cx = sx(curPt.x), cy = sy(curPt.y);
+      curSvg = `
+        <line x1="${cx}" y1="${pad.t}" x2="${cx}" y2="${pad.t + plotH}" stroke="var(--accent)" stroke-opacity="0.35" stroke-dasharray="2,2"/>
+        <line x1="${pad.l}" y1="${cy}" x2="${pad.l + plotW}" y2="${cy}" stroke="var(--accent)" stroke-opacity="0.35" stroke-dasharray="2,2"/>
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="9" fill="var(--accent)" fill-opacity="0.22"/>
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="var(--accent)" stroke="#fff" stroke-width="1.8"/>
+      `;
+    }
+
+    const scaleNote = mode === 'PvTex'
+      ? `<text x="${pad.l + plotW - 6}" y="${pad.t + 13}" text-anchor="end" fill="var(--text-soft)" font-size="9.5" font-style="italic">Skewed textbook scale (actual bar &amp; m³/kg values)</text>`
+      : '';
+
+    container.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" style="display:block;">
+        <defs>
+          <clipPath id="thermo-plot-clip">
+            <rect x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}"/>
+          </clipPath>
+        </defs>
+        ${gridSvg}
+        <g clip-path="url(#thermo-plot-clip)">
+          ${domePath ? `<path d="${domePath}" fill="var(--accent)" fill-opacity="0.09" stroke="var(--accent)" stroke-width="2.2"/>` : ''}
+          ${textbookSvg}
+          ${pinSvg}
+          ${curSvg}
+          ${scaleNote}
+        </g>
+        <rect x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}" fill="none" stroke="var(--border-strong)"/>
+        <text x="${pad.l + plotW / 2}" y="${H - 2}" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">${xLabel}</text>
+        <text x="14" y="${pad.t + plotH / 2}" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600" transform="rotate(-90 14 ${pad.t + plotH / 2})">${yLabel}</text>
+      </svg>
+    `;
+  }
+
+  /* ---------------------------------------------------------------------------
+     8. ALL 27 TABLES BROWSER (TABLES A-1 – A-27)
+     --------------------------------------------------------------------------- */
+  function initCatalogView() {
+    const pillsEl = document.getElementById('table-selector-pills');
+    pillsEl.innerHTML = TABLES_CATALOG.map(t =>
+      `<button class="pill-btn ${t.id === appState.activeTableId ? 'active' : ''}" data-tid="${t.id}" title="${t.title}">${t.id}</button>`
+    ).join('');
+
+    pillsEl.querySelectorAll('.pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        appState.activeTableId = btn.dataset.tid;
+        pillsEl.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b.dataset.tid === appState.activeTableId));
+        renderActiveTable();
+      });
+    });
+
+    document.getElementById('table-search').addEventListener('input', renderActiveTable);
+    renderActiveTable();
+  }
+
+  function renderActiveTable() {
+    const tbl = TABLES_CATALOG.find(t => t.id === appState.activeTableId) || TABLES_CATALOG[0];
+    const filter = document.getElementById('table-search').value.trim().toLowerCase();
+
+    document.getElementById('active-table-title').textContent = tbl.title;
+    document.getElementById('active-table-desc').textContent = tbl.fluidLink
+      ? `Interactive Table: Click any row to load that exact state into the State Fixer (${FLUIDS[tbl.fluidLink].name}).`
+      : 'Reference Data Table (SI Units): Click any row to copy row values to clipboard.';
+
+    document.getElementById('catalog-thead').innerHTML = `<tr>${tbl.headers.map(h => `<th>${h}</th>`).join('')}</tr>`;
+
+    const filteredRows = tbl.rows.filter(r => !filter || r.some(cell => String(cell).toLowerCase().includes(filter)));
+    const tbody = document.getElementById('catalog-tbody');
+    tbody.innerHTML = filteredRows.map((r, idx) =>
+      `<tr data-ridx="${idx}">${r.map(cell => `<td>${cell}</td>`).join('')}</tr>`
+    ).join('');
+
+    tbody.querySelectorAll('tr').forEach((tr, idx) => {
+      tr.addEventListener('click', () => {
+        const row = filteredRows[idx];
+        if (tbl.fluidLink) {
+          appState.fluid = tbl.fluidLink;
+          appState.pair = tbl.pairLink;
+          document.querySelectorAll('#fluid-selector .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.fluid === appState.fluid));
+          populatePairSelector();
+          updateInputFieldsForPair();
+
+          if (tbl.id === 'A-22') {
+            document.getElementById('input-p1').value = 1.01325;
+            document.getElementById('unit-p1').value = 'bar';
+            document.getElementById('input-p2').value = row[0];
+            document.getElementById('unit-p2').value = 'K';
+          } else if (tbl.pairLink === 'Tx') {
+            document.getElementById('input-p1').value = row[0];
+            document.getElementById('unit-p1').value = 'C';
+            document.getElementById('input-p2').value = 0;
+            document.getElementById('unit-p2').value = '-';
+          } else if (tbl.pairLink === 'Px') {
+            document.getElementById('input-p1').value = row[0];
+            document.getElementById('unit-p1').value = 'bar';
+            document.getElementById('input-p2').value = 0;
+            document.getElementById('unit-p2').value = '-';
+          } else {
+            document.getElementById('input-p1').value = row[0];
+            document.getElementById('unit-p1').value = 'bar';
+            document.getElementById('input-p2').value = row[1];
+            document.getElementById('unit-p2').value = 'C';
+          }
+
+          switchView('view-fixer');
+          runSolve();
+          showToast(`Loaded state from ${tbl.id} into State Fixer`);
+        } else {
+          copyText(row.join('\t'));
+        }
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------------------
+     9. GENERALIZED COMPRESSIBILITY (Z-CHART), INTERPOLATOR & UNIT CONVERTER
+     --------------------------------------------------------------------------- */
+  const Z_SUBSTANCES = [
+    { name: 'Air (equivalent)', M: 28.97, Tc: 132.5, Pc: 37.7, omega: 0.035 },
+    { name: 'Water (H₂O)', M: 18.015, Tc: 647.1, Pc: 220.6, omega: 0.344 },
+    { name: 'Nitrogen (N₂)', M: 28.013, Tc: 126.2, Pc: 33.9, omega: 0.037 },
+    { name: 'Oxygen (O₂)', M: 31.999, Tc: 154.6, Pc: 50.4, omega: 0.022 },
+    { name: 'Carbon Dioxide (CO₂)', M: 44.01, Tc: 304.1, Pc: 73.8, omega: 0.225 },
+    { name: 'Carbon Monoxide (CO)', M: 28.01, Tc: 132.9, Pc: 35.0, omega: 0.045 },
+    { name: 'Methane (CH₄)', M: 16.043, Tc: 190.6, Pc: 46.0, omega: 0.011 },
+    { name: 'Ethane (C₂H₆)', M: 30.07, Tc: 305.3, Pc: 48.7, omega: 0.099 },
+    { name: 'Propane (C₃H₈)', M: 44.097, Tc: 369.8, Pc: 42.5, omega: 0.152 },
+    { name: 'Butane (C₄H₁₀)', M: 58.12, Tc: 425.1, Pc: 38.0, omega: 0.200 },
+    { name: 'Ammonia (NH₃)', M: 17.031, Tc: 405.4, Pc: 113.5, omega: 0.256 },
+    { name: 'Refrigerant 134a', M: 102.03, Tc: 374.2, Pc: 40.6, omega: 0.327 },
+    { name: 'Refrigerant 22', M: 86.47, Tc: 369.3, Pc: 49.9, omega: 0.221 },
+    { name: 'Hydrogen (H₂ — Newton corr.)', M: 2.016, Tc: 41.2, Pc: 21.1, omega: -0.216 },
+    { name: 'Helium (He — Newton corr.)', M: 4.003, Tc: 13.2, Pc: 10.4, omega: -0.390 }
+  ];
+
+  // Lee-Kesler / Redlich-Kwong-Soave Corresponding States Z(Pr, Tr, omega)
+  function calcLeeKeslerZ(Pr, Tr, omega = 0.0) {
+    if (Pr <= 0 || Tr <= 0) return 1.0;
+    const solveSRK = (w) => {
+      const m = 0.480 + 1.574 * w - 0.176 * w * w;
+      const alpha = Math.pow(1 + m * (1 - Math.sqrt(Tr)), 2);
+      const A = 0.42748 * alpha * Pr / (Tr * Tr);
+      const B = 0.08664 * Pr / Tr;
+      // Cubic: Z^3 - Z^2 + (A - B - B^2)Z - A*B = 0
+      const c2 = -1;
+      const c1 = A - B - B * B;
+      const c0 = -A * B;
+      const f = z => z * z * z + c2 * z * z + c1 * z + c0;
+      const df = z => 3 * z * z + 2 * c2 * z + c1;
+
+      const roots = [];
+      [0.05, 0.25, 0.65, 1.05, 1.8].forEach(z0 => {
+        let z = z0;
+        for (let i = 0; i < 35; i++) {
+          const d = df(z);
+          if (Math.abs(d) < 1e-12) break;
+          z -= f(z) / d;
+        }
+        if (Number.isFinite(z) && z > B && Math.abs(f(z)) < 1e-6) {
+          if (!roots.some(r => Math.abs(r - z) < 1e-4)) roots.push(z);
+        }
+      });
+      if (roots.length === 0) return Math.max(0.15, 1 - 0.35 * Pr / Math.pow(Tr, 2.4));
+      roots.sort((a, b) => a - b);
+      // Vapor-like root if Tr >= 1 or Pr < Psat_R
+      const PsatR = Math.exp(5.37 * (1 + w) * (1 - 1 / Tr));
+      if (Tr < 1.0 && Pr > PsatR) return roots[0];
+      return roots[roots.length - 1];
+    };
+
+    const z0 = solveSRK(0);
+    const zRef = solveSRK(0.3978);
+    const z1 = (zRef - z0) / 0.3978;
+    return Math.max(0.05, z0 + omega * z1);
+  }
+
+  function initZChartTool() {
+    const sel = document.getElementById('z-fluid-select');
+    sel.innerHTML = Z_SUBSTANCES.map((s, idx) =>
+      `<option value="${idx}">${s.name} — T_c = ${s.Tc} K, P_c = ${s.Pc} bar</option>`
+    ).join('');
+
+    sel.addEventListener('change', () => {
+      const s = Z_SUBSTANCES[Number(sel.value)];
+      document.getElementById('z-tc').value = s.Tc;
+      document.getElementById('z-pc').value = s.Pc;
+      document.getElementById('z-omega').value = s.omega;
+      updateZChart();
+    });
+
+    document.querySelectorAll('#z-mode-group .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        appState.zMode = btn.dataset.zmode;
+        document.querySelectorAll('#z-mode-group .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.zmode === appState.zMode));
+        const l1 = document.getElementById('z-lbl-1');
+        const l2 = document.getElementById('z-lbl-2');
+        const i1 = document.getElementById('z-in-1');
+        const i2 = document.getElementById('z-in-2');
+        if (appState.zMode === 'PT') {
+          l1.textContent = 'Pressure P (bar)'; i1.value = 75.4;
+          l2.textContent = 'Temperature T (K)'; i2.value = 198.75;
+        } else if (appState.zMode === 'Pv') {
+          l1.textContent = 'Pressure P (bar)'; i1.value = 75.4;
+          l2.textContent = 'Specific Vol. v (m³/kg)'; i2.value = 0.00682;
+        } else {
+          l1.textContent = 'Temperature T (K)'; i1.value = 198.75;
+          l2.textContent = 'Specific Vol. v (m³/kg)'; i2.value = 0.00682;
+        }
+        updateZChart();
+      });
+    });
+
+    ['z-tc', 'z-pc', 'z-omega', 'z-in-1', 'z-in-2'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateZChart);
+    });
+
+    updateZChart();
+  }
+
+  function updateZChart() {
+    const sIdx = Number(document.getElementById('z-fluid-select').value) || 0;
+    const sub = Z_SUBSTANCES[sIdx];
+    const R = 8.31446 / sub.M; // kJ/(kg*K)
+    const Tc = parseFloat(document.getElementById('z-tc').value) || sub.Tc;
+    const Pc = parseFloat(document.getElementById('z-pc').value) || sub.Pc;
+    const omega = parseFloat(document.getElementById('z-omega').value) || 0;
+    const v1 = parseFloat(document.getElementById('z-in-1').value);
+    const v2 = parseFloat(document.getElementById('z-in-2').value);
+
+    let P_bar = NaN, T_K = NaN, v = NaN, Pr = NaN, Tr = NaN, vr_pseudo = NaN, Z = NaN;
+
+    if (Number.isFinite(v1) && Number.isFinite(v2) && Tc > 0 && Pc > 0) {
+      if (appState.zMode === 'PT' && v1 > 0 && v2 > 0) {
+        P_bar = v1; T_K = v2;
+        Pr = P_bar / Pc; Tr = T_K / Tc;
+        Z = calcLeeKeslerZ(Pr, Tr, omega);
+        v = (Z * R * T_K) / (P_bar * 100);
+        vr_pseudo = (v * Pc * 100) / (R * Tc);
+      } else if (appState.zMode === 'Pv' && v1 > 0 && v2 > 0) {
+        P_bar = v1; v = v2;
+        Pr = P_bar / Pc;
+        vr_pseudo = (v * Pc * 100) / (R * Tc);
+        // Solve Tr such that Z(Pr, Tr) * Tr / Pr = vr_pseudo
+        Tr = solve1D(tr => (calcLeeKeslerZ(Pr, tr, omega) * tr) / Pr, 0.5, 10.0, vr_pseudo, 1e-5, 50) || (Pr * vr_pseudo);
+        T_K = Tr * Tc;
+        Z = calcLeeKeslerZ(Pr, Tr, omega);
+      } else if (appState.zMode === 'Tv' && v1 > 0 && v2 > 0) {
+        T_K = v1; v = v2;
+        Tr = T_K / Tc;
+        vr_pseudo = (v * Pc * 100) / (R * Tc);
+        // Solve Pr such that Z(Pr, Tr) * Tr / Pr = vr_pseudo
+        Pr = solve1D(pr => (calcLeeKeslerZ(pr, Tr, omega) * Tr) / pr, 0.01, 20.0, vr_pseudo, 1e-5, 50) || (Tr / vr_pseudo);
+        P_bar = Pr * Pc;
+        Z = calcLeeKeslerZ(Pr, Tr, omega);
+      }
+    }
+
+    const resGrid = document.getElementById('z-results-grid');
+    const cards = [
+      { name: 'Compressibility (Z)', val: fmt(Z, 4), unit: 'Pv / RT' },
+      { name: 'Reduced Press. (P_R)', val: fmt(Pr, 4), unit: `P / P_c (${fmt(P_bar, 2)} bar)` },
+      { name: 'Reduced Temp. (T_R)', val: fmt(Tr, 4), unit: `T / T_c (${fmt(T_K, 2)} K)` },
+      { name: 'Pseudo-Red. Vol (v\'_R)', val: fmt(vr_pseudo, 4), unit: 'v·P_c / (R·T_c)' },
+      { name: 'Real Specific Vol. (v)', val: fmtSciOrFixed(v, 5), unit: 'm³/kg' },
+      { name: 'Ideal Gas Vol. (v_ig)', val: fmtSciOrFixed((R * T_K) / (P_bar * 100), 5), unit: `m³/kg (err ${fmt(Math.abs(1 - Z) * 100, 1)}%)` }
+    ];
+
+    resGrid.innerHTML = cards.map(c => `
+      <div class="prop-card" data-copy="${c.val}">
+        <div class="prop-name">${c.name}</div>
+        <div class="prop-val mono">${c.val}</div>
+        <div class="prop-unit">${c.unit}</div>
+      </div>
+    `).join('');
+
+    resGrid.querySelectorAll('.prop-card').forEach(el => {
+      el.addEventListener('click', () => copyText(el.dataset.copy));
+    });
+
+    // Render Live SVG Generalized Compressibility Chart (Z vs P_R)
+    const box = document.getElementById('z-chart-container');
+    const W = 640, H = 290;
+    const pad = { l: 54, r: 24, t: 18, b: 36 };
+    const plotW = W - pad.l - pad.r;
+    const plotH = H - pad.t - pad.b;
+
+    const maxPr = Math.max(7.0, Number.isFinite(Pr) ? Math.ceil(Pr * 1.25) : 7.0);
+    const minZ = 0.2, maxZ = 1.2;
+    const sx = pr => pad.l + (pr / maxPr) * plotW;
+    const sy = z => pad.t + plotH - ((z - minZ) / (maxZ - minZ)) * plotH;
+
+    let grid = '';
+    for (let i = 0; i <= 5; i++) {
+      const gx = pad.l + (i / 5) * plotW;
+      const pVal = (i / 5) * maxPr;
+      grid += `<line x1="${gx}" y1="${pad.t}" x2="${gx}" y2="${pad.t + plotH}" stroke="var(--border)" stroke-dasharray="3,3"/>`;
+      grid += `<text x="${gx}" y="${H - 12}" text-anchor="middle" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">${pVal.toFixed(1)}</text>`;
+
+      const gy = pad.t + (i / 5) * plotH;
+      const zVal = maxZ - (i / 5) * (maxZ - minZ);
+      grid += `<line x1="${pad.l}" y1="${gy}" x2="${pad.l + plotW}" y2="${gy}" stroke="var(--border)" stroke-dasharray="3,3"/>`;
+      grid += `<text x="${pad.l - 6}" y="${gy + 3}" text-anchor="end" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">${zVal.toFixed(2)}</text>`;
+    }
+
+    // Ideal Gas Z = 1.0 reference line
+    const y1 = sy(1.0);
+    grid += `<line x1="${pad.l}" y1="${y1}" x2="${pad.l + plotW}" y2="${y1}" stroke="var(--text-soft)" stroke-width="1.2" stroke-dasharray="4,4"/>`;
+
+    // Isotherms T_R = 1.0, 1.1, 1.2, 1.3, 1.5, 2.0
+    const trCurves = [1.0, 1.1, 1.2, 1.3, 1.5, 2.0];
+    const colors = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#8b5cf6'];
+    let curvesSvg = '';
+    trCurves.forEach((trVal, idx) => {
+      let d = '';
+      const steps = 60;
+      for (let k = 0; k <= steps; k++) {
+        const prVal = 0.05 + (k / steps) * (maxPr - 0.05);
+        const zVal = Math.max(minZ, Math.min(maxZ, calcLeeKeslerZ(prVal, trVal, omega)));
+        d += `${k === 0 ? 'M' : 'L'} ${sx(prVal).toFixed(1)} ${sy(zVal).toFixed(1)} `;
+      }
+      // Stagger label placement across the well-separated valley region so isotherms never overlap
+      const labelPr = Math.min(maxPr * 0.85, 1.45 + idx * 0.58);
+      const labelZ = Math.max(minZ + 0.03, Math.min(maxZ - 0.03, calcLeeKeslerZ(labelPr, trVal, omega)));
+      curvesSvg += `<path d="${d}" fill="none" stroke="${colors[idx]}" stroke-width="1.8" stroke-opacity="0.88"/>`;
+      curvesSvg += `<text x="${sx(labelPr).toFixed(1)}" y="${(sy(labelZ) + 11).toFixed(1)}" text-anchor="middle" fill="${colors[idx]}" font-size="9.5" font-weight="700" font-family="var(--font-mono)">T_R=${trVal.toFixed(1)}</text>`;
+    });
+
+    let pointSvg = '';
+    if (Number.isFinite(Pr) && Number.isFinite(Z) && Pr >= 0 && Pr <= maxPr && Z >= minZ && Z <= maxZ) {
+      const cx = sx(Pr), cy = sy(Z);
+      pointSvg = `
+        <line x1="${cx}" y1="${pad.t}" x2="${cx}" y2="${pad.t + plotH}" stroke="var(--accent)" stroke-dasharray="2,2"/>
+        <line x1="${pad.l}" y1="${cy}" x2="${pad.l + plotW}" y2="${cy}" stroke="var(--accent)" stroke-dasharray="2,2"/>
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="9" fill="var(--accent)" fill-opacity="0.22"/>
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="var(--accent)" stroke="#fff" stroke-width="1.8"/>
+        <text x="${(cx + 8).toFixed(1)}" y="${(cy - 8).toFixed(1)}" fill="var(--accent-text)" font-size="11" font-weight="700" font-family="var(--font-mono)">Z=${Z.toFixed(3)}</text>
+      `;
+    }
+
+    box.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" style="display:block;">
+        ${grid}
+        ${curvesSvg}
+        ${pointSvg}
+        <rect x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}" fill="none" stroke="var(--border-strong)"/>
+        <text x="${pad.l + plotW / 2}" y="${H - 2}" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">Reduced Pressure P_R = P / P_c</text>
+        <text x="14" y="${pad.t + plotH / 2}" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600" transform="rotate(-90 14 ${pad.t + plotH / 2})">Compressibility Factor Z</text>
+      </svg>
+    `;
+  }
+
+  function updateInterpolator() {
+    const x1 = parseFloat(document.getElementById('interp-x1').value);
+    const y1 = parseFloat(document.getElementById('interp-y1').value);
+    const x2 = parseFloat(document.getElementById('interp-x2').value);
+    const y2 = parseFloat(document.getElementById('interp-y2').value);
+    const x  = parseFloat(document.getElementById('interp-x').value);
+
+    const resEl = document.getElementById('interp-result');
+    const fracEl = document.getElementById('interp-frac');
+    if ([x1, y1, x2, y2, x].some(v => !Number.isFinite(v)) || Math.abs(x2 - x1) < 1e-12) {
+      resEl.textContent = 'y = —';
+      fracEl.textContent = 'Enter distinct x₁ and x₂ values';
+      return;
+    }
+    const f = (x - x1) / (x2 - x1);
+    const y = y1 + f * (y2 - y1);
+    resEl.textContent = `y = ${y.toFixed(5)}`;
+    fracEl.textContent = `Interpolation factor f = ${f.toFixed(5)}`;
+  }
+
+  const CONV_DEFS = {
+    pressure: {
+      bar:  { label: 'bar', toBase: v => v, fromBase: v => v },
+      kPa:  { label: 'kPa', toBase: v => v / 100, fromBase: v => v * 100 },
+      MPa:  { label: 'MPa', toBase: v => v * 10, fromBase: v => v / 10 },
+      atm:  { label: 'atm', toBase: v => v * 1.01325, fromBase: v => v / 1.01325 },
+      psi:  { label: 'psia', toBase: v => v * 0.06894757, fromBase: v => v / 0.06894757 }
+    },
+    temperature: {
+      C: { label: '°C', toBase: v => v, fromBase: v => v },
+      K: { label: 'K', toBase: v => v - 273.15, fromBase: v => v + 273.15 },
+      F: { label: '°F', toBase: v => (v - 32) * 5 / 9, fromBase: v => v * 9 / 5 + 32 },
+      R: { label: '°R', toBase: v => (v - 491.67) * 5 / 9, fromBase: v => v * 9 / 5 + 491.67 }
+    },
+    energy: {
+      'kJ/kg':   { label: 'kJ/kg', toBase: v => v, fromBase: v => v },
+      'J/g':     { label: 'J/g', toBase: v => v, fromBase: v => v },
+      'Btu/lbm': { label: 'Btu/lbm', toBase: v => v * 2.326, fromBase: v => v / 2.326 }
+    },
+    entropy: {
+      'kJ/kg·K':   { label: 'kJ/(kg·K)', toBase: v => v, fromBase: v => v },
+      'Btu/lbm·R': { label: 'Btu/(lbm·°R)', toBase: v => v * 4.1868, fromBase: v => v / 4.1868 }
+    },
+    volume: {
+      'm³/kg':   { label: 'm³/kg', toBase: v => v, fromBase: v => v },
+      'cm³/g':   { label: 'cm³/g', toBase: v => v / 1000, fromBase: v => v * 1000 },
+      'ft³/lbm': { label: 'ft³/lbm', toBase: v => v * 0.06242796, fromBase: v => v / 0.06242796 }
+    }
+  };
+
+  function populateConverterUnits() {
+    const cat = document.getElementById('conv-cat').value;
+    const fromSel = document.getElementById('conv-from');
+    fromSel.innerHTML = Object.entries(CONV_DEFS[cat]).map(([k, u]) => `<option value="${k}">${u.label}</option>`).join('');
+    updateConverter();
+  }
+
+  function updateConverter() {
+    const cat = document.getElementById('conv-cat').value;
+    const fromKey = document.getElementById('conv-from').value;
+    const val = parseFloat(document.getElementById('conv-val').value);
+    const outEl = document.getElementById('conv-outputs');
+    if (!Number.isFinite(val)) {
+      outEl.innerHTML = '';
+      return;
+    }
+    const baseVal = CONV_DEFS[cat][fromKey].toBase(val);
+    outEl.innerHTML = Object.entries(CONV_DEFS[cat]).map(([k, u]) => {
+      const converted = u.fromBase(baseVal);
+      const disp = Math.abs(converted) < 0.001 && converted !== 0 ? converted.toExponential(4) : Number(converted.toPrecision(6));
+      return `
+        <div class="prop-card" data-copy="${disp}">
+          <div class="prop-name">${u.label}</div>
+          <div class="prop-val mono">${disp}</div>
+        </div>
+      `;
+    }).join('');
+
+    outEl.querySelectorAll('.prop-card').forEach(c => {
+      c.addEventListener('click', () => copyText(c.dataset.copy));
+    });
+  }
+
+  /* ---------------------------------------------------------------------------
+     10. CLIPBOARD, PINNED CYCLE TABLE, OFFLINE HTML EXPORT & INITIALIZATION
+     --------------------------------------------------------------------------- */
+  function copyText(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(`Copied: ${String(text).slice(0, 32)}`);
+    } catch (e) {
+      showToast('Unable to copy');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function renderPinnedStates() {
+    const tbody = document.getElementById('pinned-tbody');
+    if (appState.pinnedStates.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; color:var(--text-soft); padding:16px;">No states pinned yet. Click <strong>+ Pin State</strong> above to log cycle points.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = appState.pinnedStates.map((s, i) => {
+      const prev = i > 0 ? appState.pinnedStates[i - 1] : null;
+      const dh = prev ? (s.h - prev.h).toFixed(2) : '—';
+      const ds = prev ? (s.s - prev.s).toFixed(4) : '—';
+      return `
+        <tr>
+          <td><strong>${s.id}</strong></td>
+          <td>${s.fluidKey}</td>
+          <td>${s.phaseName}</td>
+          <td>${fmt(s.P, 3)}</td>
+          <td>${fmt(s.T, 2)}</td>
+          <td>${s.x !== null ? fmt(s.x, 3) : '—'}</td>
+          <td>${fmt(s.v, 5)}</td>
+          <td>${fmt(s.u, 2)}</td>
+          <td>${fmt(s.h, 2)}</td>
+          <td>${fmt(s.s, 4)}</td>
+          <td>${dh}</td>
+          <td>${ds}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function switchView(viewId) {
+    document.querySelectorAll('.nav-tab').forEach(b => {
+      const active = b.dataset.view === viewId;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('.ios-tab-item').forEach(b => {
+      b.classList.toggle('active', b.dataset.view === viewId);
+    });
+    document.querySelectorAll('.view-section').forEach(sec => sec.classList.toggle('active', sec.id === viewId));
+  }
+
+  // Navigation Tabs (Top Desktop & Bottom iOS)
+  document.querySelectorAll('.nav-tab, .ios-tab-item').forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.view));
+  });
+
+  // Fluid Selector Pills
+  document.querySelectorAll('#fluid-selector .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      appState.fluid = btn.dataset.fluid;
+      document.querySelectorAll('#fluid-selector .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.fluid === appState.fluid));
+      populatePairSelector();
+      updateInputFieldsForPair();
+      if (FLUIDS[appState.fluid].type === 'idealgas') {
+        document.getElementById('input-p1').value = 1.01325;
+        document.getElementById('unit-p1').value = 'bar';
+        document.getElementById('input-p2').value = 25;
+        document.getElementById('unit-p2').value = 'C';
+      }
+      runSolve();
+    });
+  });
+
+  // Live Solve Listeners
+  document.getElementById('btn-solve').addEventListener('click', runSolve);
+  document.getElementById('input-p1').addEventListener('input', runSolve);
+  document.getElementById('input-p2').addEventListener('input', runSolve);
+  document.getElementById('unit-p1').addEventListener('change', runSolve);
+  document.getElementById('unit-p2').addEventListener('change', runSolve);
+
+  // Quick Test Presets
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      appState.fluid = btn.dataset.fluid;
+      appState.pair = btn.dataset.pair;
+      document.querySelectorAll('#fluid-selector .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.fluid === appState.fluid));
+      populatePairSelector();
+      updateInputFieldsForPair();
+      document.getElementById('input-p1').value = btn.dataset.v1;
+      document.getElementById('unit-p1').value = btn.dataset.u1;
+      document.getElementById('input-p2').value = btn.dataset.v2;
+      document.getElementById('unit-p2').value = btn.dataset.u2;
+      runSolve();
+    });
+  });
+
+  // Reset Button
+  document.getElementById('btn-reset-state').addEventListener('click', () => {
+    appState.fluid = 'H2O';
+    appState.pair = 'PT';
+    document.querySelectorAll('#fluid-selector .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.fluid === 'H2O'));
+    populatePairSelector();
+    updateInputFieldsForPair();
+    document.getElementById('input-p1').value = 10;
+    document.getElementById('unit-p1').value = 'bar';
+    document.getElementById('input-p2').value = 320;
+    document.getElementById('unit-p2').value = 'C';
+    runSolve();
+  });
+
+  // Copy All Fixed State Properties (Primary + Extended)
+  document.getElementById('btn-copy-state').addEventListener('click', () => {
+    const r = appState.currentResult;
+    if (!r || r.error) return showToast('No valid state to copy');
+    const e = r.ext || {};
+    const summary = [
+      `Fluid: ${r.fluidName} | Phase: ${r.phaseName}`,
+      `P = ${fmt(r.P, 4)} bar | T = ${fmt(r.T, 2)} °C (${fmt(r.T_K, 2)} K)${r.x !== null ? ` | x = ${fmt(r.x, 4)}` : ''}`,
+      `v = ${fmt(r.v, 6)} m³/kg | u = ${fmt(r.u, 2)} kJ/kg | h = ${fmt(r.h, 2)} kJ/kg | s = ${fmt(r.s, 4)} kJ/(kg·K)`,
+      `cp = ${fmt(e.cp, 4)} kJ/(kg·K) | cv = ${fmt(e.cv, 4)} kJ/(kg·K) | k = ${fmt(e.k, 4)} | w = ${fmt(e.w, 2)} m/s`,
+      `mu = ${fmtSciOrFixed(e.mu, 4)} Pa·s | nu = ${fmtSciOrFixed(e.nu, 4)} m²/s | lambda = ${fmtSciOrFixed(e.lambda, 4)} W/(m·K) | Pr = ${fmt(e.Pr, 4)} | Z = ${fmt(e.Z, 4)}`
+    ].join('\n');
+    copyText(summary);
+  });
+
+  // Diagram Mode Switcher
+  document.querySelectorAll('.diag-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      appState.diagMode = btn.dataset.diag;
+      document.querySelectorAll('.diag-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.diag === appState.diagMode));
+      renderDiagram();
+    });
+  });
+
+  // Diagram Auto-Zoom vs Full Dome Toggle
+  const zoomBtn = document.getElementById('btn-diag-zoom');
+  zoomBtn.addEventListener('click', () => {
+    appState.diagZoomState = !appState.diagZoomState;
+    zoomBtn.classList.toggle('active', appState.diagZoomState);
+    zoomBtn.textContent = appState.diagZoomState ? 'Zoom: State' : 'Full Dome';
+    renderDiagram();
+  });
+
+  // Pin State to Cycle Table
+  document.getElementById('btn-pin-state').addEventListener('click', () => {
+    const r = appState.currentResult;
+    if (!r || r.error) return showToast('Fix a valid state before pinning');
+    const stateNum = appState.pinnedStates.length + 1;
+    appState.pinnedStates.push({ ...r, id: `State ${stateNum}` });
+    renderPinnedStates();
+    renderDiagram();
+    showToast(`Pinned as State ${stateNum}`);
+  });
+
+  document.getElementById('btn-clear-pins').addEventListener('click', () => {
+    appState.pinnedStates = [];
+    renderPinnedStates();
+    renderDiagram();
+    showToast('Cleared pinned cycle states');
+  });
+
+  document.getElementById('btn-export-csv').addEventListener('click', () => {
+    if (appState.pinnedStates.length === 0) return showToast('No pinned states to export');
+    const headers = ['State', 'Fluid', 'Phase', 'P_bar', 'T_C', 'x', 'v_m3_kg', 'u_kJ_kg', 'h_kJ_kg', 's_kJ_kgK'];
+    const lines = [headers.join(',')].concat(
+      appState.pinnedStates.map(s => [
+        s.id, s.fluidKey, `"${s.phaseName}"`, s.P.toFixed(4), s.T.toFixed(2),
+        s.x !== null ? s.x.toFixed(4) : '', s.v.toFixed(6), s.u.toFixed(2), s.h.toFixed(2), s.s.toFixed(4)
+      ].join(','))
+    );
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'ThermoTables_Cycle_States.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Exported ThermoTables_Cycle_States.csv');
+  });
+
+  // Tools Listeners
+  ['interp-x1', 'interp-y1', 'interp-x2', 'interp-y2', 'interp-x'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateInterpolator);
+  });
+  document.getElementById('btn-copy-interp').addEventListener('click', () => {
+    copyText(document.getElementById('interp-result').textContent.replace('y = ', ''));
+  });
+
+  document.getElementById('conv-cat').addEventListener('change', populateConverterUnits);
+  document.getElementById('conv-from').addEventListener('change', updateConverter);
+  document.getElementById('conv-val').addEventListener('input', updateConverter);
+
+  // Dark Mode Toggle
+  const themeBtn = document.getElementById('btn-theme');
+  function applyTheme(isDark) {
+    document.documentElement.classList.toggle('dark', isDark);
+    themeBtn.innerHTML = isDark
+      ? 'Light<span class="hide-mobile"> Mode</span>'
+      : 'Dark<span class="hide-mobile"> Mode</span>';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0b1120' : '#f1f5f9');
+    try { localStorage.setItem('thermotables_dark', isDark ? '1' : '0'); } catch (_) {}
+  }
+  themeBtn.addEventListener('click', () => {
+    applyTheme(!document.documentElement.classList.contains('dark'));
+  });
+
+  // Download Complete Standalone Offline HTML
+  function getCleanStandaloneHtml() {
+    const modal = document.getElementById('install-modal');
+    if (modal) modal.classList.remove('open');
+    return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  }
+
+  function downloadOfflineHtml() {
+    const htmlContent = getCleanStandaloneHtml();
+    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'ThermoTables_Pro.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Saved ThermoTables_Pro.html for 100% offline use');
+  }
+
+  document.getElementById('btn-download-offline').addEventListener('click', downloadOfflineHtml);
+  document.getElementById('btn-modal-download').addEventListener('click', downloadOfflineHtml);
+
+  // Copy Self-Contained Data URI for Safari -> Add to Home Screen
+  document.getElementById('btn-copy-app-uri').addEventListener('click', () => {
+    const htmlContent = getCleanStandaloneHtml();
+    const dataUri = 'data:text/html;charset=utf-8,' + encodeURIComponent(htmlContent);
+    copyText(dataUri);
+    showToast('Copied App Link! Paste into Safari → Share → Add to Home Screen');
+  });
+
+  // Install Guide Modal Controls
+  const installModal = document.getElementById('install-modal');
+  document.getElementById('btn-install-guide').addEventListener('click', () => installModal.classList.add('open'));
+  document.getElementById('btn-close-install').addEventListener('click', () => installModal.classList.remove('open'));
+  installModal.addEventListener('click', (e) => {
+    if (e.target === installModal) installModal.classList.remove('open');
+  });
+
+  // Keyboard Shortcuts (Windows / Desktop Ergonomics)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') installModal.classList.remove('open');
+    if (e.altKey && e.key === '1') { e.preventDefault(); switchView('view-fixer'); }
+    if (e.altKey && e.key === '2') { e.preventDefault(); switchView('view-tables'); }
+    if (e.altKey && e.key === '3') { e.preventDefault(); switchView('view-tools'); }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      document.getElementById('btn-pin-state').click();
+    }
+  });
+
+  // Dynamic Web App Manifest for Desktop / Mobile PWA Installation
+  (function injectManifest() {
+    try {
+      const manifest = {
+        name: 'ThermoTables Pro — Offline SI Property Tables',
+        short_name: 'ThermoTables',
+        display: 'standalone',
+        background_color: '#0f172a',
+        theme_color: '#0284c7',
+        icons: [{
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230284c7'/%3E%3Cpath d='M140 150h232v46H282v182h-52V196H140z' fill='%23fff'/%3E%3Ccircle cx='365' cy='350' r='34' fill='%2338bdf8'/%3E%3C/svg%3E",
+          sizes: '512x512',
+          type: 'image/svg+xml'
+        }]
+      };
+      const link = document.getElementById('pwa-manifest-link');
+      if (link) link.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
+    } catch (_) {}
+  })();
+
+  // Boot Application
+  window.addEventListener('DOMContentLoaded', () => {
+    try {
+      if (localStorage.getItem('thermotables_dark') === '1') applyTheme(true);
+    } catch (_) {}
+    populatePairSelector();
+    updateInputFieldsForPair();
+    runSolve();
+    initCatalogView();
+    initZChartTool();
+    updateInterpolator();
+    populateConverterUnits();
+  });
+  </script>
+</body>
+</html>
