@@ -1,6 +1,6 @@
 # ThermoTables Pro
 
-# WARNING: BUGS FOUND WILL IMMEDIATELY WORK ON FIXES
+# Detected Issues Corrected For Now
 
 An offline, single-file SI thermodynamic property calculator and reference table browser covering standard engineering thermodynamics tables (`A-1` through `A-27`).
 
