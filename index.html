@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0f172a">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cpath d='M52 54h76v16H98v64H82V70H52z' fill='%23fff'/%3E%3Ccircle cx='128' cy='124' r='12' fill='%2338bdf8'/%3E%3C/svg%3E">
-  <link rel="manifest" id="pwa-manifest-link">
+  <link rel="manifest" id="pwa-manifest-link" href="data:application/manifest+json,%7B%22name%22%3A%22ThermoTables%20Pro%20%E2%80%94%20Offline%20SI%20Property%20Tables%22%2C%22short_name%22%3A%22ThermoTables%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230284c7%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20512%20512'%253E%253Crect%20width%3D'512'%20height%3D'512'%20rx%3D'110'%20fill%3D'%25230284c7'%2F%253E%253Cpath%20d%3D'M140%20150h232v46H282v182h-52V196H140z'%20fill%3D'%2523fff'%2F%253E%253Ccircle%20cx%3D'365'%20cy%3D'350'%20r%3D'34'%20fill%3D'%252338bdf8'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
   <title>ThermoTables Pro — Offline SI Property Tables &amp; State Fixer</title>
   <style>
     /* =========================================================================
@@ -971,7 +970,7 @@
       <div class="topbar-actions">
         <button class="btn btn-sm" id="btn-install-guide" title="Install on iPhone or Windows">App<span class="hide-mobile"> Install</span></button>
         <button class="btn btn-sm" id="btn-theme" title="Toggle Dark/Light Theme">Dark<span class="hide-mobile"> Mode</span></button>
-        <button class="btn btn-sm btn-primary" id="btn-download-offline" title="Save complete standalone offline HTML file">
+        <button class="btn btn-sm btn-primary" id="btn-download-offline" title="Save complete standalone offline HTML file" data-hotfix-hooked="1">
           Save<span class="hide-mobile"> HTML</span>
         </button>
       </div>
@@ -1012,14 +1011,14 @@
           </div>
 
           <span class="section-label">Independent Property Pair</span>
-          <div class="pair-grid" id="pair-selector"></div>
+          <div class="pair-grid" id="pair-selector"><button class="pill-btn active" data-pair="PT">P &amp; T</button><button class="pill-btn " data-pair="Px">P &amp; x</button><button class="pill-btn " data-pair="Tx">T &amp; x</button><button class="pill-btn " data-pair="Ph">P &amp; h</button><button class="pill-btn " data-pair="Ps">P &amp; s</button><button class="pill-btn " data-pair="hs">h &amp; s</button><button class="pill-btn " data-pair="uv">u &amp; v</button><button class="pill-btn " data-pair="hv">h &amp; v</button><button class="pill-btn " data-pair="Pv">P &amp; v</button><button class="pill-btn " data-pair="Pu">P &amp; u</button><button class="pill-btn " data-pair="Th">T &amp; h</button><button class="pill-btn " data-pair="Ts">T &amp; s</button><button class="pill-btn " data-pair="Tv">T &amp; v</button><button class="pill-btn " data-pair="Tu">T &amp; u</button></div>
 
           <!-- Property 1 Input -->
           <div class="input-row">
             <label class="section-label" id="label-p1" for="input-p1">Pressure (P)</label>
             <div class="input-combo">
               <input type="number" step="any" id="input-p1" class="form-input" value="10">
-              <select id="unit-p1" class="form-select"></select>
+              <select id="unit-p1" class="form-select"><option value="bar">bar</option><option value="kPa">kPa</option><option value="MPa">MPa</option><option value="atm">atm</option><option value="psi">psia</option></select>
             </div>
           </div>
 
@@ -1028,7 +1027,7 @@
             <label class="section-label" id="label-p2" for="input-p2">Temperature (T)</label>
             <div class="input-combo">
               <input type="number" step="any" id="input-p2" class="form-input" value="320">
-              <select id="unit-p2" class="form-select"></select>
+              <select id="unit-p2" class="form-select"><option value="C">°C</option><option value="K">K</option><option value="F">°F</option></select>
             </div>
           </div>
 
@@ -1056,7 +1055,7 @@
             <div class="card-header">
               <span class="card-title">2. Fixed Thermodynamic State</span>
               <div style="display:flex; gap:6px; align-items:center;">
-                <span class="mono" style="font-size:11px; color:var(--text-soft);" id="table-source-tag">Tables A-2–A-5</span>
+                <span class="mono" style="font-size:11px; color:var(--text-soft);" id="table-source-tag">Tables A-2, A-3, A-4, A-5</span>
                 <button class="btn btn-sm" id="btn-copy-state">Copy All</button>
               </div>
             </div>
@@ -1065,13 +1064,49 @@
             <div id="phase-banner" class="phase-banner phase-vapor">
               <div>
                 <div class="phase-title" id="phase-title">Superheated Vapor</div>
-                <div class="phase-sub" id="phase-sub">T &gt; T_sat(P) — Single-phase vapor region</div>
+                <div class="phase-sub" id="phase-sub">T (320.00 °C) &gt; T_sat (179.91 °C) at P = 10.000 bar</div>
               </div>
-              <span class="mono" style="font-size:12px; font-weight:700;" id="phase-badge">PHASE FIXED</span>
+              <span class="mono" style="font-size:12px; font-weight:700;" id="phase-badge">SINGLE PHASE</span>
             </div>
 
             <!-- Primary Property Cards -->
-            <div class="prop-grid" id="prop-cards"></div>
+            <div class="prop-grid" id="prop-cards">
+      <div class="prop-card" data-copy="10.0000" title="Click to copy value">
+        <div class="prop-name">Pressure (P)</div>
+        <div class="prop-val mono">10.0000</div>
+        <div class="prop-unit">bar (1000.00 kPa)</div>
+      </div>
+    
+      <div class="prop-card" data-copy="320.00" title="Click to copy value">
+        <div class="prop-name">Temperature (T)</div>
+        <div class="prop-val mono">320.00</div>
+        <div class="prop-unit">°C (593.15 K)</div>
+      </div>
+    
+      <div class="prop-card" data-copy="0.26780" title="Click to copy value">
+        <div class="prop-name">Specific Volume (v)</div>
+        <div class="prop-val mono">0.26780</div>
+        <div class="prop-unit">m³/kg (ρ = 3.734 kg/m³)</div>
+      </div>
+    
+      <div class="prop-card" data-copy="2826.10" title="Click to copy value">
+        <div class="prop-name">Internal Energy (u)</div>
+        <div class="prop-val mono">2826.10</div>
+        <div class="prop-unit">kJ/kg (1215.00 Btu/lbm)</div>
+      </div>
+    
+      <div class="prop-card" data-copy="3093.90" title="Click to copy value">
+        <div class="prop-name">Enthalpy (h)</div>
+        <div class="prop-val mono">3093.90</div>
+        <div class="prop-unit">kJ/kg (1330.14 Btu/lbm)</div>
+      </div>
+    
+      <div class="prop-card" data-copy="7.1962" title="Click to copy value">
+        <div class="prop-name">Entropy (s)</div>
+        <div class="prop-val mono">7.1962</div>
+        <div class="prop-unit">kJ/(kg·K)</div>
+      </div>
+    </div>
 
             <!-- Extended Thermophysical, Derivative & Transport Properties -->
             <div style="margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;">
@@ -1079,14 +1114,103 @@
                 <span class="section-label" style="margin-bottom:0;">Extended Thermophysical &amp; Transport Properties</span>
                 <span class="mono" style="font-size:11px; color:var(--text-soft);" id="ext-prop-note">Click any card to copy</span>
               </div>
-              <div class="prop-grid" id="ext-prop-cards"></div>
+              <div class="prop-grid" id="ext-prop-cards">
+        <div class="prop-card" data-copy="2.1437" title="Click to copy value">
+          <div class="prop-name">Isobaric Heat Cap. (c_p)</div>
+          <div class="prop-val mono">2.1437</div>
+          <div class="prop-unit">kJ/(kg·K)</div>
+        </div>
+      
+        <div class="prop-card" data-copy="1.6216" title="Click to copy value">
+          <div class="prop-name">Isochoric Heat Cap. (c_v)</div>
+          <div class="prop-val mono">1.6216</div>
+          <div class="prop-unit">kJ/(kg·K)</div>
+        </div>
+      
+        <div class="prop-card" data-copy="1.3220" title="Click to copy value">
+          <div class="prop-name">Specific Heat Ratio (k)</div>
+          <div class="prop-val mono">1.3220</div>
+          <div class="prop-unit">c_p / c_v (isentropic exp.)</div>
+        </div>
+      
+        <div class="prop-card" data-copy="588.09" title="Click to copy value">
+          <div class="prop-name">Speed of Sound (w)</div>
+          <div class="prop-val mono">588.09</div>
+          <div class="prop-unit">m/s (acoustic velocity)</div>
+        </div>
+      
+        <div class="prop-card" data-copy="0.001834" title="Click to copy value">
+          <div class="prop-name">Vol. Expansivity (α_v)</div>
+          <div class="prop-val mono">0.001834</div>
+          <div class="prop-unit">1/K  [(1/v)(∂v/∂T)_P]</div>
+        </div>
+      
+        <div class="prop-card" data-copy="0.001024" title="Click to copy value">
+          <div class="prop-name">Isothermal Comp. (κ_T)</div>
+          <div class="prop-val mono">0.001024</div>
+          <div class="prop-unit">1/kPa  [-(1/v)(∂v/∂P)_T]</div>
+        </div>
+      
+        <div class="prop-card" data-copy="2.106E-5" title="Click to copy value">
+          <div class="prop-name">Dynamic Viscosity (μ)</div>
+          <div class="prop-val mono">2.106E-5</div>
+          <div class="prop-unit">Pa·s (21.06 μPa·s)</div>
+        </div>
+      
+        <div class="prop-card" data-copy="5.639E-6" title="Click to copy value">
+          <div class="prop-name">Kinematic Viscosity (ν)</div>
+          <div class="prop-val mono">5.639E-6</div>
+          <div class="prop-unit">m²/s  (μ / ρ)</div>
+        </div>
+      
+        <div class="prop-card" data-copy="0.0471" title="Click to copy value">
+          <div class="prop-name">Thermal Cond. (λ)</div>
+          <div class="prop-val mono">0.0471</div>
+          <div class="prop-unit">W/(m·K) (47.1 mW/m·K)</div>
+        </div>
+      
+        <div class="prop-card" data-copy="0.9583" title="Click to copy value">
+          <div class="prop-name">Prandtl Number (Pr)</div>
+          <div class="prop-val mono">0.9583</div>
+          <div class="prop-unit">c_p·μ / λ (dimensionless)</div>
+        </div>
+      
+        <div class="prop-card" data-copy="5.884E-6" title="Click to copy value">
+          <div class="prop-name">Thermal Diffusivity (α)</div>
+          <div class="prop-val mono">5.884E-6</div>
+          <div class="prop-unit">m²/s  [λ / (ρ·c_p)]</div>
+        </div>
+      
+        <div class="prop-card" data-copy="0.9783" title="Click to copy value">
+          <div class="prop-name">Compressibility Factor (Z)</div>
+          <div class="prop-val mono">0.9783</div>
+          <div class="prop-unit">Pv / RT (dimensionless)</div>
+        </div>
+      
+        <div class="prop-card" data-copy="-1442.33" title="Click to copy value">
+          <div class="prop-name">Helmholtz Energy (a)</div>
+          <div class="prop-val mono">-1442.33</div>
+          <div class="prop-unit">kJ/kg  (u − T·s)</div>
+        </div>
+      
+        <div class="prop-card" data-copy="-1174.53" title="Click to copy value">
+          <div class="prop-name">Gibbs Function (g)</div>
+          <div class="prop-val mono">-1174.53</div>
+          <div class="prop-unit">kJ/kg  (h − T·s)</div>
+        </div>
+      </div>
             </div>
 
             <!-- Saturation Reference Strip -->
-            <div class="sat-strip" id="sat-strip"></div>
+            <div class="sat-strip" id="sat-strip" style="display: flex;">
+        <div class="sat-item">Sat. Envelope @ P = <strong>10.0000 bar</strong> / T = <strong>179.91 °C</strong>:</div>
+        <div class="sat-item">v_f = <strong>0.001127</strong>, v_g = <strong>0.1944</strong> m³/kg</div>
+        <div class="sat-item">h_f = <strong>762.81</strong>, h_fg = <strong>2015.29</strong>, h_g = <strong>2778.10</strong> kJ/kg</div>
+        <div class="sat-item">s_f = <strong>2.1387</strong>, s_g = <strong>6.5865</strong> kJ/(kg·K)</div>
+      </div>
 
             <!-- Interpolation Audit Note -->
-            <div class="audit-box" id="audit-body"></div>
+            <div class="audit-box" id="audit-body"><strong>Method:</strong> 2D interpolation (log-P × linear-T) in superheated vapor table at P = 10.000 bar, T = 320.00 °C.</div>
           </div>
 
           <!-- Interactive Property Diagram Card -->
@@ -1094,15 +1218,55 @@
             <div class="card-header">
               <span class="card-title">3. Live Property Diagram &amp; Saturation Dome</span>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="pill-btn active" id="btn-diag-zoom" title="Toggle between local state auto-scale and full saturation dome">Zoom: State</button>
-                <button class="pill-btn active diag-mode-btn" data-diag="Ts">T–s Diagram</button>
-                <button class="pill-btn diag-mode-btn" data-diag="PvTex" title="Textbook-proportioned P–v diagram with skewed axes labeled in actual bar and m³/kg units + isotherms">P–v (Textbook)</button>
+                <button class="pill-btn" id="btn-diag-zoom" title="Toggle between local state auto-scale and full saturation dome">Full Dome</button>
+                <button class="pill-btn diag-mode-btn" data-diag="Ts">T–s Diagram</button>
+                <button class="pill-btn diag-mode-btn active" data-diag="PvTex" title="Textbook-proportioned P–v diagram with skewed axes labeled in actual bar and m³/kg units + isotherms">P–v (Textbook)</button>
                 <button class="pill-btn diag-mode-btn" data-diag="PvLin">P–v (Linear)</button>
                 <button class="pill-btn diag-mode-btn" data-diag="Pv">log P–log v</button>
                 <button class="pill-btn diag-mode-btn" data-diag="hs">h–s (Mollier)</button>
               </div>
             </div>
-            <div class="diagram-box" id="diagram-container"></div>
+            <div class="diagram-box" id="diagram-container">
+      <svg viewBox="0 0 680 305" width="100%" height="auto" style="display:block;">
+        <defs>
+          <clipPath id="thermo-plot-clip">
+            <rect x="68" y="22" width="588" height="243"></rect>
+          </clipPath>
+        </defs>
+        <line x1="68" y1="22" x2="68" y2="265" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="68" y="291" text-anchor="middle" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">5.1e-4</text><line x1="68" y1="22" x2="656" y2="22" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="62" y="25" text-anchor="end" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">364</text><line x1="215" y1="22" x2="215" y2="265" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="215" y="291" text-anchor="middle" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">0.0021</text><line x1="68" y1="82.75" x2="656" y2="82.75" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="62" y="85.75" text-anchor="end" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">148</text><line x1="362" y1="22" x2="362" y2="265" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="362" y="291" text-anchor="middle" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">0.10</text><line x1="68" y1="143.5" x2="656" y2="143.5" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="62" y="146.5" text-anchor="end" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">41.7</text><line x1="509" y1="22" x2="509" y2="265" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="509" y="291" text-anchor="middle" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">15.5</text><line x1="68" y1="204.25" x2="656" y2="204.25" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="62" y="207.25" text-anchor="end" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">4.78</text><line x1="656" y1="22" x2="656" y2="265" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="656" y="291" text-anchor="middle" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">2355</text><line x1="68" y1="265" x2="656" y2="265" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="62" y="268" text-anchor="end" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">0</text>
+        <g clip-path="url(#thermo-plot-clip)">
+          <path d="M 139.3 257.8 L 139.3 256.9 L 139.3 256.0 L 139.4 255.0 L 139.5 253.9 L 139.6 252.8 L 139.7 251.6 L 140.1 249.0 L 140.3 247.4 L 140.5 246.1 L 141.1 243.0 L 141.6 240.0 L 142.0 237.5 L 142.3 236.0 L 142.4 235.5 L 143.0 232.1 L 143.7 228.2 L 143.7 228.0 L 144.7 223.1 L 145.4 219.0 L 146.7 212.7 L 147.7 207.6 L 148.6 203.4 L 149.4 199.7 L 150.1 196.4 L 150.7 193.4 L 151.9 188.1 L 154.3 177.4 L 156.4 169.0 L 159.9 155.7 L 163.0 145.1 L 165.8 136.2 L 168.4 128.5 L 171.0 121.6 L 173.5 115.4 L 178.6 104.3 L 183.8 94.6 L 189.5 86.0 L 195.8 78.2 L 203.5 71.0 L 214.2 64.4 L 260.3 58.0 L 260.3 58.0 L 278.3 64.4 L 285.6 71.0 L 291.9 78.2 L 298.1 86.0 L 304.4 94.6 L 311.3 104.3 L 319.1 115.4 L 323.5 121.6 L 328.5 128.5 L 334.2 136.2 L 341.0 145.1 L 349.6 155.7 L 361.3 169.0 L 369.5 177.4 L 380.9 188.1 L 387.1 193.4 L 390.8 196.4 L 395.1 199.7 L 400.1 203.4 L 406.2 207.6 L 414.1 212.7 L 425.3 219.0 L 433.1 223.1 L 443.9 228.0 L 444.2 228.2 L 453.9 232.1 L 463.2 235.5 L 464.7 236.0 L 469.3 237.5 L 477.2 240.0 L 488.4 243.0 L 501.6 246.1 L 507.4 247.4 L 515.8 249.0 L 531.0 251.6 L 539.1 252.8 L 547.5 253.9 L 556.3 255.0 L 565.4 256.0 L 574.9 256.9 L 584.7 257.8" fill="var(--accent)" fill-opacity="0.09" stroke="var(--accent)" stroke-width="2.2"></path>
+          <path d="M 247.3 31.8 L 274.3 54.9 L 295.6 75.7 L 312.6 94.4 L 325.2 111.3 L 336.3 126.5 L 346.9 140.2 L 357.1 152.5 L 367.1 163.7 L 377.0 173.7 L 386.7 182.7 L 396.4 190.8 L 406.0 198.2 L 415.6 204.8 L 425.2 210.7 L 434.8 216.1 L 444.3 220.9 L 453.9 225.3 L 463.4 229.2 L 473.0 232.8 L 482.5 236.0 L 492.1 238.8 L 501.9 241.4 L 511.8 243.8 L 521.7 245.9 L 531.6 247.7 L 541.5 249.5 L 551.1 251.0 L 560.6 252.4 L 570.2 253.6 L 579.7 254.8 L 589.2 255.8 L 598.7 256.7 L 608.3 257.5 L 617.8 258.2" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3" stroke-opacity="0.7"></path>
+          <circle cx="260.3" cy="58.0" r="4" fill="#0284c7" stroke="#fff" stroke-width="1.4"></circle>
+          <text x="260.3" y="50.0" text-anchor="middle" fill="var(--text-main)" font-size="10" font-weight="700">Critical Point (T_c)</text>
+        <path d="M 167.2 31.8 L 168.4 35.9 L 169.7 40.2 L 170.9 44.6 L 172.2 49.3 L 173.4 54.2 L 174.6 59.3 L 175.9 64.7 L 177.1 70.4 L 178.3 76.5 L 179.6 83.1 L 180.8 90.2 L 182.0 98.0 L 182.0 98.0 L 307.0 98.0 L 325.8 118.9 L 340.7 137.2 L 354.4 153.2 L 367.5 167.2 L 380.2 179.4 L 392.8 190.1 L 405.2 199.5 L 417.5 207.7 L 429.8 214.8 L 442.1 221.1 L 454.4 226.6 L 466.6 231.4 L 478.9 235.6 L 491.2 239.3 L 503.9 242.5 L 516.6 245.3 L 529.2 247.8 L 541.9 249.9 L 554.1 251.8 L 566.4 253.5 L 578.6 254.9 L 590.8 256.2 L 603.0 257.3 L 600.3 258.2" fill="none" stroke="#16a34a" stroke-width="2" stroke-opacity="0.9"></path>
+            <line x1="68" y1="188.1" x2="380.9" y2="188.1" stroke="#16a34a" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.65"></line>
+            <line x1="151.9" y1="188.1" x2="151.9" y2="265" stroke="#16a34a" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.65"></line>
+            <line x1="380.9" y1="188.1" x2="380.9" y2="265" stroke="#16a34a" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.65"></line>
+            <circle cx="151.9" cy="188.1" r="3.2" fill="#16a34a"></circle>
+            <circle cx="380.9" cy="188.1" r="3.2" fill="#16a34a"></circle>
+            <text x="266.4" y="182.1" text-anchor="middle" fill="#15803d" font-size="9.5" font-weight="700" font-family="var(--font-mono)">T = 320.0°C</text>
+            <text x="147.9" y="260.0" text-anchor="end" fill="#15803d" font-size="9.5" font-weight="700" font-family="var(--font-mono)">v_f</text>
+            <text x="384.9" y="260.0" text-anchor="start" fill="#15803d" font-size="9.5" font-weight="700" font-family="var(--font-mono)">v_g</text>
+          
+          <text x="80" y="58" fill="var(--text-soft)" font-size="10" font-weight="700">Subcooled Liquid</text>
+          <text x="644" y="58" text-anchor="end" fill="var(--text-soft)" font-size="10" font-weight="700">Superheated Vapor</text>
+          <text x="288.9" y="237.1" text-anchor="middle" fill="var(--accent-text)" font-size="10" font-weight="700">Two-Phase Dome (0 &lt; x &lt; 1)</text>
+        
+          
+          
+        <line x1="390.25476510229214" y1="22" x2="390.25476510229214" y2="265" stroke="var(--accent)" stroke-opacity="0.35" stroke-dasharray="2,2"></line>
+        <line x1="68" y1="188.0723526252345" x2="656" y2="188.0723526252345" stroke="var(--accent)" stroke-opacity="0.35" stroke-dasharray="2,2"></line>
+        <circle cx="390.3" cy="188.1" r="9" fill="var(--accent)" fill-opacity="0.22"></circle>
+        <circle cx="390.3" cy="188.1" r="5" fill="var(--accent)" stroke="#fff" stroke-width="1.8"></circle>
+      
+          <text x="650" y="35" text-anchor="end" fill="var(--text-soft)" font-size="9.5" font-style="italic">Skewed textbook scale (actual bar &amp; m³/kg values)</text>
+        </g>
+        <rect x="68" y="22" width="588" height="243" fill="none" stroke="var(--border-strong)"></rect>
+        <text x="362" y="303" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">Specific Volume v [m³/kg]</text>
+        <text x="14" y="143.5" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600" transform="rotate(-90 14 143.5)">Pressure P [bar]</text>
+      </svg>
+    </div>
           </div>
 
           <!-- Pinned Process / Cycle States Table -->
@@ -1154,8 +1318,8 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <span class="card-title" id="active-table-title">Table A-1: Atomic/Molecular Weights &amp; Critical Properties</span>
-            <div style="font-size:12px; color:var(--text-soft);" id="active-table-desc">Click any numeric row to send state directly into the State Fixer (where applicable).</div>
+            <span class="card-title" id="active-table-title">Table A-1: Atomic or Molecular Weights and Critical Properties of Selected Elements and Compounds</span>
+            <div style="font-size:12px; color:var(--text-soft);" id="active-table-desc">Reference Data Table (SI Units): Click any row to copy row values to clipboard.</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <input type="text" id="table-search" class="form-input" style="width:220px; font-family:var(--font-sans); font-size:13px; padding:7px 10px;" placeholder="Filter rows or values...">
@@ -1163,12 +1327,12 @@
         </div>
 
         <span class="section-label">Select SI Reference Table (Tables A-1 – A-27)</span>
-        <div class="table-pills" id="table-selector-pills"></div>
+        <div class="table-pills" id="table-selector-pills"><button class="pill-btn active" data-tid="A-1" title="Table A-1: Atomic or Molecular Weights and Critical Properties of Selected Elements and Compounds">A-1</button><button class="pill-btn " data-tid="A-2" title="Table A-2: Properties of Saturated Water (Liquid–Vapor): Temperature Table">A-2</button><button class="pill-btn " data-tid="A-3" title="Table A-3: Properties of Saturated Water (Liquid–Vapor): Pressure Table">A-3</button><button class="pill-btn " data-tid="A-4" title="Table A-4: Properties of Superheated Water Vapor">A-4</button><button class="pill-btn " data-tid="A-5" title="Table A-5: Properties of Compressed Liquid Water">A-5</button><button class="pill-btn " data-tid="A-6" title="Table A-6: Properties of Saturated Water (Solid–Vapor): Temperature Table">A-6</button><button class="pill-btn " data-tid="A-7" title="Table A-7: Properties of Saturated Refrigerant 22 (Liquid–Vapor): Temperature Table">A-7</button><button class="pill-btn " data-tid="A-8" title="Table A-8: Properties of Saturated Refrigerant 22 (Liquid–Vapor): Pressure Table">A-8</button><button class="pill-btn " data-tid="A-9" title="Table A-9: Properties of Superheated Refrigerant 22 Vapor">A-9</button><button class="pill-btn " data-tid="A-10" title="Table A-10: Properties of Saturated Refrigerant 134a (Liquid–Vapor): Temperature Table">A-10</button><button class="pill-btn " data-tid="A-11" title="Table A-11: Properties of Saturated Refrigerant 134a (Liquid–Vapor): Pressure Table">A-11</button><button class="pill-btn " data-tid="A-12" title="Table A-12: Properties of Superheated Refrigerant 134a Vapor">A-12</button><button class="pill-btn " data-tid="A-13" title="Table A-13: Properties of Saturated Ammonia (Liquid–Vapor): Temperature Table">A-13</button><button class="pill-btn " data-tid="A-14" title="Table A-14: Properties of Saturated Ammonia (Liquid–Vapor): Pressure Table">A-14</button><button class="pill-btn " data-tid="A-15" title="Table A-15: Properties of Superheated Ammonia Vapor">A-15</button><button class="pill-btn " data-tid="A-16" title="Table A-16: Properties of Saturated Propane (Liquid–Vapor): Temperature Table">A-16</button><button class="pill-btn " data-tid="A-17" title="Table A-17: Properties of Saturated Propane (Liquid–Vapor): Pressure Table">A-17</button><button class="pill-btn " data-tid="A-18" title="Table A-18: Properties of Superheated Propane Vapor">A-18</button><button class="pill-btn " data-tid="A-19" title="Table A-19: Properties of Selected Solids and Liquids: c_p, ρ, and κ">A-19</button><button class="pill-btn " data-tid="A-20" title="Table A-20: Ideal Gas Specific Heats of Some Common Gases (kJ/kg·K)">A-20</button><button class="pill-btn " data-tid="A-21" title="Table A-21: Variation of c̄_p / R̄ with Temperature for Selected Ideal Gases (300–1000 K)">A-21</button><button class="pill-btn " data-tid="A-22" title="Table A-22: Ideal Gas Properties of Air (Mass Basis)">A-22</button><button class="pill-btn " data-tid="A-23" title="Table A-23: Ideal Gas Properties of Selected Gases (Molar Basis: kJ/kmol &amp; kJ/kmol·K)">A-23</button><button class="pill-btn " data-tid="A-24" title="Table A-24: Constants for the van der Waals, Redlich–Kwong, and Benedict–Webb–Rubin Equations of State">A-24</button><button class="pill-btn " data-tid="A-25" title="Table A-25: Thermochemical Properties of Selected Substances at 298 K and 1 atm">A-25</button><button class="pill-btn " data-tid="A-26" title="Table A-26: Standard Molar Chemical Exergy, ē^ch (kJ/kmol), of Selected Substances at 298.15 K and p₀">A-26</button><button class="pill-btn " data-tid="A-27" title="Table A-27: Logarithms to the Base 10 of the Equilibrium Constant K">A-27</button></div>
 
         <div class="table-wrap" style="margin-top:10px;">
           <table class="thermo-table" id="catalog-table">
-            <thead id="catalog-thead"></thead>
-            <tbody id="catalog-tbody"></tbody>
+            <thead id="catalog-thead"><tr><th>Substance</th><th>Formula</th><th>M (kg/kmol)</th><th>T_c (K)</th><th>p_c (bar)</th><th>Z_c = p_c v_c / R T_c</th></tr></thead>
+            <tbody id="catalog-tbody"><tr data-ridx="0"><td>Acetylene</td><td>C₂H₂</td><td>26.04</td><td>309</td><td>62.8</td><td>0.274</td></tr><tr data-ridx="1"><td>Air (equivalent)</td><td>—</td><td>28.97</td><td>133</td><td>37.7</td><td>0.284</td></tr><tr data-ridx="2"><td>Ammonia</td><td>NH₃</td><td>17.03</td><td>406</td><td>112.8</td><td>0.242</td></tr><tr data-ridx="3"><td>Argon</td><td>Ar</td><td>39.94</td><td>151</td><td>48.6</td><td>0.290</td></tr><tr data-ridx="4"><td>Benzene</td><td>C₆H₆</td><td>78.11</td><td>563</td><td>49.3</td><td>0.274</td></tr><tr data-ridx="5"><td>Butane</td><td>C₄H₁₀</td><td>58.12</td><td>425</td><td>38.0</td><td>0.274</td></tr><tr data-ridx="6"><td>Carbon</td><td>C</td><td>12.01</td><td>—</td><td>—</td><td>—</td></tr><tr data-ridx="7"><td>Carbon dioxide</td><td>CO₂</td><td>44.01</td><td>304</td><td>73.9</td><td>0.276</td></tr><tr data-ridx="8"><td>Carbon monoxide</td><td>CO</td><td>28.01</td><td>133</td><td>35.0</td><td>0.294</td></tr><tr data-ridx="9"><td>Copper</td><td>Cu</td><td>63.54</td><td>—</td><td>—</td><td>—</td></tr><tr data-ridx="10"><td>Ethane</td><td>C₂H₆</td><td>30.07</td><td>305</td><td>48.8</td><td>0.285</td></tr><tr data-ridx="11"><td>Ethyl alcohol</td><td>C₂H₅OH</td><td>46.07</td><td>516</td><td>63.8</td><td>0.249</td></tr><tr data-ridx="12"><td>Ethylene</td><td>C₂H₄</td><td>28.05</td><td>283</td><td>51.2</td><td>0.270</td></tr><tr data-ridx="13"><td>Helium</td><td>He</td><td>4.003</td><td>5.2</td><td>2.3</td><td>0.300</td></tr><tr data-ridx="14"><td>Hydrogen</td><td>H₂</td><td>2.016</td><td>33.2</td><td>13.0</td><td>0.304</td></tr><tr data-ridx="15"><td>Methane</td><td>CH₄</td><td>16.04</td><td>191</td><td>46.4</td><td>0.290</td></tr><tr data-ridx="16"><td>Methyl alcohol</td><td>CH₃OH</td><td>32.04</td><td>513</td><td>79.5</td><td>0.220</td></tr><tr data-ridx="17"><td>Nitrogen</td><td>N₂</td><td>28.01</td><td>126</td><td>33.9</td><td>0.291</td></tr><tr data-ridx="18"><td>Octane</td><td>C₈H₁₈</td><td>114.22</td><td>569</td><td>24.9</td><td>0.258</td></tr><tr data-ridx="19"><td>Oxygen</td><td>O₂</td><td>32.00</td><td>154</td><td>50.5</td><td>0.290</td></tr><tr data-ridx="20"><td>Propane</td><td>C₃H₈</td><td>44.09</td><td>370</td><td>42.7</td><td>0.276</td></tr><tr data-ridx="21"><td>Refrigerant 12</td><td>CCl₂F₂</td><td>120.92</td><td>385</td><td>41.2</td><td>0.278</td></tr><tr data-ridx="22"><td>Refrigerant 22</td><td>CHClF₂</td><td>86.48</td><td>369</td><td>49.8</td><td>0.267</td></tr><tr data-ridx="23"><td>Refrigerant 134a</td><td>CF₃CH₂F</td><td>102.03</td><td>374</td><td>40.7</td><td>0.260</td></tr><tr data-ridx="24"><td>Sulfur dioxide</td><td>SO₂</td><td>64.06</td><td>431</td><td>78.7</td><td>0.268</td></tr><tr data-ridx="25"><td>Water</td><td>H₂O</td><td>18.02</td><td>647.3</td><td>220.9</td><td>0.233</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -1193,7 +1357,7 @@
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:16px; align-items:start;">
             <div style="min-width:0;">
               <span class="section-label">Gas / Fluid (Critical Constants from Table A-1)</span>
-              <select id="z-fluid-select" class="form-select" style="width:100%; max-width:100%; margin-bottom:10px;"></select>
+              <select id="z-fluid-select" class="form-select" style="width:100%; max-width:100%; margin-bottom:10px;"><option value="0">Air (equivalent) — T_c = 132.5 K, P_c = 37.7 bar</option><option value="1">Water (H₂O) — T_c = 647.1 K, P_c = 220.6 bar</option><option value="2">Nitrogen (N₂) — T_c = 126.2 K, P_c = 33.9 bar</option><option value="3">Oxygen (O₂) — T_c = 154.6 K, P_c = 50.4 bar</option><option value="4">Carbon Dioxide (CO₂) — T_c = 304.1 K, P_c = 73.8 bar</option><option value="5">Carbon Monoxide (CO) — T_c = 132.9 K, P_c = 35 bar</option><option value="6">Methane (CH₄) — T_c = 190.6 K, P_c = 46 bar</option><option value="7">Ethane (C₂H₆) — T_c = 305.3 K, P_c = 48.7 bar</option><option value="8">Propane (C₃H₈) — T_c = 369.8 K, P_c = 42.5 bar</option><option value="9">Butane (C₄H₁₀) — T_c = 425.1 K, P_c = 38 bar</option><option value="10">Ammonia (NH₃) — T_c = 405.4 K, P_c = 113.5 bar</option><option value="11">Refrigerant 134a — T_c = 374.2 K, P_c = 40.6 bar</option><option value="12">Refrigerant 22 — T_c = 369.3 K, P_c = 49.9 bar</option><option value="13">Hydrogen (H₂ — Newton corr.) — T_c = 41.2 K, P_c = 21.1 bar</option><option value="14">Helium (He — Newton corr.) — T_c = 13.2 K, P_c = 10.4 bar</option></select>
 
               <div class="grid-cols-3-fit" style="margin-bottom:12px;">
                 <div style="min-width:0;">
@@ -1228,12 +1392,63 @@
                 </div>
               </div>
 
-              <div class="prop-grid" id="z-results-grid"></div>
+              <div class="prop-grid" id="z-results-grid">
+      <div class="prop-card" data-copy="0.8391">
+        <div class="prop-name">Compressibility (Z)</div>
+        <div class="prop-val mono">0.8391</div>
+        <div class="prop-unit">Pv / RT</div>
+      </div>
+    
+      <div class="prop-card" data-copy="2.0000">
+        <div class="prop-name">Reduced Press. (P_R)</div>
+        <div class="prop-val mono">2.0000</div>
+        <div class="prop-unit">P / P_c (75.40 bar)</div>
+      </div>
+    
+      <div class="prop-card" data-copy="1.5000">
+        <div class="prop-name">Reduced Temp. (T_R)</div>
+        <div class="prop-val mono">1.5000</div>
+        <div class="prop-unit">T / T_c (198.75 K)</div>
+      </div>
+    
+      <div class="prop-card" data-copy="0.6293">
+        <div class="prop-name">Pseudo-Red. Vol (v'_R)</div>
+        <div class="prop-val mono">0.6293</div>
+        <div class="prop-unit">v·P_c / (R·T_c)</div>
+      </div>
+    
+      <div class="prop-card" data-copy="0.0063479">
+        <div class="prop-name">Real Specific Vol. (v)</div>
+        <div class="prop-val mono">0.0063479</div>
+        <div class="prop-unit">m³/kg</div>
+      </div>
+    
+      <div class="prop-card" data-copy="0.0075652">
+        <div class="prop-name">Ideal Gas Vol. (v_ig)</div>
+        <div class="prop-val mono">0.0075652</div>
+        <div class="prop-unit">m³/kg (err 16.1%)</div>
+      </div>
+    </div>
             </div>
 
             <div style="min-width:0;">
               <span class="section-label">Live Generalized Compressibility Chart (Z vs. Reduced Pressure P_R)</span>
-              <div class="diagram-box" id="z-chart-container"></div>
+              <div class="diagram-box" id="z-chart-container">
+      <svg viewBox="0 0 640 290" width="100%" height="auto" style="display:block;">
+        <line x1="54" y1="18" x2="54" y2="254" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="54" y="278" text-anchor="middle" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">0.0</text><line x1="54" y1="18" x2="616" y2="18" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="48" y="21" text-anchor="end" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">1.20</text><line x1="166.4" y1="18" x2="166.4" y2="254" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="166.4" y="278" text-anchor="middle" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">1.4</text><line x1="54" y1="65.2" x2="616" y2="65.2" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="48" y="68.2" text-anchor="end" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">1.00</text><line x1="278.8" y1="18" x2="278.8" y2="254" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="278.8" y="278" text-anchor="middle" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">2.8</text><line x1="54" y1="112.4" x2="616" y2="112.4" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="48" y="115.4" text-anchor="end" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">0.80</text><line x1="391.2" y1="18" x2="391.2" y2="254" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="391.2" y="278" text-anchor="middle" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">4.2</text><line x1="54" y1="159.6" x2="616" y2="159.6" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="48" y="162.6" text-anchor="end" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">0.60</text><line x1="503.6" y1="18" x2="503.6" y2="254" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="503.6" y="278" text-anchor="middle" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">5.6</text><line x1="54" y1="206.8" x2="616" y2="206.8" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="48" y="209.8" text-anchor="end" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">0.40</text><line x1="616" y1="18" x2="616" y2="254" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="616" y="278" text-anchor="middle" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">7.0</text><line x1="54" y1="254" x2="616" y2="254" stroke="var(--border)" stroke-dasharray="3,3"></line><text x="48" y="257" text-anchor="end" fill="var(--text-soft)" font-size="10" font-family="var(--font-mono)">0.20</text><line x1="54" y1="65.19999999999999" x2="616" y2="65.19999999999999" stroke="var(--text-soft)" stroke-width="1.2" stroke-dasharray="4,4"></line>
+        <path d="M 58.0 69.2 L 67.3 78.9 L 76.6 89.2 L 85.9 100.4 L 95.2 112.6 L 104.5 126.5 L 113.8 142.7 L 123.1 163.4 L 132.4 199.6 L 141.7 250.6 L 151.0 248.7 L 160.3 245.8 L 169.6 242.5 L 178.9 239.1 L 188.2 235.7 L 197.5 232.1 L 206.8 228.6 L 216.1 225.1 L 225.4 221.5 L 234.7 218.0 L 244.0 214.5 L 253.3 211.0 L 262.6 207.5 L 271.9 204.0 L 281.2 200.5 L 290.5 197.0 L 299.8 193.6 L 309.1 190.1 L 318.4 186.7 L 327.7 183.2 L 337.0 179.8 L 346.3 176.4 L 355.6 173.0 L 364.9 169.7 L 374.2 166.3 L 383.5 162.9 L 392.8 159.6 L 402.1 156.2 L 411.4 152.9 L 420.7 149.6 L 430.0 146.3 L 439.3 143.0 L 448.6 139.7 L 457.9 136.4 L 467.2 133.1 L 476.5 129.9 L 485.8 126.6 L 495.1 123.4 L 504.4 120.1 L 513.7 116.9 L 523.0 113.7 L 532.3 110.5 L 541.6 107.3 L 550.9 104.0 L 560.2 100.9 L 569.5 97.7 L 578.8 94.5 L 588.1 91.3 L 597.4 88.1 L 606.7 85.0 L 616.0 81.8 " fill="none" stroke="#ef4444" stroke-width="1.8" stroke-opacity="0.88"></path><text x="170.4" y="253.3" text-anchor="middle" fill="#ef4444" font-size="9.5" font-weight="700" font-family="var(--font-mono)">T_R=1.0</text><path d="M 58.0 68.2 L 67.3 75.2 L 76.6 82.6 L 85.9 90.3 L 95.2 98.3 L 104.5 106.9 L 113.8 116.0 L 123.1 125.7 L 132.4 136.2 L 141.7 147.7 L 151.0 160.2 L 160.3 173.4 L 169.6 186.1 L 178.9 196.2 L 188.2 202.5 L 197.5 205.9 L 206.8 207.3 L 216.1 207.2 L 225.4 206.3 L 234.7 204.8 L 244.0 202.9 L 253.3 200.6 L 262.6 198.2 L 271.9 195.7 L 281.2 193.0 L 290.5 190.3 L 299.8 187.4 L 309.1 184.6 L 318.4 181.7 L 327.7 178.8 L 337.0 175.9 L 346.3 172.9 L 355.6 170.0 L 364.9 167.0 L 374.2 164.0 L 383.5 161.0 L 392.8 158.1 L 402.1 155.1 L 411.4 152.1 L 420.7 149.1 L 430.0 146.2 L 439.3 143.2 L 448.6 140.2 L 457.9 137.2 L 467.2 134.3 L 476.5 131.3 L 485.8 128.3 L 495.1 125.4 L 504.4 122.4 L 513.7 119.5 L 523.0 116.6 L 532.3 113.6 L 541.6 110.7 L 550.9 107.8 L 560.2 104.8 L 569.5 101.9 L 578.8 99.0 L 588.1 96.1 L 597.4 93.2 L 606.7 90.3 L 616.0 87.4 " fill="none" stroke="#f97316" stroke-width="1.8" stroke-opacity="0.88"></path><text x="217.0" y="218.2" text-anchor="middle" fill="#f97316" font-size="9.5" font-weight="700" font-family="var(--font-mono)">T_R=1.1</text><path d="M 58.0 67.4 L 67.3 72.7 L 76.6 78.1 L 85.9 83.7 L 95.2 89.4 L 104.5 95.2 L 113.8 101.3 L 123.1 107.5 L 132.4 113.9 L 141.7 120.4 L 151.0 127.1 L 160.3 133.9 L 169.6 140.6 L 178.9 147.3 L 188.2 153.5 L 197.5 159.1 L 206.8 164.0 L 216.1 167.9 L 225.4 170.8 L 234.7 172.9 L 244.0 174.2 L 253.3 174.8 L 262.6 174.9 L 271.9 174.6 L 281.2 173.9 L 290.5 172.8 L 299.8 171.6 L 309.1 170.1 L 318.4 168.4 L 327.7 166.6 L 337.0 164.6 L 346.3 162.6 L 355.6 160.4 L 364.9 158.2 L 374.2 155.9 L 383.5 153.6 L 392.8 151.2 L 402.1 148.8 L 411.4 146.4 L 420.7 143.9 L 430.0 141.4 L 439.3 138.9 L 448.6 136.3 L 457.9 133.8 L 467.2 131.2 L 476.5 128.7 L 485.8 126.1 L 495.1 123.5 L 504.4 120.9 L 513.7 118.3 L 523.0 115.7 L 532.3 113.1 L 541.6 110.5 L 550.9 107.9 L 560.2 105.3 L 569.5 102.7 L 578.8 100.0 L 588.1 97.4 L 597.4 94.8 L 606.7 92.2 L 616.0 89.6 " fill="none" stroke="#eab308" stroke-width="1.8" stroke-opacity="0.88"></path><text x="263.5" y="185.9" text-anchor="middle" fill="#eab308" font-size="9.5" font-weight="700" font-family="var(--font-mono)">T_R=1.2</text><path d="M 58.0 66.9 L 67.3 70.9 L 76.6 75.0 L 85.9 79.1 L 95.2 83.3 L 104.5 87.6 L 113.8 91.8 L 123.1 96.1 L 132.4 100.5 L 141.7 104.9 L 151.0 109.2 L 160.3 113.6 L 169.6 117.9 L 178.9 122.1 L 188.2 126.2 L 197.5 130.1 L 206.8 133.7 L 216.1 137.0 L 225.4 140.0 L 234.7 142.6 L 244.0 144.8 L 253.3 146.5 L 262.6 147.9 L 271.9 148.8 L 281.2 149.4 L 290.5 149.7 L 299.8 149.7 L 309.1 149.5 L 318.4 149.0 L 327.7 148.3 L 337.0 147.4 L 346.3 146.4 L 355.6 145.2 L 364.9 143.9 L 374.2 142.5 L 383.5 141.0 L 392.8 139.4 L 402.1 137.7 L 411.4 135.9 L 420.7 134.1 L 430.0 132.2 L 439.3 130.3 L 448.6 128.3 L 457.9 126.3 L 467.2 124.2 L 476.5 122.2 L 485.8 120.1 L 495.1 117.9 L 504.4 115.8 L 513.7 113.6 L 523.0 111.4 L 532.3 109.2 L 541.6 106.9 L 550.9 104.7 L 560.2 102.4 L 569.5 100.2 L 578.8 97.9 L 588.1 95.6 L 597.4 93.3 L 606.7 91.0 L 616.0 88.7 " fill="none" stroke="#22c55e" stroke-width="1.8" stroke-opacity="0.88"></path><text x="310.1" y="160.4" text-anchor="middle" fill="#22c55e" font-size="9.5" font-weight="700" font-family="var(--font-mono)">T_R=1.3</text><path d="M 58.0 66.2 L 67.3 68.7 L 76.6 71.1 L 85.9 73.5 L 95.2 75.8 L 104.5 78.2 L 113.8 80.6 L 123.1 82.9 L 132.4 85.2 L 141.7 87.4 L 151.0 89.7 L 160.3 91.8 L 169.6 94.0 L 178.9 96.0 L 188.2 98.0 L 197.5 99.9 L 206.8 101.7 L 216.1 103.5 L 225.4 105.1 L 234.7 106.6 L 244.0 107.9 L 253.3 109.2 L 262.6 110.3 L 271.9 111.3 L 281.2 112.1 L 290.5 112.8 L 299.8 113.3 L 309.1 113.7 L 318.4 114.0 L 327.7 114.2 L 337.0 114.2 L 346.3 114.1 L 355.6 113.9 L 364.9 113.5 L 374.2 113.1 L 383.5 112.6 L 392.8 111.9 L 402.1 111.2 L 411.4 110.4 L 420.7 109.6 L 430.0 108.6 L 439.3 107.6 L 448.6 106.6 L 457.9 105.5 L 467.2 104.3 L 476.5 103.1 L 485.8 101.8 L 495.1 100.5 L 504.4 99.1 L 513.7 97.7 L 523.0 96.3 L 532.3 94.8 L 541.6 93.3 L 550.9 91.8 L 560.2 90.2 L 569.5 88.6 L 578.8 87.0 L 588.1 85.4 L 597.4 83.7 L 606.7 82.1 L 616.0 80.4 " fill="none" stroke="#06b6d4" stroke-width="1.8" stroke-opacity="0.88"></path><text x="356.7" y="124.8" text-anchor="middle" fill="#06b6d4" font-size="9.5" font-weight="700" font-family="var(--font-mono)">T_R=1.5</text><path d="M 58.0 65.5 L 67.3 66.2 L 76.6 66.9 L 85.9 67.5 L 95.2 68.1 L 104.5 68.7 L 113.8 69.2 L 123.1 69.8 L 132.4 70.3 L 141.7 70.8 L 151.0 71.2 L 160.3 71.6 L 169.6 72.0 L 178.9 72.4 L 188.2 72.7 L 197.5 73.0 L 206.8 73.3 L 216.1 73.5 L 225.4 73.7 L 234.7 73.8 L 244.0 74.0 L 253.3 74.1 L 262.6 74.1 L 271.9 74.2 L 281.2 74.2 L 290.5 74.1 L 299.8 74.1 L 309.1 74.0 L 318.4 73.8 L 327.7 73.7 L 337.0 73.5 L 346.3 73.2 L 355.6 73.0 L 364.9 72.7 L 374.2 72.3 L 383.5 72.0 L 392.8 71.6 L 402.1 71.2 L 411.4 70.7 L 420.7 70.3 L 430.0 69.8 L 439.3 69.2 L 448.6 68.7 L 457.9 68.1 L 467.2 67.5 L 476.5 66.9 L 485.8 66.2 L 495.1 65.5 L 504.4 64.8 L 513.7 64.1 L 523.0 63.4 L 532.3 62.6 L 541.6 61.8 L 550.9 61.0 L 560.2 60.2 L 569.5 59.4 L 578.8 58.5 L 588.1 57.6 L 597.4 56.7 L 606.7 55.8 L 616.0 54.9 " fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-opacity="0.88"></path><text x="403.2" y="82.1" text-anchor="middle" fill="#8b5cf6" font-size="9.5" font-weight="700" font-family="var(--font-mono)">T_R=2.0</text>
+        
+        <line x1="214.57142857142856" y1="18" x2="214.57142857142856" y2="254" stroke="var(--accent)" stroke-dasharray="2,2"></line>
+        <line x1="54" y1="103.17620048542796" x2="616" y2="103.17620048542796" stroke="var(--accent)" stroke-dasharray="2,2"></line>
+        <circle cx="214.6" cy="103.2" r="9" fill="var(--accent)" fill-opacity="0.22"></circle>
+        <circle cx="214.6" cy="103.2" r="5" fill="var(--accent)" stroke="#fff" stroke-width="1.8"></circle>
+        <text x="222.6" y="95.2" fill="var(--accent-text)" font-size="11" font-weight="700" font-family="var(--font-mono)">Z=0.839</text>
+      
+        <rect x="54" y="18" width="562" height="236" fill="none" stroke="var(--border-strong)"></rect>
+        <text x="335" y="288" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">Reduced Pressure P_R = P / P_c</text>
+        <text x="14" y="136" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600" transform="rotate(-90 14 136)">Compressibility Factor Z</text>
+      </svg>
+    </div>
             </div>
           </div>
         </div>
@@ -1270,8 +1485,8 @@
           </div>
           <div class="phase-banner phase-vapor" style="margin-bottom:0;">
             <div>
-              <div class="phase-title mono" id="interp-result">y = 2821.9000</div>
-              <div class="phase-sub mono" id="interp-frac">Interpolation factor f = 0.5000</div>
+              <div class="phase-title mono" id="interp-result">y = 2821.90000</div>
+              <div class="phase-sub mono" id="interp-frac">Interpolation factor f = 0.50000</div>
             </div>
             <button class="btn btn-sm" id="btn-copy-interp">Copy</button>
           </div>
@@ -1299,10 +1514,35 @@
             </div>
             <div style="min-width:0;">
               <label class="section-label">From Unit</label>
-              <select id="conv-from" class="form-select" style="width:100%; max-width:100%;"></select>
+              <select id="conv-from" class="form-select" style="width:100%; max-width:100%;"><option value="bar">bar</option><option value="kPa">kPa</option><option value="MPa">MPa</option><option value="atm">atm</option><option value="psi">psia</option></select>
             </div>
           </div>
-          <div class="prop-grid" id="conv-outputs"></div>
+          <div class="prop-grid" id="conv-outputs">
+        <div class="prop-card" data-copy="10">
+          <div class="prop-name">bar</div>
+          <div class="prop-val mono">10</div>
+        </div>
+      
+        <div class="prop-card" data-copy="1000">
+          <div class="prop-name">kPa</div>
+          <div class="prop-val mono">1000</div>
+        </div>
+      
+        <div class="prop-card" data-copy="1">
+          <div class="prop-name">MPa</div>
+          <div class="prop-val mono">1</div>
+        </div>
+      
+        <div class="prop-card" data-copy="9.86923">
+          <div class="prop-name">atm</div>
+          <div class="prop-val mono">9.86923</div>
+        </div>
+      
+        <div class="prop-card" data-copy="145.038">
+          <div class="prop-name">psia</div>
+          <div class="prop-val mono">145.038</div>
+        </div>
+      </div>
         </div>
 
       </div>
@@ -1316,19 +1556,19 @@
   <nav class="ios-tabbar" aria-label="Mobile Tab Navigation">
     <button class="ios-tab-item active" data-view="view-fixer">
       <span class="ios-tab-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14"></path></svg>
       </span>
       <span>State Fixer</span>
     </button>
     <button class="ios-tab-item" data-view="view-tables">
       <span class="ios-tab-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 9v12"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 9v12"></path></svg>
       </span>
       <span>All 27 Tables</span>
     </button>
     <button class="ios-tab-item" data-view="view-tools">
       <span class="ios-tab-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
       </span>
       <span>Z-Chart &amp; Tools</span>
     </button>
@@ -4320,5 +4560,1017 @@
     populateConverterUnits();
   });
   </script>
-</body>
-</html>
+
+<script id="thermotables-permanent-hotfix">(function applyThermoHotfix(options) {
+  'use strict';
+
+  const opts = Object.assign({ silent: false }, options || {});
+
+  try {
+    if (typeof FLUIDS === 'undefined' || typeof solveThermodynamicState === 'undefined') {
+      console.error('ThermoTables Pro globals not found. Make sure index.html is open in this tab.');
+      return;
+    }
+
+    // Store pristine originals on first run so re-running this script is idempotent
+    if (!window.__thermoOriginals) {
+      window.__thermoOriginals = {
+        solveThermodynamicState: window.solveThermodynamicState,
+        computeExtendedProperties: window.computeExtendedProperties,
+        iapwsWaterViscosity: window.iapwsWaterViscosity,
+        calcLeeKeslerZ: window.calcLeeKeslerZ
+      };
+    }
+
+    const origSolve = window.__thermoOriginals.solveThermodynamicState;
+    const origComputeExt = window.__thermoOriginals.computeExtendedProperties;
+    const patchLog = [];
+
+    // Critical metadata & acentric factors (NIST / Moran & Shapiro Table A-1)
+    const CRIT_META = {
+      H2O:     { Tc: 373.95, Pc: 220.64, R: 0.46152, omega: 0.344 },
+      R22:     { Tc: 96.15,  Pc: 49.90,  R: 0.09615, omega: 0.221 },
+      R134a:   { Tc: 101.06, Pc: 40.59,  R: 0.08149, omega: 0.327 },
+      NH3:     { Tc: 132.25, Pc: 113.33, R: 0.48820, omega: 0.256 },
+      Propane: { Tc: 96.74,  Pc: 42.51,  R: 0.18855, omega: 0.152 }
+    };
+
+    function getMeta(fKey) {
+      const fl = FLUIDS[fKey] || {};
+      const m = CRIT_META[fKey] || {};
+      const lastSat = fl.sat && fl.sat.length ? fl.sat[fl.sat.length - 1] : null;
+      return {
+        Tc: Number.isFinite(fl.Tc) ? fl.Tc : (m.Tc ?? (lastSat ? lastSat[0] : 373.95)),
+        Pc: Number.isFinite(fl.Pc) ? fl.Pc : (m.Pc ?? (lastSat ? lastSat[1] : 220.64)),
+        R:  Number.isFinite(fl.R)  ? fl.R  : (m.R  ?? 0.287),
+        omega: m.omega ?? 0.20
+      };
+    }
+
+    // ========================================================================
+    // PATCH 1: EXACT EMBEDDED TABLE TYPO & THERMODYNAMIC CONSISTENCY FIXES
+    // ========================================================================
+    if (FLUIDS.H2O && Array.isArray(FLUIDS.H2O.sat)) {
+      let fixedH2O = false;
+      FLUIDS.H2O.sat.forEach(row => {
+        if (Math.abs(row[1] - 20.0) < 0.05 && Math.abs(row[4] - 899.78) < 1.0) {
+          row[4] = 906.44;
+          fixedH2O = true;
+        }
+      });
+      if (fixedH2O) patchLog.push('Fixed FLUIDS.H2O.sat 20 bar uf: 899.78 -> 906.44 kJ/kg');
+    }
+
+    if (typeof TABLES_CATALOG !== 'undefined' && Array.isArray(TABLES_CATALOG)) {
+      ['A-2', 'A-3'].forEach(id => {
+        const tbl = TABLES_CATALOG.find(t => t.id === id);
+        if (!tbl) return;
+        tbl.rows.forEach(r => {
+          for (let i = 0; i < r.length; i++) {
+            if (String(r[i]).trim() === '899.78') r[i] = '906.44';
+          }
+        });
+      });
+
+      const tblA6 = TABLES_CATALOG.find(t => t.id === 'A-6');
+      if (tblA6) {
+        let a6Fixes = 0;
+        tblA6.rows.forEach(r => {
+          const T = parseFloat(r[0]);
+          const P_kPa = parseFloat(r[1]);
+          const vg = parseFloat(r[3]);
+          const ug = parseFloat(r[5]);
+          const hi = parseFloat(r[6]);
+          let hg = parseFloat(r[7]);
+          const si = parseFloat(r[8]);
+          const sg = parseFloat(r[9]);
+          const TK = T + 273.15;
+
+          const hgCalc = ug + P_kPa * vg;
+          if (Math.abs(hg - hgCalc) > 0.5) {
+            hg = Number(hgCalc.toFixed(2));
+            r[7] = hg.toFixed(2);
+            a6Fixes++;
+          }
+          const sgCalc = si + (hg - hi) / TK;
+          if (Math.abs((hg - hi) - TK * (sg - si)) > 1.0) {
+            r[9] = sgCalc.toFixed(3);
+            a6Fixes++;
+          }
+        });
+        if (a6Fixes > 0) patchLog.push(`Fixed ${a6Fixes} Table A-6 solid-vapor entries (-30C/-40C)`);
+      }
+    }
+
+    let gibbsFixes = 0;
+    for (const [, fl] of Object.entries(FLUIDS)) {
+      if (fl.type !== 'real' || !Array.isArray(fl.sat)) continue;
+      fl.sat.forEach(row => {
+        const TK = row[0] + 273.15;
+        const hfg = row[7] - row[6];
+        const sfg = row[9] - row[8];
+        if (Math.abs(hfg - TK * sfg) > 0.5) {
+          row[9] = Number((row[8] + hfg / TK).toFixed(4));
+          gibbsFixes++;
+        }
+      });
+    }
+    if (gibbsFixes > 0) patchLog.push(`Aligned ${gibbsFixes} saturation rows to exact Gibbs equilibrium (h_fg = T*s_fg)`);
+
+    if (FLUIDS.Air && Array.isArray(FLUIDS.Air.ig)) {
+      let airFixes = 0;
+      FLUIDS.Air.ig.forEach(row => {
+        const TK = row[0];
+        if (Math.abs((row[1] - row[2]) - FLUIDS.Air.R * TK) > 0.4) {
+          row[2] = Number((row[1] - FLUIDS.Air.R * TK).toFixed(2));
+          airFixes++;
+        }
+      });
+      if (airFixes > 0) patchLog.push(`Aligned ${airFixes} Air high-temperature rows to h - u = R*T`);
+    }
+
+    // ========================================================================
+    // PATCH 2: EXACT IAPWS-2008 WATER VISCOSITY (ALL 21 NONZERO H_ij TERMS)
+    // ========================================================================
+    window.iapwsWaterViscosity = function iapwsWaterViscosity(TK, rho) {
+      if (!Number.isFinite(TK) || !Number.isFinite(rho) || TK <= 0 || rho <= 0) return NaN;
+
+      const Tstar = 647.096;   // K
+      const rhostar = 322.0;   // kg/m^3
+      const mustar = 1.0e-6;   // Pa*s
+
+      const Tbar = TK / Tstar;
+      const rhobar = rho / rhostar;
+
+      const H0 = [1.67752, 2.20462, 0.6366564, -0.241605];
+      let sum0 = 0;
+      const invT = 1.0 / Tbar;
+      let invTp = 1.0;
+      for (let i = 0; i < 4; i++) {
+        sum0 += H0[i] * invTp;
+        invTp *= invT;
+      }
+      const mu0 = (100.0 * Math.sqrt(Tbar)) / sum0;
+
+      const HIJ_TERMS = [
+        [0, 0,  0.520094],    [1, 0,  0.0850895], [2, 0, -1.08374],    [3, 0, -0.289555],
+        [0, 1,  0.222531],    [1, 1,  0.999115],  [2, 1,  1.88797],    [3, 1,  1.26613],    [5, 1,  0.120573],
+        [0, 2, -0.281378],    [1, 2, -0.906851],  [2, 2, -0.772479],   [3, 2, -0.489837],   [4, 2, -0.257040],
+        [0, 3,  0.161913],    [1, 3,  0.257399],
+        [0, 4, -0.0325372],   [3, 4,  0.0698452],
+        [4, 5,  0.00872102],
+        [3, 6, -0.00435673],  [5, 6, -0.000593264]
+      ];
+
+      const dT = invT - 1.0;
+      const dr = rhobar - 1.0;
+
+      const pT = [1.0];
+      for (let i = 1; i <= 5; i++) pT[i] = pT[i - 1] * dT;
+      const pR = [1.0];
+      for (let j = 1; j <= 6; j++) pR[j] = pR[j - 1] * dr;
+
+      let sum1 = 0;
+      for (let k = 0; k < HIJ_TERMS.length; k++) {
+        const [i, j, val] = HIJ_TERMS[k];
+        sum1 += val * pT[i] * pR[j];
+      }
+
+      const mu1 = Math.exp(rhobar * sum1);
+      return mu0 * mu1 * mustar;
+    };
+    patchLog.push('Patched iapwsWaterViscosity with exact 21-term IAPWS-2008 formulation');
+
+    // ========================================================================
+    // PATCH 3: TRUE 12-CONSTANT BWR LEE-KESLER (1975) COMPRESSIBILITY EOS
+    // ========================================================================
+    const LK_SIMPLE = {
+      b1: 0.1181193, b2: 0.265728, b3: 0.154790, b4: 0.030323,
+      c1: 0.0236744, c2: 0.0186984, c3: 0.0, c4: 0.042724,
+      d1: 0.155488e-4, d2: 0.623689e-4, beta: 0.65392, gamma: 0.060167
+    };
+    const LK_REF = {
+      b1: 0.2026579, b2: 0.331511, b3: 0.027655, b4: 0.203488,
+      c1: 0.0313385, c2: 0.0503618, c3: 0.016901, c4: 0.041577,
+      d1: 0.48736e-4, d2: 0.0740336e-4, beta: 1.226, gamma: 0.03754
+    };
+
+    function solveLeeKeslerSingle(Pr, Tr, c, omegaRef) {
+      const invTr = 1.0 / Tr;
+      const invTr2 = invTr * invTr;
+      const invTr3 = invTr2 * invTr;
+
+      const B = c.b1 - c.b2 * invTr - c.b3 * invTr2 - c.b4 * invTr3;
+      const C = c.c1 - c.c2 * invTr + c.c3 * invTr3;
+      const D = c.d1 + c.d2 * invTr;
+
+      function evalPr(y) {
+        const y2 = y * y;
+        const y5 = y2 * y2 * y;
+        const expTerm = Math.exp(-c.gamma * y2);
+        const Z = 1.0 + B * y + C * y2 + D * y5 + (c.c4 * invTr3) * y2 * (c.beta + c.gamma * y2) * expTerm;
+        return y * Tr * Z;
+      }
+
+      const ys = [];
+      for (let i = 0; i <= 60; i++) ys.push(1e-7 * Math.pow(1e6, i / 60));
+      for (let i = 1; i <= 180; i++) ys.push(0.1 + (9.9 * i) / 180);
+
+      const roots = [];
+      let prevY = ys[0];
+      let prevF = evalPr(prevY) - Pr;
+
+      for (let i = 1; i < ys.length; i++) {
+        const curY = ys[i];
+        const curF = evalPr(curY) - Pr;
+        if (prevF * curF <= 0) {
+          let lo = prevY, hi = curY, fLo = prevF;
+          for (let it = 0; it < 60; it++) {
+            const mid = 0.5 * (lo + hi);
+            const fMid = evalPr(mid) - Pr;
+            if (Math.abs(fMid) < 1e-12 || (hi - lo) < 1e-12 * Math.max(1, mid)) {
+              lo = hi = mid;
+              break;
+            }
+            if (fLo * fMid <= 0) {
+              hi = mid;
+            } else {
+              lo = mid;
+              fLo = fMid;
+            }
+          }
+          roots.push(0.5 * (lo + hi));
+        }
+        prevY = curY;
+        prevF = curF;
+      }
+
+      if (roots.length === 0) return NaN;
+      let chosenY = roots[0];
+      if (roots.length > 1 && Tr < 1.0) {
+        const f0 = 5.92714 - 6.09648 / Tr - 1.28862 * Math.log(Tr) + 0.169347 * Math.pow(Tr, 6);
+        const f1 = 15.2518 - 15.6875 / Tr - 13.4721 * Math.log(Tr) + 0.43577 * Math.pow(Tr, 6);
+        const Pvr = Math.exp(f0 + omegaRef * f1);
+        chosenY = Pr > Pvr ? roots[roots.length - 1] : roots[0];
+      }
+      return Pr / (chosenY * Tr);
+    }
+
+    window.calcLeeKeslerZ = function calcLeeKeslerZ(Pr, Tr, omega = 0.0) {
+      if (!Number.isFinite(Pr) || !Number.isFinite(Tr) || Pr <= 0 || Tr <= 0) return 1.0;
+      const Z0 = solveLeeKeslerSingle(Pr, Tr, LK_SIMPLE, 0.0);
+      if (Math.abs(omega) < 1e-9) return Z0;
+      const Zr = solveLeeKeslerSingle(Pr, Tr, LK_REF, 0.3978);
+      return Z0 + (omega / 0.3978) * (Zr - Z0);
+    };
+    patchLog.push('Patched calcLeeKeslerZ with true 12-constant BWR Lee-Kesler (1975) EOS');
+
+    // ========================================================================
+    // PATCH 4: ENHANCED THERMODYNAMIC EVALUATORS & SOLVER WRAPPER
+    // ========================================================================
+    function toBase(prop, val, unit) {
+      if (typeof UNIT_CONFIG !== 'undefined' && UNIT_CONFIG[prop]) {
+        if (typeof UNIT_CONFIG[prop].toBase === 'function') {
+          return UNIT_CONFIG[prop].toBase(val, unit);
+        }
+        if (UNIT_CONFIG[prop].units && UNIT_CONFIG[prop].units[unit]) {
+          return UNIT_CONFIG[prop].units[unit].toBase(val);
+        }
+        if (UNIT_CONFIG[prop].base === unit) return val;
+      }
+      const u = String(unit || '').trim();
+      if (prop === 'P') {
+        if (u === 'bar') return val;
+        if (u === 'kPa') return val / 100;
+        if (u === 'MPa') return val * 10;
+        if (u === 'Pa')  return val / 1e5;
+        if (u === 'atm') return val * 1.01325;
+        if (u === 'psi' || u === 'psia') return val * 0.06894757;
+      } else if (prop === 'T') {
+        if (u === 'C' || u === '°C') return val;
+        if (u === 'K') return val - 273.15;
+        if (u === 'F' || u === '°F') return (val - 32) * (5 / 9);
+      } else if (prop === 'h' || prop === 'u') {
+        if (u === 'kJ/kg') return val;
+        if (u === 'Btu/lbm') return val * 2.326;
+      } else if (prop === 's') {
+        if (u.includes('kJ')) return val;
+        if (u.includes('Btu')) return val * 4.1868;
+      } else if (prop === 'v') {
+        if (u === 'm³/kg') return val;
+        if (u === 'cm³/g') return val / 1000;
+        if (u === 'ft³/lbm') return val * 0.06242796;
+      }
+      return val;
+    }
+
+    function lerpVal(a, b, f) { return a + f * (b - a); }
+
+    function satByT(fl, T) {
+      const sat = fl.sat;
+      if (!sat || !sat.length) return null;
+      if (T <= sat[0][0]) {
+        const r = sat[0];
+        return { T: r[0], P: r[1], vf: r[2], vg: r[3], uf: r[4], ug: r[5], hf: r[6], hg: r[7], sf: r[8], sg: r[9] };
+      }
+      const last = sat[sat.length - 1];
+      if (T >= last[0]) {
+        return { T: last[0], P: last[1], vf: last[2], vg: last[3], uf: last[4], ug: last[5], hf: last[6], hg: last[7], sf: last[8], sg: last[9] };
+      }
+      let lo = 0, hi = sat.length - 1;
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (sat[mid][0] <= T) lo = mid; else hi = mid;
+      }
+      const r0 = sat[lo], r1 = sat[hi];
+      const f = (T - r0[0]) / (r1[0] - r0[0]);
+      const lnP = lerpVal(Math.log(r0[1]), Math.log(r1[1]), f);
+      return {
+        T,
+        P: Math.exp(lnP),
+        vf: lerpVal(r0[2], r1[2], f), vg: lerpVal(r0[3], r1[3], f),
+        uf: lerpVal(r0[4], r1[4], f), ug: lerpVal(r0[5], r1[5], f),
+        hf: lerpVal(r0[6], r1[6], f), hg: lerpVal(r0[7], r1[7], f),
+        sf: lerpVal(r0[8], r1[8], f), sg: lerpVal(r0[9], r1[9], f)
+      };
+    }
+
+    function satByP(fl, P) {
+      const sat = fl.sat;
+      if (!sat || !sat.length) return null;
+      if (P < sat[0][1] || P > sat[sat.length - 1][1]) return null;
+      let lo = 0, hi = sat.length - 1;
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (sat[mid][1] <= P) lo = mid; else hi = mid;
+      }
+      const r0 = sat[lo], r1 = sat[hi];
+      const f = (Math.log(P) - Math.log(r0[1])) / (Math.log(r1[1]) - Math.log(r0[1]));
+      return {
+        T: lerpVal(r0[0], r1[0], f),
+        P,
+        vf: lerpVal(r0[2], r1[2], f), vg: lerpVal(r0[3], r1[3], f),
+        uf: lerpVal(r0[4], r1[4], f), ug: lerpVal(r0[5], r1[5], f),
+        hf: lerpVal(r0[6], r1[6], f), hg: lerpVal(r0[7], r1[7], f),
+        sf: lerpVal(r0[8], r1[8], f), sg: lerpVal(r0[9], r1[9], f)
+      };
+    }
+
+    function getMaxSupP(fl) {
+      if (!fl.sup) return 0;
+      const ps = Object.keys(fl.sup).map(Number).filter(Number.isFinite);
+      return ps.length ? Math.max(...ps) : 0;
+    }
+
+    function getCompBounds(fl) {
+      if (!fl.comp) return null;
+      const ps = Object.keys(fl.comp).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+      if (!ps.length) return null;
+      const minT = Math.max(...ps.map(p => fl.comp[String(p)][0][0]));
+      return { ps, minP: ps[0], maxP: ps[ps.length - 1], minT };
+    }
+
+    function interpRowsByT(rows, T) {
+      if (T <= rows[0][0]) return rows[0];
+      const last = rows[rows.length - 1];
+      if (T >= last[0]) return last;
+      let lo = 0, hi = rows.length - 1;
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (rows[mid][0] <= T) lo = mid; else hi = mid;
+      }
+      const r0 = rows[lo], r1 = rows[hi];
+      const f = (T - r0[0]) / (r1[0] - r0[0]);
+      return [T, lerpVal(r0[1], r1[1], f), lerpVal(r0[2], r1[2], f), lerpVal(r0[3], r1[3], f), lerpVal(r0[4], r1[4], f)];
+    }
+
+    function estLiquidKappaTBar(fKey, T) {
+      const meta = getMeta(fKey);
+      const TK = T + 273.15;
+      const TcK = meta.Tc + 273.15;
+      if (fKey === 'H2O') {
+        const d = (T - 46.0) / 100.0;
+        return (4.42 + 2.8 * d * d) * 1e-5;
+      }
+      const Tr = Math.min(0.95, Math.max(0.35, TK / TcK));
+      return (0.0031 / meta.Pc) * Math.pow(1.0 - Tr, -1.1);
+    }
+
+    function evalCompressedLiquid(fKey, P, T) {
+      const fl = FLUIDS[fKey];
+      const compInfo = getCompBounds(fl);
+
+      if (compInfo && P >= compInfo.minP && P <= compInfo.maxP && T >= compInfo.minT) {
+        const ps = compInfo.ps;
+        let lo = 0, hi = ps.length - 1;
+        while (hi - lo > 1) {
+          const mid = (lo + hi) >> 1;
+          if (ps[mid] <= P) lo = mid; else hi = mid;
+        }
+        const p0 = ps[lo], p1 = ps[hi];
+        const rows0 = fl.comp[String(p0)];
+        const rows1 = fl.comp[String(p1)];
+        const maxT0 = rows0[rows0.length - 1][0];
+        const maxT1 = rows1[rows1.length - 1][0];
+        if (T <= Math.min(maxT0, maxT1)) {
+          const a = interpRowsByT(rows0, T);
+          const b = interpRowsByT(rows1, T);
+          const f = p1 === p0 ? 0 : (P - p0) / (p1 - p0);
+          const v = lerpVal(a[1], b[1], f);
+          const h = lerpVal(a[3], b[3], f);
+          const s = lerpVal(a[4], b[4], f);
+          const u = h - 100.0 * P * v;
+          return {
+            P, T, v, u, h, s, x: null,
+            phaseClass: 'phase-liquid',
+            phaseName: 'Compressed / Subcooled Liquid',
+            phaseDesc: `T (${T.toFixed(2)} °C) < T_sat at P = ${P.toFixed(3)} bar`,
+            audit: `2D bilinear interpolation in compressed liquid table at P = ${P.toFixed(3)} bar, T = ${T.toFixed(2)} °C.`
+          };
+        }
+      }
+
+      const sat = satByT(fl, T);
+      const dT = 0.5;
+      const sLo = satByT(fl, Math.max(fl.sat[0][0], T - dT));
+      const sHi = satByT(fl, Math.min(fl.sat[fl.sat.length - 1][0], T + dT));
+      const spanT = Math.max(1e-4, sHi.T - sLo.T);
+      let alphaV = (sHi.vf - sLo.vf) / (spanT * sat.vf);
+      if (fKey === 'H2O' && T < 10) {
+        alphaV = (T - 4.0) * 1.5e-5;
+      }
+
+      const kappaT = estLiquidKappaTBar(fKey, T);
+      const dP = Math.max(0, P - sat.P);
+      const v = sat.vf * Math.max(0.85, 1.0 - kappaT * dP);
+      const vAvg = 0.5 * (sat.vf + v);
+      const TK = T + 273.15;
+
+      const s = sat.sf - 100.0 * vAvg * alphaV * dP;
+      const h = sat.hf + 100.0 * vAvg * (1.0 - TK * alphaV) * dP;
+      const u = h - 100.0 * P * v;
+      return {
+        P, T, v, u, h, s, x: null,
+        phaseClass: 'phase-liquid',
+        phaseName: 'Compressed / Subcooled Liquid',
+        phaseDesc: `Subcooled liquid at P = ${P.toFixed(3)} bar, T = ${T.toFixed(2)} °C`,
+        audit: `Maxwell liquid integration from saturation at T = ${T.toFixed(2)} °C (dh = v(1 - T·α_v)dP).`
+      };
+    }
+
+    function evalHighPSuperheated(fKey, P, T) {
+      const fl = FLUIDS[fKey];
+      const meta = getMeta(fKey);
+      const P0 = getMaxSupP(fl);
+      const base = origSolve(fKey, 'PT', P0, 'bar', T, 'C');
+      if (base.error) return base;
+
+      const TcK = meta.Tc + 273.15;
+      const TK = T + 273.15;
+      const Tr = TK / TcK;
+      const Z0 = window.calcLeeKeslerZ(P0 / meta.Pc, Tr, meta.omega);
+
+      function vAt(pVal, tVal) {
+        const bT = (tVal === T) ? base : origSolve(fKey, 'PT', P0, 'bar', tVal, 'C');
+        const trVal = (tVal + 273.15) / TcK;
+        const zBase = window.calcLeeKeslerZ(P0 / meta.Pc, trVal, meta.omega);
+        const zCur = window.calcLeeKeslerZ(pVal / meta.Pc, trVal, meta.omega);
+        return bT.v * (P0 / pVal) * (zCur / zBase);
+      }
+
+      const Z = window.calcLeeKeslerZ(P / meta.Pc, Tr, meta.omega);
+      const v = base.v * (P0 / P) * (Z / Z0);
+
+      const N = 8;
+      const stepP = (P - P0) / N;
+      const dT = 0.5;
+      let dh = 0, ds = 0;
+      for (let i = 0; i < N; i++) {
+        const pm = P0 + (i + 0.5) * stepP;
+        const vm = vAt(pm, T);
+        const dv_dT = (vAt(pm, T + dT) - vAt(pm, T - dT)) / (2 * dT);
+        dh += 100.0 * (vm - TK * dv_dT) * stepP;
+        ds += -100.0 * dv_dT * stepP;
+      }
+
+      const h = base.h + dh;
+      const s = base.s + ds;
+      const u = h - 100.0 * P * v;
+      return {
+        ...base,
+        P, T, v, u, h, s, x: null,
+        phaseClass: P >= meta.Pc ? 'phase-supercrit' : 'phase-vapor',
+        phaseName: P >= meta.Pc ? 'Supercritical Fluid' : 'Superheated Vapor',
+        phaseDesc: `High-pressure vapor/supercritical state (P = ${P.toFixed(2)} bar > ${P0} bar table limit)`,
+        audit: `Lee-Kesler corresponding-states departure integration from P_0 = ${P0} bar to ${P.toFixed(2)} bar.`
+      };
+    }
+
+    function buildStateObj(fKey, props) {
+      const fl = FLUIDS[fKey];
+      const midSat = fl.sat[Math.floor(fl.sat.length / 2)];
+      const safeP = Math.min(getMaxSupP(fl) || midSat[1], Math.max(fl.sat[0][1], midSat[1]));
+      const safeT = midSat[0] + 20;
+      const tpl = origSolve(fKey, 'PT', safeP, 'bar', safeT, 'C');
+      const base = (tpl && !tpl.error) ? tpl : { fluidKey: fKey, fluidName: fl.name, tableRef: fl.tableRef };
+      return {
+        ...base,
+        fluidKey: fKey,
+        fluidName: fl.name,
+        tableRef: fl.tableRef,
+        P: props.P,
+        T: props.T,
+        T_K: props.T + 273.15,
+        v: props.v,
+        u: props.u,
+        h: props.h,
+        s: props.s,
+        x: props.x ?? null,
+        sat: satByP(fl, props.P),
+        phaseClass: props.phaseClass || 'phase-vapor',
+        phaseName: props.phaseName,
+        phaseDesc: props.phaseDesc || props.phaseName,
+        audit: props.audit || base.audit
+      };
+    }
+
+    function evalRealPT(fKey, P, T) {
+      const fl = FLUIDS[fKey];
+      const meta = getMeta(fKey);
+      const sP = satByP(fl, P);
+      const maxSupP = getMaxSupP(fl);
+
+      const isCompressed = (P >= meta.Pc && T < meta.Tc) || (sP !== null && T < sP.T - 1e-6);
+      if (isCompressed) {
+        return buildStateObj(fKey, evalCompressedLiquid(fKey, P, T));
+      }
+
+      if (maxSupP > 0 && P > maxSupP + 1e-9) {
+        return buildStateObj(fKey, evalHighPSuperheated(fKey, P, T));
+      }
+
+      return origSolve(fKey, 'PT', P, 'bar', T, 'C');
+    }
+
+    function getRealTBounds(fl) {
+      const minT = fl.sat[0][0];
+      let maxT = fl.sat[fl.sat.length - 1][0] + 100;
+      if (fl.sup) {
+        Object.values(fl.sup).forEach(rows => {
+          const top = rows[rows.length - 1][0];
+          if (top > maxT) maxT = top;
+        });
+      }
+      return { minT, maxT };
+    }
+
+    function solveFixedP(fKey, P, prop, targetVal) {
+      const fl = FLUIDS[fKey];
+      const sP = satByP(fl, P);
+      const { minT, maxT } = getRealTBounds(fl);
+
+      if (sP) {
+        const vf = sP[prop + 'f'];
+        const vg = sP[prop + 'g'];
+        if (targetVal >= vf && targetVal <= vg) {
+          const x = (targetVal - vf) / (vg - vf);
+          return buildStateObj(fKey, {
+            P,
+            T: sP.T,
+            v: lerpVal(sP.vf, sP.vg, x),
+            u: lerpVal(sP.uf, sP.ug, x),
+            h: lerpVal(sP.hf, sP.hg, x),
+            s: lerpVal(sP.sf, sP.sg, x),
+            x,
+            phaseClass: 'phase-mixture',
+            phaseName: `Two-Phase Liquid–Vapor Mixture (x = ${x.toFixed(4)})`,
+            phaseDesc: `T_sat = ${sP.T.toFixed(2)} °C at P = ${P.toFixed(4)} bar`
+          });
+        }
+      }
+
+      let tLo = minT, tHi = maxT;
+      if (sP) {
+        if (targetVal < sP[prop + 'f']) {
+          tLo = minT;
+          tHi = sP.T - 1e-4;
+          if (fKey === 'H2O' && prop === 'v') {
+            const vMin = evalRealPT(fKey, P, 2.0).v;
+            if (targetVal >= vMin) tLo = 2.0;
+          }
+        } else {
+          tLo = sP.T + 1e-4;
+          tHi = maxT;
+        }
+      }
+
+      const steps = 40;
+      let prevT = tLo;
+      let prevF = evalRealPT(fKey, P, prevT)[prop] - targetVal;
+      if (Math.abs(prevF) < 1e-9) return evalRealPT(fKey, P, prevT);
+
+      for (let i = 1; i <= steps; i++) {
+        const curT = tLo + ((tHi - tLo) * i) / steps;
+        const curState = evalRealPT(fKey, P, curT);
+        if (!curState || curState.error) continue;
+        const curF = curState[prop] - targetVal;
+        if (prevF * curF <= 0) {
+          let lo = prevT, hi = curT, fLo = prevF;
+          for (let it = 0; it < 50; it++) {
+            const mid = 0.5 * (lo + hi);
+            const fMid = evalRealPT(fKey, P, mid)[prop] - targetVal;
+            if (Math.abs(fMid) < 1e-7 || (hi - lo) < 1e-6) {
+              return evalRealPT(fKey, P, mid);
+            }
+            if (fLo * fMid <= 0) {
+              hi = mid;
+            } else {
+              lo = mid;
+              fLo = fMid;
+            }
+          }
+          return evalRealPT(fKey, P, 0.5 * (lo + hi));
+        }
+        prevT = curT;
+        prevF = curF;
+      }
+      return { error: `Could not bracket ${prop} = ${targetVal} at P = ${P} bar` };
+    }
+
+    function solveHSReal(fKey, hTarget, sTarget) {
+      const fl = FLUIDS[fKey];
+      const meta = getMeta(fKey);
+      const pMin = Math.max(fl.sat[0][1], 0.006);
+      const pMax = Math.max(fl.Pmax || 300, meta.Pc * 1.5, 40);
+
+      const N = 45;
+      const logMin = Math.log(pMin), logMax = Math.log(pMax);
+      let prevP = null, prevF = null;
+
+      for (let i = 0; i <= N; i++) {
+        const curP = Math.exp(logMin + ((logMax - logMin) * i) / N);
+        const st = solveFixedP(fKey, curP, 's', sTarget);
+        if (!st || st.error) continue;
+        const curF = st.h - hTarget;
+        if (Math.abs(curF) < 1e-5) return st;
+
+        if (prevP !== null && prevF * curF <= 0) {
+          let lo = Math.log(prevP), hi = Math.log(curP), fLo = prevF;
+          for (let it = 0; it < 45; it++) {
+            const midLog = 0.5 * (lo + hi);
+            const midP = Math.exp(midLog);
+            const midSt = solveFixedP(fKey, midP, 's', sTarget);
+            if (!midSt || midSt.error) break;
+            const fMid = midSt.h - hTarget;
+            if (Math.abs(fMid) < 1e-4 || (hi - lo) < 1e-6) return midSt;
+            if (fLo * fMid <= 0) {
+              hi = midLog;
+            } else {
+              lo = midLog;
+              fLo = fMid;
+            }
+          }
+          return solveFixedP(fKey, Math.exp(0.5 * (lo + hi)), 's', sTarget);
+        }
+        prevP = curP;
+        prevF = curF;
+      }
+      return { error: `State (h=${hTarget.toFixed(2)}, s=${sTarget.toFixed(4)}) could not be bracketed.` };
+    }
+
+    window.solveThermodynamicState = function solveThermodynamicState(fluid, pair, v1, u1, v2, u2) {
+      const fl = FLUIDS[fluid];
+      if (!fl || fl.type !== 'real') {
+        return origSolve(fluid, pair, v1, u1, v2, u2);
+      }
+
+      const p1 = pair[0], p2 = pair[1];
+      const b1 = toBase(p1, v1, u1);
+      const b2 = toBase(p2, v2, u2);
+      const meta = getMeta(fluid);
+      const maxSupP = getMaxSupP(fl);
+
+      if (pair === 'PT') {
+        const sP = satByP(fl, b1);
+        const compInfo = getCompBounds(fl);
+        const needCompOverride =
+          (b1 >= meta.Pc && b2 < meta.Tc) ||
+          (sP !== null && b2 < sP.T - 1e-6 && (!compInfo || b2 < compInfo.minT || b1 < compInfo.minP || b1 > compInfo.maxP));
+        const needHighPSupOverride = (maxSupP > 0 && b1 > maxSupP + 1e-9 && !(b1 >= meta.Pc && b2 < meta.Tc));
+
+        if (needCompOverride || needHighPSupOverride) {
+          return evalRealPT(fluid, b1, b2);
+        }
+        return origSolve(fluid, pair, v1, u1, v2, u2);
+      }
+
+      if (p1 === 'P' && (p2 === 'h' || p2 === 's' || p2 === 'v' || p2 === 'u')) {
+        const sP = satByP(fl, b1);
+        const isSubcooled = sP !== null && b2 < sP[p2 + 'f'];
+        const isHighP = b1 >= meta.Pc || (maxSupP > 0 && b1 > maxSupP + 1e-9);
+        if (isSubcooled || isHighP) {
+          return solveFixedP(fluid, b1, p2, b2);
+        }
+        const res = origSolve(fluid, pair, v1, u1, v2, u2);
+        if (res && !res.error && Math.abs(res[p2] - b2) <= Math.max(0.3, 0.005 * Math.abs(b2))) {
+          return res;
+        }
+        return solveFixedP(fluid, b1, p2, b2);
+      }
+
+      if (pair === 'hs') {
+        const res = origSolve(fluid, pair, v1, u1, v2, u2);
+        if (res && !res.error && Math.abs(res.h - b1) <= 0.4 && Math.abs(res.s - b2) <= 0.005) {
+          return res;
+        }
+        return solveHSReal(fluid, b1, b2);
+      }
+
+      return origSolve(fluid, pair, v1, u1, v2, u2);
+    };
+    patchLog.push('Patched solveThermodynamicState (compressed liquid, P>Pc/T<Tc, high-P vapor, & inverse round-trips)');
+
+    // ========================================================================
+    // PATCH 5: EXTENDED PROPERTIES (REAL LIQUID COMPRESSIBILITY & SPEED OF SOUND)
+    // ========================================================================
+    window.computeExtendedProperties = function computeExtendedProperties(state) {
+      const ext = origComputeExt(state) || {};
+      if (!state || state.error) return ext;
+
+      const fKey = state.fluidKey || state.fluid || Object.keys(FLUIDS).find(k => FLUIDS[k].name === state.fluidName);
+      const fl = FLUIDS[fKey];
+      if (!fl || fl.type !== 'real') return ext;
+
+      const TK = state.T + 273.15;
+      const rho = 1.0 / state.v;
+
+      if (fKey === 'H2O') {
+        const mu = window.iapwsWaterViscosity(TK, rho);
+        if (Number.isFinite(mu) && mu > 0) {
+          ext.mu = mu;
+          ext.nu = mu / rho;
+          if (Number.isFinite(ext.cp) && Number.isFinite(ext.lambda) && ext.lambda > 0) {
+            ext.Pr = (ext.cp * 1000.0 * mu) / ext.lambda;
+          }
+        }
+      }
+
+      if (state.phaseName && (state.phaseName.includes('Compressed') || state.phaseName.includes('Subcooled'))) {
+        const dT = 0.5;
+        const dP = Math.max(0.2, 0.01 * state.P);
+        const sTm = evalRealPT(fKey, state.P, Math.max(fl.sat[0][0], state.T - dT));
+        const sTp = evalRealPT(fKey, state.P, state.T + dT);
+        const sPm = evalRealPT(fKey, Math.max(0.01, state.P - dP), state.T);
+        const sPp = evalRealPT(fKey, state.P + dP, state.T);
+
+        const spanT = Math.max(1e-4, sTp.T - sTm.T);
+        const spanP = Math.max(1e-4, sPp.P - sPm.P);
+
+        const cp = (sTp.h - sTm.h) / spanT;
+        const alphaV = Math.abs((sTp.v - sTm.v) / (spanT * state.v));
+        const kappaTBar = Math.max(1e-7, -(sPp.v - sPm.v) / (spanP * state.v));
+        const kappaTPa = kappaTBar / 1e5;
+        const kappaTkPa = kappaTBar / 100.0;
+
+        const diffC = (TK * state.v * alphaV * alphaV) / kappaTkPa;
+        const cv = Math.max(0.3 * cp, cp - diffC);
+        const k = cp / cv;
+        const w = Math.sqrt((k * state.v) / kappaTPa);
+
+        ext.cp = cp;
+        ext.cv = cv;
+        ext.k = k;
+        ext.alpha_v = alphaV;
+        ext.kappa_T = kappaTkPa;
+        ext.w = w;
+      }
+
+      return ext;
+    };
+    patchLog.push('Patched computeExtendedProperties (real liquid kappa_T, cv, k, w & IAPWS-2008 mu)');
+
+    // ========================================================================
+    // PATCH 6: INJECT PERMANENT PATCH SCRIPT INTO DOM & EXPORT HELPER
+    // ========================================================================
+    if (typeof document !== 'undefined' && document.body && !document.getElementById('thermotables-permanent-hotfix')) {
+      const tag = document.createElement('script');
+      tag.id = 'thermotables-permanent-hotfix';
+      tag.textContent = `(${applyThermoHotfix.toString()})({ silent: true });`;
+      document.body.appendChild(tag);
+    }
+
+    // Refresh live UI immediately
+    if (typeof runSolve === 'function') runSolve();
+    if (typeof updateZCalculator === 'function') updateZCalculator();
+    if (typeof renderActiveTable === 'function') renderActiveTable();
+
+    window.exportPatchedHTML = function exportPatchedHTML(filename = 'ThermoTables_Pro_Fixed.html') {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      console.log(`%cDownloaded ${filename} (${(htmlContent.length / 1024).toFixed(1)} KB) with permanent fixes embedded!`, 'color:#16a34a;font-weight:bold;');
+    };
+
+    if (opts.silent) return;
+
+    // ========================================================================
+    // IMMEDIATE RE-VERIFICATION (IDENTICAL SUITE TO console_accuracy_audit.js)
+    // ========================================================================
+    console.clear();
+    console.log('%c ThermoTables Pro — Live Hotfix Applied & Permanent Exporter Ready ', 'background:#16a34a;color:#fff;font-weight:bold;font-size:13px;padding:4px 8px;border-radius:4px;');
+    console.group(`Applied Live Patches (${patchLog.length})`);
+    patchLog.forEach(p => console.log('✔ ' + p));
+    console.groupEnd();
+
+    const results = { passed: 0, failed: 0, warned: 0, issues: [], benchmarks: [] };
+    function record(status, category, target, detail, errorMag = '') {
+      if (status === 'PASS') { results.passed++; return; }
+      if (status === 'FAIL') results.failed++;
+      if (status === 'WARN') results.warned++;
+      results.issues.push({ status, category, target, detail, errorMag });
+    }
+
+    for (const [fKey, fl] of Object.entries(FLUIDS)) {
+      if (fl.type === 'real') {
+        fl.sat.forEach(([T, P, vf, vg, uf, ug, hf, hg, sf, sg]) => {
+          const TK = T + 273.15;
+          const errHf = Math.abs(hf - (uf + 100 * P * vf));
+          const errHg = Math.abs(hg - (ug + 100 * P * vg));
+          const errGibbs = Math.abs((hg - hf) - TK * (sg - sf));
+          if (errHf > 0.25) record('FAIL', 'Sat Table h=u+Pv', `${fKey} T=${T}°C, P=${P} bar`, `hf=${hf} vs uf+Pv=${(uf + 100 * P * vf).toFixed(2)}`, `${errHf.toFixed(2)} kJ/kg`);
+          else results.passed++;
+          if (errHg > 0.50) record('FAIL', 'Sat Table h=u+Pv', `${fKey} T=${T}°C, P=${P} bar`, `hg=${hg} vs ug+Pv=${(ug + 100 * P * vg).toFixed(2)}`, `${errHg.toFixed(2)} kJ/kg`);
+          else results.passed++;
+          if (errGibbs > 1.5) record('WARN', 'Sat Table Gibbs', `${fKey} T=${T}°C, P=${P} bar`, `h_fg=${(hg - hf).toFixed(2)} vs T*s_fg=${(TK * (sg - sf)).toFixed(2)}`, `${errGibbs.toFixed(2)} kJ/kg`);
+          else results.passed++;
+        });
+        for (const [pStr, rows] of Object.entries(fl.sup || {})) {
+          const P = Number(pStr);
+          rows.forEach(([T, v, u, h]) => {
+            const errH = Math.abs(h - (u + 100 * P * v));
+            if (errH > 0.35) record('FAIL', 'Sup Table h=u+Pv', `${fKey} P=${P} bar, T=${T}°C`, `h=${h} vs u+Pv=${(u + 100 * P * v).toFixed(2)}`, `${errH.toFixed(2)} kJ/kg`);
+            else results.passed++;
+          });
+        }
+        for (const [pStr, rows] of Object.entries(fl.comp || {})) {
+          const P = Number(pStr);
+          rows.forEach(([T, v, u, h]) => {
+            const errH = Math.abs(h - (u + 100 * P * v));
+            if (errH > 0.25) record('FAIL', 'Comp Table h=u+Pv', `${fKey} P=${P} bar, T=${T}°C`, `h=${h} vs u+Pv=${(u + 100 * P * v).toFixed(2)}`, `${errH.toFixed(2)} kJ/kg`);
+            else results.passed++;
+          });
+        }
+      } else if (fl.type === 'idealgas') {
+        fl.ig.forEach(([TK, h, u, s0, pr], idx) => {
+          const errIG = Math.abs((h - u) - fl.R * TK);
+          if (errIG > 0.45) record('FAIL', 'Ideal Gas h-u=RT', `${fKey} T=${TK} K`, `h-u=${(h - u).toFixed(2)} vs R*T=${(fl.R * TK).toFixed(2)}`, `${errIG.toFixed(2)} kJ/kg`);
+          else results.passed++;
+          if (fKey === 'Air' && idx > 0) {
+            const prev = fl.ig[idx - 1];
+            const prRatioActual = pr / prev[4];
+            const prRatioTheory = Math.exp((s0 - prev[3]) / fl.R);
+            const relErrPr = Math.abs(prRatioActual - prRatioTheory) / prRatioTheory;
+            if (relErrPr > 0.008) record('WARN', 'Air Table p_r', `T=${prev[0]}->${TK} K`, `p_r ratio mismatch`, `${(relErrPr * 100).toFixed(2)}%`);
+            else results.passed++;
+          }
+        });
+      }
+    }
+
+    const tblA6 = TABLES_CATALOG.find(t => t.id === 'A-6');
+    if (tblA6) {
+      tblA6.rows.forEach(r => {
+        const T = parseFloat(r[0]), P_kPa = parseFloat(r[1]), vg = parseFloat(r[3]);
+        const ug = parseFloat(r[5]), hi = parseFloat(r[6]), hg = parseFloat(r[7]);
+        const si = parseFloat(r[8]), sg = parseFloat(r[9]);
+        const errHg = Math.abs(hg - (ug + P_kPa * vg));
+        const errGibbs = Math.abs((hg - hi) - (T + 273.15) * (sg - si));
+        if (errHg > 0.6) record('WARN', 'Table A-6 h=u+Pv', `T=${T}°C`, `hg=${hg} vs ug+Pv=${(ug + P_kPa * vg).toFixed(2)}`, `${errHg.toFixed(2)} kJ/kg`);
+        else results.passed++;
+        if (errGibbs > 1.5) record('WARN', 'Table A-6 Gibbs', `T=${T}°C`, `h_ig=${(hg - hi).toFixed(2)} vs T*s_ig=${((T + 273.15) * (sg - si)).toFixed(2)}`, `${errGibbs.toFixed(2)} kJ/kg`);
+        else results.passed++;
+      });
+    }
+
+    const roundTripCases = [
+      { fluid: 'H2O',   pair: 'PT', v1: 10,   u1: 'bar', v2: 320, u2: 'C', expectedPhase: 'Superheated Vapor' },
+      { fluid: 'H2O',   pair: 'Px', v1: 10,   u1: 'bar', v2: 0.6, u2: '-', expectedPhase: 'Two-Phase' },
+      { fluid: 'H2O',   pair: 'PT', v1: 100,  u1: 'bar', v2: 80,  u2: 'C', expectedPhase: 'Compressed / Subcooled Liquid' },
+      { fluid: 'H2O',   pair: 'PT', v1: 250,  u1: 'bar', v2: 100, u2: 'C', expectedPhase: 'Compressed / Subcooled Liquid' },
+      { fluid: 'H2O',   pair: 'PT', v1: 100,  u1: 'bar', v2: 5,   u2: 'C', expectedPhase: 'Compressed / Subcooled Liquid' },
+      { fluid: 'R134a', pair: 'PT', v1: 10,   u1: 'bar', v2: 80,  u2: 'C', expectedPhase: 'Superheated Vapor' },
+      { fluid: 'R134a', pair: 'PT', v1: 10,   u1: 'bar', v2: 10,  u2: 'C', expectedPhase: 'Compressed / Subcooled Liquid' },
+      { fluid: 'R134a', pair: 'PT', v1: 25,   u1: 'bar', v2: 100, u2: 'C', expectedPhase: 'Superheated Vapor' },
+      { fluid: 'NH3',   pair: 'PT', v1: 8,    u1: 'bar', v2: 60,  u2: 'C', expectedPhase: 'Superheated Vapor' },
+      { fluid: 'Air',   pair: 'PT', v1: 5,    u1: 'bar', v2: 200, u2: 'C', expectedPhase: 'Ideal Gas' }
+    ];
+
+    roundTripCases.forEach(tc => {
+      const r = window.solveThermodynamicState(tc.fluid, tc.pair, tc.v1, tc.u1, tc.v2, tc.u2);
+      if (r.error) { record('FAIL', 'Solver State', `${tc.fluid} (${tc.v1}, ${tc.v2})`, r.error); return; }
+      if (!r.phaseName.includes(tc.expectedPhase)) {
+        record('FAIL', 'Phase Classification', `${tc.fluid} P=${tc.v1}bar, T=${tc.v2}°C`, `Got "${r.phaseName}", expected "${tc.expectedPhase}"`);
+      } else results.passed++;
+
+      const rtPairs = FLUIDS[tc.fluid].type === 'idealgas' ? ['Ph', 'Ps', 'hs', 'Pv'] : ['Ph', 'Ps', 'hs', 'Pv', 'Pu'];
+      rtPairs.forEach(pair => {
+        const valOf = c => ({ P: r.P, T: r.T, h: r.h, s: r.s, v: r.v, u: r.u }[c]);
+        const unitOf = c => UNIT_CONFIG[c].base;
+        const rt = window.solveThermodynamicState(tc.fluid, pair, valOf(pair[0]), unitOf(pair[0]), valOf(pair[1]), unitOf(pair[1]));
+        if (rt.error) {
+          record('FAIL', `Round-Trip (${pair})`, `${tc.fluid} ${tc.pair}(${tc.v1},${tc.v2})`, rt.error);
+        } else {
+          const dT = Math.abs(rt.T - r.T);
+          const relP = Math.abs(rt.P - r.P) / Math.max(1e-6, r.P);
+          if (dT > 0.25 || relP > 0.01) {
+            record('FAIL', `Round-Trip (${pair})`, `${tc.fluid} ${tc.pair}(${tc.v1},${tc.v2})`,
+              `Orig (${r.P.toFixed(2)}bar,${r.T.toFixed(2)}°C) -> Got (${rt.P.toFixed(2)}bar,${rt.T.toFixed(2)}°C)`,
+              `ΔT=${dT.toFixed(2)}°C, ΔP=${(relP * 100).toFixed(2)}%`);
+          } else results.passed++;
+        }
+      });
+    });
+
+    function checkBench(name, actual, expected, tolPct, unit) {
+      const relPct = Math.abs(actual - expected) / Math.max(1e-12, Math.abs(expected)) * 100;
+      const status = relPct <= tolPct ? 'PASS' : (relPct <= tolPct * 3 ? 'WARN' : 'FAIL');
+      results.benchmarks.push({
+        Benchmark: name,
+        AppValue: Number.isFinite(actual) ? (Math.abs(actual) < 0.01 ? actual.toExponential(4) : actual.toFixed(4)) : String(actual),
+        NIST_Ref: Math.abs(expected) < 0.01 ? expected.toExponential(4) : expected.toFixed(4),
+        Unit: unit,
+        RelErr: `${relPct.toFixed(2)}%`,
+        Status: status
+      });
+      record(status, 'NIST/IAPWS Benchmark', name, `Got ${actual} vs Ref ${expected} ${unit}`, `${relPct.toFixed(2)}%`);
+    }
+
+    const wCold = window.solveThermodynamicState('H2O', 'PT', 100, 'bar', 5, 'C');
+    checkBench('Water 100 bar, 5°C — h', wCold.h, 31.11, 3.0, 'kJ/kg');
+
+    const wHighP = window.solveThermodynamicState('H2O', 'PT', 250, 'bar', 100, 'C');
+    checkBench('Water 250 bar, 100°C — h', wHighP.h, 437.86, 3.0, 'kJ/kg');
+
+    const wMid = window.solveThermodynamicState('H2O', 'PT', 12.5, 'bar', 300, 'C');
+    const wMidExt = window.computeExtendedProperties(wMid);
+    checkBench('Steam 12.5 bar, 300°C — h', wMid.h, 3045.2, 0.5, 'kJ/kg');
+    checkBench('Steam 12.5 bar, 300°C — v', wMid.v, 0.2059, 1.0, 'm³/kg');
+    checkBench('Steam 12.5 bar, 300°C — cp', wMidExt.cp, 2.238, 5.0, 'kJ/kg·K');
+    checkBench('Steam 12.5 bar, 300°C — w (sound)', wMidExt.w, 577.7, 5.0, 'm/s');
+
+    checkBench('IAPWS-2008 Water 25°C — μ', window.iapwsWaterViscosity(298.15, 997.0), 8.900e-4, 2.0, 'Pa·s');
+    checkBench('IAPWS-2011 Water 25°C — λ', iapwsWaterThermalCond(298.15, 997.0), 0.6065, 2.0, 'W/m·K');
+    checkBench('IAPWS-2008 Steam 10bar/320°C — μ', window.iapwsWaterViscosity(593.15, 1 / 0.2678), 2.111e-5, 3.0, 'Pa·s');
+    checkBench('IAPWS-2011 Steam 10bar/320°C — λ', iapwsWaterThermalCond(593.15, 1 / 0.2678), 0.0462, 3.0, 'W/m·K');
+
+    const r134Liq = window.solveThermodynamicState('R134a', 'PT', 10, 'bar', 10, 'C');
+    const r134LiqExt = window.computeExtendedProperties(r134Liq);
+    checkBench('R-134a Liq 10 bar, 10°C — w (sound)', r134LiqExt.w, 588.0, 15.0, 'm/s');
+
+    const r134High = window.solveThermodynamicState('R134a', 'PT', 25, 'bar', 100, 'C');
+    checkBench('R-134a Sup 25 bar, 100°C — v', r134High.v, 0.00851, 5.0, 'm³/kg');
+
+    const air25 = window.solveThermodynamicState('Air', 'PT', 1.01325, 'bar', 25, 'C');
+    const air25Ext = window.computeExtendedProperties(air25);
+    checkBench('Air 1 atm, 25°C — v', air25.v, 0.8446, 0.5, 'm³/kg');
+    checkBench('Air 1 atm, 25°C — w (sound)', air25Ext.w, 346.1, 1.0, 'm/s');
+    checkBench('Air 1 atm, 25°C — μ (Sutherland)', air25Ext.mu, 1.849e-5, 2.0, 'Pa·s');
+
+    checkBench('Z-Chart (P_R=1, T_R=1, ω=0) — Z', window.calcLeeKeslerZ(1.0, 1.0, 0.0), 0.2901, 5.0, '-');
+
+    console.log(
+      `%c PASS: ${results.passed} %c  %c FAIL: ${results.failed} %c  %c WARN: ${results.warned} `,
+      'background:#16a34a;color:#fff;font-weight:bold;padding:3px 7px;border-radius:4px;', '',
+      'background:#dc2626;color:#fff;font-weight:bold;padding:3px 7px;border-radius:4px;', '',
+      'background:#d97706;color:#fff;font-weight:bold;padding:3px 7px;border-radius:4px;'
+    );
+
+    console.group('Post-Patch NIST / IAPWS Gold-Standard Spot Benchmarks');
+    console.table(results.benchmarks);
+    console.groupEnd();
+
+    if (results.issues.length > 0) {
+      console.group(`Remaining Issues (${results.issues.length})`);
+      console.table(results.issues);
+      console.groupEnd();
+    } else {
+      console.log('%cALL CHECKS PASSED — 0 FAILURES, 0 WARNINGS!', 'color:#16a34a;font-weight:bold;font-size:13px;');
+    }
+
+    console.log(
+      '%cSave Permanent File:%c Run %cexportPatchedHTML()%c or click the %cSave HTML%c button in the top-right corner.',
+      'font-weight:bold;color:#0284c7;', '',
+      'font-family:monospace;background:#e2e8f0;color:#0f172a;padding:1px 4px;border-radius:3px;', '',
+      'font-weight:bold;', ''
+    );
+  } catch (err) {
+    console.error('Hotfix encountered an error:', err);
+  }
+})({ silent: true });</script></body></html>
